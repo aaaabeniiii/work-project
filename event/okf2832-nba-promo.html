@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>體育活動（專項活動）後台規格書 V3.1</title>
+<title>體育活動（專項活動）後台規格書 V3.2</title>
 <style>
   :root{
     --blue:#409EFF; --blue-bg:#ECF5FF; --blue-bd:#B3D8FF;
@@ -526,11 +526,11 @@
 <div class="doc-head">
   <h1>體育活動（活動配置（新）模板）後台規格書</h1>
   <div class="meta">
-    <span><b>版本</b>V3.1</span>
-    <span><b>日期</b>2026-11-23</span>
+    <span><b>版本</b>V3.2</span>
+    <span><b>日期</b>2026-11-30</span>
     <span><b>系統</b>管理後台（sportsadmin）</span>
     <span><b>路徑</b>后台 › 活动配置（新） › 活动列表 › 新增活动 › 活动类型：体育活动</span>
-    <span><b>狀態</b>活動配置（新）模板 V2</span> <span class="legend" style="background:#FFF3B0;border-color:#E6C84F">黃底＝尚未取得正式確認的邏輯</span><span class="legend" style="background:#D6E8FF;border-color:#2F7BE8">藍底＝待 RD 確認</span>
+    <span><b>狀態</b>活動配置（新）模板 V2</span> <span class="legend" style="background:#D6E8FF;border-color:#2F7BE8">藍底＝待 RD 確認</span>
   </div>
 </div>
 
@@ -737,7 +737,7 @@
   <div class="row"><div class="lb">3. 新会员限制:</div><div class="fd"><span class="switch" style="opacity:.5"></span><span style="color:var(--t4)">活动开始后注册的新会员</span></div></div>
   <div class="row"><div class="lb">4. 会员等级:</div><div class="fd"><span class="ipt sel w260 dis">全选</span></div></div>
   <div class="row"><div class="lb">5. 用户标签:</div><div class="fd"><span class="ipt sel w260 dis">请选择用户标签</span></div></div>
-  <div class="row"><div class="lb" id="kyclb"><span class="req">*</span>6. KYC 验证:</div><div class="fd"><span class="chk">未认证</span><span class="chk">部分认证</span><span class="chk">已认证</span><span class="tagn">新增</span></div></div>
+  <div class="row"><div class="lb" id="kyclb"><span class="req">*</span>6. KYC 验证:</div><div class="fd"><span class="chk">未认证（含部分认证）</span><span class="chk">已认证</span><span class="tagn">新增</span></div></div>
   <div class="ttl">黑名单设置</div>
   <div class="row"><div class="lb">黑名单:</div><div class="fd"><span class="ipt ph w260" style="height:52px;line-height:50px">请输入,以逗号分隔多个用户名</span></div></div>
   <div class="row"><div class="lb">用户标签:</div><div class="fd"><span class="ipt sel w260 dis">请选择用户标签</span></div></div></div>
@@ -748,7 +748,7 @@
   <tr><th>欄位</th><th>元件</th><th>必填</th><th>規則</th></tr>
   <tr><td class="c">1～5 參與對象</td><td class="c">—</td><td class="c">—</td><td>與原模板邏輯相同，無法選擇。</td></tr>
   <tr><td class="c">黑名单设置</td><td class="c">—</td><td class="c">—</td><td><ul><li>與原模板邏輯相同；只有「黑名单」輸入框可用，「用户标签」無法選擇。</li><li>本模板：黑名單內的會員在前台看不到本活動，首頁浮窗、Rewards › Promotion 卡片都不顯示。</li><li>各活動黑名單生效的方式不同，在「黑名单」欄名後加「?」圖示，滑入顯示各活動的說明（文案如下方示意）。</li></ul></td></tr>
-  <tr><td class="c">6. KYC 验证</td><td class="c">多選勾選</td><td class="c">是</td><td><ul><li>本模板新增。</li><li>預設不勾，至少勾一項才可進下一步。</li><li>多選：有勾選的狀態才可領取，沒勾選的狀態不可領取；欄名後加「?」圖示說明勾選邏輯（文案如下方示意）。</li><li>會員當下的 KYC 狀態落在勾選範圍內才可領取；選項名稱沿用後台 KYC 狀態原名：未认证／部分认证／已认证。</li><li>未符合者：前台活動頁可開、任務進度正常顯示，點領取時跳 KYC 彈窗：標題「Verify Your Identity」；按「VERIFY NOW」導向 KYC 驗證頁，KYC 完成後導回活動頁；按「LATER」關閉彈窗留在原地。</li></ul></td></tr>
+  <tr><td class="c">6. KYC 验证</td><td class="c">多選勾選</td><td class="c">是</td><td><ul><li>本模板新增。</li><li>預設不勾，至少勾一項才可進下一步。</li><li>多選：有勾選的狀態才可領取，沒勾選的狀態不可領取；欄名後加「?」圖示說明勾選邏輯（文案如下方示意）。</li><li>兩個選項：「未认证（含部分认证）」「已认证」。</li><li>勾「未认证（含部分认证）」：KYC 狀態為 未认证 或 部分认证 的會員可領取。</li><li>勾「已认证」：KYC 狀態為 已认证 的會員可領取。</li><li>兩個都勾：所有 KYC 狀態的會員都可領取。</li><li>未符合者：前台活動頁可開、任務進度正常顯示，點領取時跳 KYC 彈窗：標題「Verify Your Identity」；按「VERIFY NOW」導向 KYC 驗證頁，KYC 完成後導回活動頁；按「LATER」關閉彈窗留在原地。</li></ul></td></tr>
 </table>
 <div class="tipdemo">
   <div class="cap">「黑名单」欄名後「?」圖示滑鼠移上時的示意</div>
@@ -759,7 +759,7 @@
 <div class="tipdemo">
   <div class="cap">「6. KYC 验证」欄名後「?」圖示滑鼠移上時的示意</div>
   <div class="gray"><div class="card">
-    <div class="frow" style="margin-top:70px"><div class="tipa">可多选<br>只有 KYC 状态属于已勾选项目的会员才能领取奖励；状态不在勾选项目内的会员不能领取</div><span class="lbl">6. KYC 验证：<span class="q on">?</span></span><span style="color:var(--t1)">☐ 未认证　☐ 部分认证　☑ 已认证</span></div>
+    <div class="frow" style="margin-top:70px"><div class="tipa">可多选<br>只有 KYC 状态属于已勾选项目的会员才能领取奖励；状态不在勾选项目内的会员不能领取</div><span class="lbl">6. KYC 验证：<span class="q on">?</span></span><span style="color:var(--t1)">☐ 未认证（含部分认证）　☑ 已认证</span></div>
   </div></div>
 </div>
 <h3>步驟 3 的提示</h3>
@@ -773,7 +773,7 @@
 <table class="spec">
   <colgroup><col style="width:170px"><col style="width:330px"><col></colgroup>
   <tr><th>欄位</th><th>提示內容</th><th>觸發條件</th></tr>
-  <tr><td class="c">6. KYC 验证</td><td>请填写KYC验证</td><td>三個選項皆未勾</td></tr>
+  <tr><td class="c">6. KYC 验证</td><td>请填写KYC验证</td><td>兩個選項皆未勾</td></tr>
 </table>
 <h2>七、步驟 4 活动条件（本模板專屬）</h2>
 <div class="mock">
@@ -985,13 +985,13 @@
   <div class="sporttab"><span class="on">派奖审核</span></div>
   <div class="tbl-tools" style="flex-wrap:wrap;gap:10px 18px"><span><span class="lbl">活动ID：</span><span class="ipt ph w120">请输入</span></span><span><span class="lbl">会员帐号：</span><span class="ipt ph w120">请输入</span></span><span><span class="lbl">奖励类型：</span><span class="ipt sel w120">全选</span></span><span><span class="lbl">活动类型：</span><span class="ipt sel w120">全选</span></span><span><span class="lbl">状态：</span><span class="ipt sel w120">全部</span></span><span><span class="lbl">申请时间：</span><span class="date" style="width:300px"><i>◷</i>开始时间<em>~</em>结束时间</span></span><span class="btn p">搜索</span><span class="btn p">导出</span></div>
     <div style="margin:0 0 12px;display:flex;align-items:center;gap:8px;color:var(--t2)"><span style="display:inline-block;width:36px;height:18px;border-radius:9px;background:#DCDFE6;position:relative"><i style="position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff"></i></span><span class="ipt" style="width:52px;text-align:center">30</span>秒自动刷新</div>
-  <div style="overflow-x:auto"><table class="adm" style="min-width:1520px;table-layout:fixed">
-    <colgroup><col style="width:56px"><col style="width:110px"><col style="width:80px"><col style="width:110px"><col style="width:120px"><col style="width:110px"><col style="width:90px"><col style="width:66px"><col style="width:76px"><col style="width:130px"><col style="width:76px"><col style="width:130px"><col style="width:110px"><col style="width:130px"></colgroup>
-    <tr><th>活动ID</th><th>会员帐号</th><th>活动类型</th><th>活动名称</th><th>奖励类型</th><th>奖励名称</th><th>奖励金额/内容</th><th>奖励项目</th><th>状态</th><th>申请时间</th><th>审核人</th><th>审核时间</th><th>备注</th><th>操作</th></tr>
-    <tr><td>230</td><td>okbet5323aubj9</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>×1 张</td><td>项次1</td><td style="color:var(--green)">审核通过</td><td>2026-11-20 10:12:03</td><td>自动审核</td><td>2026-11-20 10:12:03</td><td>-</td><td>-</td></tr>
-    <tr><td>230</td><td>okbet8445t08hp</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 10</td><td>×1 张</td><td>项次3</td><td style="color:var(--orange,#E6A23C)">待审核</td><td>2026-11-20 10:30:41</td><td>-</td><td>-</td><td>相同 IP</td><td><span class="lnk">审核通过</span> <span class="lnk" style="color:var(--red)">审核驳回</span></td></tr>
-    <tr><td>230</td><td>okbet04551hbad</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>×1 张</td><td>项次2</td><td style="color:var(--red)">审核不通过</td><td>2026-11-20 11:02:15</td><td>自动审核</td><td>2026-11-20 11:02:15</td><td>相同 IP</td><td>-</td></tr>
-    <tr><td>222</td><td>okbet04551hbad</td><td>节庆特别活动</td><td>圣诞活动XBomb Xmas</td><td>礼金</td><td>LV10 Base Reward</td><td>PHP 100.00</td><td>–</td><td style="color:var(--green)">审核通过</td><td>2026-11-18 15:55:37</td><td>自动审核</td><td>2026-11-18 15:55:37</td><td>User VIP Level 5…</td><td>-</td></tr>
+  <div style="overflow-x:auto"><table class="adm" style="min-width:1454px;table-layout:fixed">
+    <colgroup><col style="width:56px"><col style="width:110px"><col style="width:80px"><col style="width:110px"><col style="width:120px"><col style="width:110px"><col style="width:90px"><col style="width:76px"><col style="width:130px"><col style="width:76px"><col style="width:130px"><col style="width:110px"><col style="width:130px"></colgroup>
+    <tr><th>活动ID</th><th>会员帐号</th><th>活动类型</th><th>活动名称</th><th>奖励类型</th><th>奖励名称</th><th>奖励金额/内容</th><th>状态</th><th>申请时间</th><th>审核人</th><th>审核时间</th><th>备注</th><th>操作</th></tr>
+    <tr><td>230</td><td>okbet5323aubj9</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>×1 张</td><td style="color:var(--green)">审核通过</td><td>2026-11-20 10:12:03</td><td>自动审核</td><td>2026-11-20 10:12:03</td><td>-</td><td>-</td></tr>
+    <tr><td>230</td><td>okbet8445t08hp</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 10</td><td>×1 张</td><td style="color:var(--orange,#E6A23C)">待审核</td><td>2026-11-20 10:30:41</td><td>-</td><td>-</td><td>相同 IP</td><td><span class="lnk">审核通过</span> <span class="lnk" style="color:var(--red)">审核驳回</span></td></tr>
+    <tr><td>230</td><td>okbet04551hbad</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>×1 张</td><td style="color:var(--red)">审核不通过</td><td>2026-11-20 11:02:15</td><td>自动审核</td><td>2026-11-20 11:02:15</td><td>相同 IP</td><td>-</td></tr>
+    <tr><td>222</td><td>okbet04551hbad</td><td>节庆特别活动</td><td>圣诞活动XBomb Xmas</td><td>礼金</td><td>LV10 Base Reward</td><td>PHP 100.00</td><td style="color:var(--green)">审核通过</td><td>2026-11-18 15:55:37</td><td>自动审核</td><td>2026-11-18 15:55:37</td><td>User VIP Level 5…</td><td>-</td></tr>
   </table></div>
 </div>
 <div class="tipdemo">
@@ -1009,7 +1009,6 @@
   <tr><td class="c">奖励类型（篩選與欄位）<span class="tg m">調整</span></td><td><ul><li>原選項「优惠券」拆成四個子項：优惠券-存送比例券／优惠券-输返券／优惠券-中奖加奖券／优惠券-体育投注券；其他選項不動。</li><li>資料列的 奖励类型 欄同樣顯示到子項，本模板顯示「优惠券-体育投注券」。</li></ul></td></tr>
   <tr><td class="c">奖励名称 欄<span class="tg n">新增</span></td><td><ul><li>新增，放在 奖励金额/内容 前面。</li><li>優惠券類顯示 优惠券配置 的券名稱（例 Sport Free Bet 5）；礼金／积分顯示活動後台設定的獎勵名稱，沒有名稱時顯示 奖励类型；免费投注券／免费旋转券顯示第三方券名稱。</li></ul></td></tr>
   <tr><td class="c">奖励金额/内容</td><td><ul><li>與原模板邏輯相同：礼金顯示「币种 金額」、积分顯示「N pts」、券類顯示「×N 张」。</li><li>本模板顯示「×N 张」，N＝該項次設定的 张数。</li></ul></td></tr>
-  <tr><td class="c">奖励项目 欄<span class="tg n">新增</span></td><td><ul><li>新增，放在 奖励金额/内容 後面。</li><li>各模板共用：周卡填 Day N、本模板填 项次N、沒有對應的填「–」。</li></ul></td></tr>
   <tr><td class="c">状态</td><td><ul><li>與原模板邏輯相同：待审核／审核通过／审核不通过。</li></ul></td></tr>
   <tr><td class="c">申请时间、审核时间</td><td><ul><li>與原模板邏輯相同。</li><li>申请时间＝會員點擊領取的時間。</li><li>审核时间＝審核完成的時間；系統自動處理的與 申请时间 相同，待审核 顯示「-」。</li></ul></td></tr>
   <tr><td class="c">审核人</td><td><ul><li>與原模板邏輯相同：系統自動處理的顯示「自动审核」；人工審核的顯示操作的後台帳號；待审核 顯示「-」。</li><li>本模板不調整：觸發風控、风控审核＝自动拒绝 的列，照現有邏輯顯示「自动审核」。</li></ul></td></tr>
@@ -1094,12 +1093,12 @@
   </div>
   <div style="overflow-x:auto"><table class="adm" style="min-width:1250px;table-layout:fixed">
     <colgroup><col style="width:56px"><col style="width:110px"><col style="width:76px"><col style="width:110px"><col style="width:120px"><col style="width:110px"><col style="width:86px"><col style="width:90px"><col style="width:76px"><col style="width:130px"><col style="width:130px"><col style="width:66px"></colgroup>
-    <tr><th>活动 ID</th><th>会员账号</th><th>活动类型</th><th>活动名称</th><th>奖励类型</th><th>奖励名称</th><th>奖励内容</th><th>券ID</th><th>奖励项目<span class="q">?</span></th><th>申请领取时间</th><th>审核时间</th><th>状态</th></tr>
-    <tr><td>230</td><td>okbet6703k8ndx</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td>32201</td><td>项次1</td><td>2026-11-22 14:20:11</td><td>2026-11-22 14:20:11</td><td>已通过</td></tr>
-    <tr><td>230</td><td>okbet6703k8ndx</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 10</td><td>₱10 x 1 张</td><td>32202</td><td>项次3</td><td>2026-11-22 14:20:35</td><td>2026-11-22 14:20:35</td><td>已通过</td></tr>
-    <tr><td>230</td><td>okbet8548mj294</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td>32187</td><td>项次2</td><td>2026-11-22 09:12:40</td><td>2026-11-22 09:12:40</td><td>已通过</td></tr>
-    <tr><td>230</td><td>okbet8445t08hp</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td class="rd">-</td><td>项次1</td><td>2026-11-22 10:30:41</td><td>-</td><td>待审核</td></tr>
-    <tr><td>230</td><td>okbet04551hbad</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td>-</td><td>项次2</td><td>2026-11-22 11:02:15</td><td>2026-11-22 11:02:15</td><td>已拒绝</td></tr>
+    <tr><th>活动 ID</th><th>会员账号</th><th>活动类型</th><th>活动名称</th><th>奖励类型</th><th>奖励名称</th><th>奖励内容</th><th>券ID</th><th>天数</th><th>申请领取时间</th><th>审核时间</th><th>状态</th></tr>
+    <tr><td>230</td><td>okbet6703k8ndx</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td>32201</td><td>-</td><td>2026-11-22 14:20:11</td><td>2026-11-22 14:20:11</td><td>已通过</td></tr>
+    <tr><td>230</td><td>okbet6703k8ndx</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 10</td><td>₱10 x 1 张</td><td>32202</td><td>-</td><td>2026-11-22 14:20:35</td><td>2026-11-22 14:20:35</td><td>已通过</td></tr>
+    <tr><td>230</td><td>okbet8548mj294</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td>32187</td><td>-</td><td>2026-11-22 09:12:40</td><td>2026-11-22 09:12:40</td><td>已通过</td></tr>
+    <tr><td>230</td><td>okbet8445t08hp</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td class="rd">-</td><td>-</td><td>2026-11-22 10:30:41</td><td>-</td><td>待审核</td></tr>
+    <tr><td>230</td><td>okbet04551hbad</td><td>体育活动</td><td>MY NBA DEBUT</td><td>优惠券-体育投注券</td><td>Sport Free Bet 5</td><td>₱5 x 1 张</td><td>-</td><td>-</td><td>2026-11-22 11:02:15</td><td>2026-11-22 11:02:15</td><td>已拒绝</td></tr>
   </table></div>
 </div>
 <table class="spec">
@@ -1110,16 +1109,10 @@
   <tr><td class="c">奖励名称 欄<span class="tg n">新增</span></td><td><ul><li>新增，放在 奖励内容 前面。</li><li>優惠券類顯示 优惠券配置 的券名稱（例 Sport Free Bet 5）；礼金／积分顯示活動後台設定的獎勵名稱，沒有名稱時顯示 奖励类型；免费投注券／免费旋转券顯示第三方券名稱。</li></ul></td></tr>
   <tr><td class="c">奖励内容<span class="tg m">調整</span></td><td><ul><li>本模板顯示「₱面額 x N 张」（例 ₱5 x 1 张）：面額＝該券在 优惠券配置 的 投注面额，N＝該項次設定的 张数。</li></ul></td></tr>
   <tr><td class="c">券ID 欄<span class="tg n">新增</span></td><td><ul><li>新增，放在 奖励内容 後面，用來看這次領取送出的是哪一張券。</li><li>優惠券類：顯示該次領取派出的券在 积分商城 › 优惠券管理 › 优惠券记录 的「优惠券ID」。</li><li>免费旋转券、免费投注券：有券編號，顯示 积分商城 › 免费旋转管理 › 免费项目发送记录 的「免费旋转券编号」。</li><li>一次領取算一筆；张数大於 1 時，該次派出的全部券 ID 列在同一格，顯示方式與 活动列表 的 黑名单 欄相同：以逗號分隔，較多時只顯示前幾個並以「+N」表示其餘數量，滑鼠移上顯示全部。</li><li><span class="rd">待审核 的列：券是否要審核通過、派發後才產生券 ID，由 RD 確認；若是，待审核 與 已拒绝 的列這一欄顯示「-」。</span></li><li>礼金、积分等沒有券的獎勵顯示「-」。</li></ul></td></tr>
-    <tr><td class="c">奖励项目 欄（原 天数）<span class="tg m">調整</span></td><td><ul><li>調整欄位名稱：「天数」改名「奖励项目」，對應各活動的贈送項目。</li><li>周卡活动、节庆特别活动：簽到的第幾天（Day N）。</li><li>本模板：奖励配置 的項次（项次N）。</li><li>预约活动、联名挑战活动，以及 节庆特别活动 非簽到的記錄：沒有對應項目，顯示「–」。</li><li>欄名後加「?」圖示，滑入顯示各活動對應的項目（文案如下方示意）。</li></ul></td></tr>
+    <tr><td class="c">天数</td><td><ul><li>與原模板邏輯相同：周卡活动、节庆特别活动 顯示簽到的第幾天。</li><li>本模板不記錄項次，這一欄是空值，顯示「-」。</li></ul></td></tr>
   <tr><td class="c">申请领取时间、审核时间</td><td><ul><li>申请领取时间＝會員點擊領取的時間。</li><li>审核时间＝系統派券時間：自動通過時與 申请领取时间 相同；觸發風控進人工審核時為審核完成的時間，待审核 顯示「-」。</li></ul></td></tr>
   <tr><td class="c">状态</td><td><ul><li>與原模板邏輯相同：待审核／已通过／已拒绝（與 派奖审核 頁是同一筆記錄，這頁的文字為 已通过／已拒绝）。</li><li>未觸發風控的領取：已通过。</li><li>觸發風控，风控审核＝人工审核：待审核；審核後轉 已通过 或 已拒绝。</li><li>觸發風控，风控审核＝自动拒绝：已拒绝。</li></ul></td></tr>
 </table>
-<div class="tipdemo">
-  <div class="cap">「奖励项目」欄名後「?」圖示滑鼠移上時的示意</div>
-  <div class="gray"><div class="card">
-    <div class="frow" style="margin-top:88px"><div class="tipa">周卡活动、节庆特别活动：签到的第几天（Day N）<br>体育活动：奖励配置的第几个项次（项次N）<br>其他活动：没有对应项目，显示「–」</div><table class="adm" style="width:140px"><tr><th>奖励项目<span class="q on">?</span></th></tr><tr><td>项次1</td></tr></table></div>
-  </div></div>
-</div>
 <h3>11-3 优惠券记录（积分商城 › 优惠券管理 › 优惠券记录）</h3>
 <div class="mock">
   <div class="crumb">位置 <i>›</i> 优惠券管理</div>
@@ -2006,6 +1999,11 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); }
 <table class="spec">
   <colgroup><col style="width:90px"><col style="width:120px"><col></colgroup>
   <tr><th>版本</th><th>日期</th><th>修改內容</th></tr>
+  <tr><td class="c">V3.2</td><td class="c">2026-11-30</td><td><ul>
+    <li>步驟 3「KYC 验证」：選項由三個（未认证／部分认证／已认证）改為兩個「未认证（含部分认证）」「已认证」，一樣是多選；步驟 3 的示意、規則、「?」提示示意、提示表與互動原型同步。</li>
+    <li>派奖审核：拿掉「奖励项目」欄（示意表與規則）。</li>
+    <li>活动数据统计：「奖励项目」欄改回原本的「天数」欄；本模板不記錄項次，這一欄是空值、顯示「-」；拿掉「奖励项目」的「?」提示。</li>
+  </ul></td></tr>
   <tr><td class="c">V3.1</td><td class="c">2026-11-23</td><td><ul>
     <li>活動未開始、活動已結束時點擊任務卡的 toast，文字由中文改為英文：<ul>
       <li>活動未開始：「This promotion hasn’t started yet. Please check back soon.」（原「活动尚未开始」）</li>
@@ -2151,7 +2149,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); }
       +'<div class="row"><div class="lb">3. 新会员限制:</div><div class="fd"><span class="sw dis"></span><span>活动开始后注册的新会员</span></div></div>'
       +'<div class="row"><div class="lb">4. 会员等级:</div><div class="fd"><select disabled style="width:360px"><option>全选</option></select></div></div>'
       +'<div class="row"><div class="lb">5. 用户标签:</div><div class="fd"><select disabled style="width:360px"><option>请选择用户标签</option></select></div></div>'
-      +'<div class="row"><div class="lb"><span class="req">*</span>6. KYC 验证:</div><div class="fd">'+['未认证','部分认证','已认证'].map(function(k){return '<label class="ck"><input type="checkbox" name="f_kyc" value="'+k+'"'+(A.kyc.indexOf(k)>=0?' checked':'')+'><span>'+k+'</span></label>';}).join('')+'</div></div>'
+      +'<div class="row"><div class="lb"><span class="req">*</span>6. KYC 验证:</div><div class="fd">'+['未认证（含部分认证）','已认证'].map(function(k){return '<label class="ck"><input type="checkbox" name="f_kyc" value="'+k+'"'+(A.kyc.indexOf(k)>=0?' checked':'')+'><span>'+k+'</span></label>';}).join('')+'</div></div>'
       +'<div class="ttl">黑名单设置</div>'
       +'<div class="row"><div class="lb">黑名单:</div><div class="fd"><textarea id="f_black" style="width:360px;height:32px;padding:5px 15px" placeholder="请输入,以逗号分隔多个用户名">'+esc(A.black)+'</textarea></div></div>'
       +'<div class="row"><div class="lb">用户标签:</div><div class="fd"><select disabled style="width:360px"><option>请选择用户标签</option></select></div></div>';
@@ -2265,7 +2263,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); }
     // balls
     var DEFS='<defs><radialGradient id="gbp" cx="36%" cy="30%" r="68%"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".35" stop-color="#F3CC5A"/><stop offset=".75" stop-color="#B8841F"/><stop offset="1" stop-color="#5C3A08"/></radialGradient></defs>'; var SE='<path d="M3.5 22 Q32 6 60.5 22 M3.5 42 Q32 58 60.5 42 M32 3 V61 M15 9 Q38 32 15 55 M49 9 Q26 32 49 55"';
     $$('#fePhone .hcard').forEach(function(c,i){var st=c.classList.contains('locked')?'locked':c.classList.contains('done')?'done':'used'; c.querySelector('svg').innerHTML=st=='locked'?DEFS+'<circle cx="32" cy="32" r="29" fill="rgba(20,50,160,.18)" stroke="#3F86FF" stroke-width="1.6"/>'+SE+' stroke="#3F86FF" stroke-width="1.3" fill="none"/>':st=='used'?DEFS+'<circle cx="32" cy="32" r="29" fill="#4a4f66" stroke="#2a2f45" stroke-width="1"/>'+SE+' stroke="#2a2f45" stroke-width="2" fill="none"/>':DEFS+'<circle cx="32" cy="32" r="29.5" fill="url(#gbp)" stroke="#3a2608" stroke-width="1"/>'+SE+' stroke="#2a1a06" stroke-width="2.2" fill="none" opacity=".85"/>'; if(sel&&items.indexOf(sel.it)==i)c.classList.add('sel'); c.onclick=function(){window.__feSel=i;drawPhone(); if(!inAct){feToast(naMsg);return;} var nc=$$('#fePhone .hcard')[i]; if(nc&&nc.classList.contains('done')){var d1=document.createElement('i'); d1.className='fxd'; var d2=document.createElement('i'); d2.className='fxd b'; nc.appendChild(d1); nc.appendChild(d2); setTimeout(function(){d1.remove();d2.remove();},12000);}};});
-    var cb=$('#feClaim'); if(cb)cb.onclick=function(){if(a.kyc.indexOf(kyc)<0){feDialog('Complete identity verification(KYC) to claim your daily Sport Free Bet and unlock more benefits.',function(){msg.textContent='（模擬）已導向 KYC 驗證頁，完成後導回活動頁';});return;} if($('#simFail').value=='1'){feToast('Unable to claim your Free Bet. Please try again later.');return;} claimed[sel.key]=true; drawPhone();};
+    var cb=$('#feClaim'); if(cb)cb.onclick=function(){if(a.kyc.indexOf(kyc=='已认证'?'已认证':'未认证（含部分认证）')<0){feDialog('Complete identity verification(KYC) to claim your daily Sport Free Bet and unlock more benefits.',function(){msg.textContent='（模擬）已導向 KYC 驗證頁，完成後導回活動頁';});return;} if($('#simFail').value=='1'){feToast('Unable to claim your Free Bet. Please try again later.');return;} claimed[sel.key]=true; drawPhone();};
     var ub=$('#feUse'); if(ub)ub.onclick=function(){msg.textContent='（模擬）已導向體育頁 Featured；按「模擬把選中項次的券用掉」可看 Used 狀態';};
     var na=$('#feNA'); if(na)na.onclick=function(){feToast(naMsg);};
     var usb=$('#simUse'); if(usb)usb.onclick=function(){if(sel&&claimed[sel.key]){usedMap[sel.key]=true;drawPhone();}};
