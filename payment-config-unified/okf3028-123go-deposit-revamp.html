@@ -496,31 +496,11 @@
 <table class="spec" id="f5"><colgroup><col style="width:150px"><col></colgroup>
 <tr><th>項目</th><th>內容</th></tr>
 <tr><td class="c">前台 API</td><td><ul><li>充值配置改接 V3：<code>/api/front/rechcfg/v3/mapRech</code>。</li><li>充值下單改接 V6：<code>/api/front/userrech/v6/onlinepay/new</code>。</li></ul></td></tr>
-<tr><td class="c">新舊版範圍</td><td><ul><li>V3（充值配置）＋V6（充值下單）：123GO 新版前端（PC／H5）與新版 APP，讀「充值展示配置（新）」TAB。</li><li>V2（充值配置）＋V5（充值下單）：未更新至新版的 123GO APP，讀「充值展示配置」TAB。</li></ul></td></tr>
 </table>
 
 <h2 id="g3">五、上線安排</h2>
 <div class="block"><ul class="plain">
 <li>UAT 版本：</li>
-<li>生產版本：</li>
-</ul></div>
-<h3 id="s0">前置作業（前端上線前完成）</h3>
-<table class="spec"><colgroup><col style="width:60px"><col style="width:120px"><col></colgroup>
-<tr><th>順序</th><th>負責</th><th>事項</th></tr>
-<tr><td class="c">1</td><td class="c">後端</td><td>123GO 管理後台開啟「充值展示配置（新）」TAB。</td></tr>
-<tr><td class="c">2</td><td class="c">後端</td><td>充值 V2 校正，約 30 分鐘；校正後觀察，約 30 分鐘。</td></tr>
-<tr><td class="c">3</td><td class="c">後端</td><td>下 SQL，把 123GO「充值展示配置」TAB的設定同步到「充值展示配置（新）」TAB。</td></tr>
-</table>
-<h3 id="s1">上線順序</h3>
-<table class="spec"><colgroup><col style="width:60px"><col style="width:120px"><col></colgroup>
-<tr><th>順序</th><th>負責</th><th>事項</th></tr>
-<tr><td class="c">1</td><td class="c">前端</td><td>發佈生產，發佈後確認。</td></tr>
-<tr><td class="c">2</td><td class="c">APP</td><td>送審。</td></tr>
-</table>
-<h3>生效時點</h3>
-<div class="block"><ul class="plain">
-<li>前端發佈生產後，123GO 的 PC、H5 改讀「充值展示配置（新）」TAB。</li>
-<li>APP 送審上架後，會員更新到新版 APP 才改讀「充值展示配置（新）」TAB；沒更新的繼續讀「充值展示配置」TAB。</li>
 </ul></div>
 </div>
 
@@ -532,9 +512,6 @@
 </ul></div>
 <div class="flow"><ol>
 <li><b>端別</b>：PC、H5、APP 都適用，以下每一層三端相同。</li>
-<li><b>前台版本</b><ul>
- <li>新版前端、新版 APP → 讀「充值展示配置（新）」TAB，進入下一層。</li>
- <li>未更新至新版的 APP → 讀「充值展示配置」TAB，不走本頁的判斷。</li></ul></li>
 <li><b>入口的充值方式</b><ul>
  <li>兌換碼 → 只看入口的「前台是否显示」：是就顯示，否就不顯示。點入口後展示兌換區塊，不走下面的判斷。渠道停用時充值頁無法進入，兌換碼入口也無法展示，這是進不了頁面所致，與兌換碼的設定無關。</li>
  <li>其他充值方式 → 進入下一層。</li></ul></li>
@@ -570,7 +547,7 @@
 </ol></div>
 
 <h3>情境窮舉：子渠道結果</h3>
-<div class="block"><ul class="plain"><li>對應上面第 5～7 層。前提：充值方式不是兌換碼。</li></ul></div>
+<div class="block"><ul class="plain"><li>對應上面第 4～6 層。前提：充值方式不是兌換碼。</li></ul></div>
 <table class="spec"><colgroup><col style="width:110px"><col style="width:220px"><col style="width:130px"><col></colgroup>
 <tr><th>渠道狀態</th><th>商戶生效狀態（含預約維護）</th><th>子渠道状态</th><th>這個子渠道</th></tr>
 <tr><td class="c">停用</td><td class="c">任意</td><td class="c">任意</td><td>不可見（充值全部不顯示）</td></tr>
@@ -585,7 +562,7 @@
 </table>
 
 <h3>情境窮舉：入口呈現</h3>
-<div class="block"><ul class="plain"><li>對應上面第 9～10 層。</li></ul></div>
+<div class="block"><ul class="plain"><li>對應上面第 8～9 層。</li></ul></div>
 <table class="spec"><colgroup><col style="width:110px"><col style="width:110px"><col style="width:120px"><col style="width:120px"><col style="width:140px"><col></colgroup>
 <tr><th>前台是否显示</th><th>可見子渠道數</th><th>子渠道結果</th><th>子渠道前台展示</th><th>入口</th><th>點入口後</th></tr>
 <tr><td class="c">否</td><td class="c">任意</td><td class="c">任意</td><td class="c">任意</td><td class="c">不顯示</td><td>—</td></tr>
