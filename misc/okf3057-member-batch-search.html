@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台会员查询新增批量查询</title>
+<style>
+  :root{
+    --ink:#1f2733; --sub:#5b6676; --line:#dfe4ec; --bg:#f4f6fa; --card:#fff;
+    --brand:#2f5bd8; --mark:#e5322d; --el-blue:#409eff; --el-red:#f56c6c; --el-purple:#7c5cff;
+    --el-border:#dcdfe6; --el-ph:#c0c4cc; --el-text:#606266;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif}
+  .tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 24px;height:52px}
+  .tabs .ttl{font-weight:700;margin-right:24px;white-space:nowrap}
+  .tabs button{appearance:none;border:0;background:none;font:inherit;color:var(--sub);padding:14px 14px;cursor:pointer;border-bottom:3px solid transparent}
+  .tabs button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+  .wrap{display:flex;align-items:flex-start}
+  nav.toc{position:sticky;top:52px;width:232px;flex:none;height:calc(100vh - 52px);overflow:auto;padding:20px 12px 40px 20px;border-right:1px solid var(--line);background:#fff}
+  nav.toc .h{font-size:12px;color:var(--sub);letter-spacing:.08em;margin:0 0 8px 8px}
+  nav.toc a{display:block;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.45}
+  nav.toc a:hover{background:#eef2fb;color:var(--brand)}
+  nav.toc a.s{padding-left:22px;color:var(--sub);font-size:13px}
+  main{flex:1;min-width:0;padding:28px 36px 80px;max-width:1180px}
+  h1{font-size:24px;margin:0 0 4px;line-height:1.4}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:24px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-bottom:20px;scroll-margin-top:68px}
+  h2{font-size:18px;margin:0 0 12px}
+  h3{font-size:15px;margin:22px 0 8px;scroll-margin-top:68px}
+  ol.pl{margin:0;padding-left:22px}
+  .path{display:inline-block;background:#eef2fb;color:#23408f;border-radius:6px;padding:2px 10px;font-weight:600}
+  table.rule{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  table.rule th,table.rule td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+  table.rule th{background:#f7f9fc;font-weight:600;white-space:nowrap}
+  table.rule td.n{width:52px;text-align:center}
+  table.rule td.i{width:168px;font-weight:600}
+  .ln{margin:2px 0}
+  .ln b{display:inline-block;min-width:48px;color:var(--sub);font-weight:600}
+  .ln.g b{color:#1a7f4b}
+  .ln.d b{color:#c62828}
+  .ln ul{margin:4px 0 4px 48px;padding-left:18px}
+  .mk{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--mark);color:#fff;font:700 13px/1 Arial,sans-serif;flex:none}
+  table.in{border-collapse:collapse;margin:6px 0 4px 48px;font-size:13.5px}
+  table.in th,table.in td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  table.in th{background:#f7f9fc}
+  .note{margin:6px 0 6px 48px;padding:6px 12px;border-left:4px solid #e0a100;font-weight:600}
+  .opt{border:1px dashed #b9c3d6;border-radius:8px;padding:8px 12px;margin:6px 0 6px 48px;background:#fbfcfe}
+  .opt strong{color:var(--brand)}
+  .cap{font-size:13px;color:var(--sub);margin:6px 0 0}
+  code{background:#f1f3f7;border-radius:4px;padding:1px 6px;font:13px/1.6 Menlo,Consolas,monospace}
+
+  /* ===== 後台示意（Element UI 樣式） ===== */
+  .mockbox{border:1px solid var(--line);border-radius:8px;background:#e8edf5;padding:14px;overflow:auto}
+  .adm{background:#fff;border-radius:4px;padding:14px 12px 16px;width:1420px;zoom:.7;font:12px/1 "Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--el-text)}
+  .adm .loc{font-size:14px;color:#303133;margin:0 0 14px 4px}
+  .adm .row{display:flex;gap:5px;margin-bottom:8px;align-items:center;position:relative}
+  .f{height:32px;border:1px solid var(--el-border);border-radius:4px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:#fff;white-space:nowrap;overflow:hidden;flex:none;color:var(--el-text)}
+  .f.ph{color:var(--el-ph)}
+  .f.sel::after{content:"";width:6px;height:6px;border-right:1px solid #c0c4cc;border-bottom:1px solid #c0c4cc;transform:rotate(45deg) translateY(-2px);margin-left:6px;flex:none}
+  .f .sfx{color:var(--el-ph);font-size:12px;transform:translateY(-6px)}
+  .w110{width:110px}.w168{width:168px}.w350{width:350px}.w400{width:400px}
+  .f.rng{justify-content:flex-start;gap:0;color:var(--el-ph)}
+  .f.rng i{font-style:normal;margin-right:8px}
+  .f.rng span{flex:1;text-align:center}
+  .f.rng em{font-style:normal;color:#303133;padding:0 6px}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--el-blue);font-size:14px;margin:0 8px 0 4px}
+  .chk::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:2px;background:var(--el-blue);color:#fff;font-size:11px}
+  .b{height:32px;padding:0 15px;border-radius:3px;color:#fff;background:var(--el-blue);display:inline-flex;align-items:center;font-size:12px;white-space:nowrap;flex:none;position:relative}
+  .b.red{background:var(--el-red)}.b.pur{background:var(--el-purple)}
+  .b.plain{background:#fff;color:var(--el-text);border:1px solid var(--el-border)}
+  .brow{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;align-items:center}
+  .rm{outline:2px dashed var(--mark);outline-offset:2px;position:relative;overflow:visible}
+  .rm::before{content:"";position:absolute;left:6px;right:6px;top:50%;border-top:1.5px solid var(--mark)}
+  .new{outline:2px solid var(--mark);outline-offset:2px}
+  .pin{position:absolute;top:-13px;right:-11px;z-index:2;width:24px;height:24px;font-size:14px}
+  .pin.l{right:auto;left:-13px}
+  .act{position:relative;margin-left:14px;font-size:14px;color:#606266;white-space:nowrap}
+  .act .pin{right:-30px;top:-6px}
+  .states{display:flex;gap:36px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .states .st{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
+  .states .b{zoom:.9}
+
+  .dlgwrap{background:rgba(0,0,0,.42);border-radius:8px;padding:26px;display:flex;justify-content:center}
+  .dlg{width:640px;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.3);font:14px/1.4 "Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--el-text)}
+  .dlg .hd{padding:20px 20px 10px;display:flex;justify-content:space-between;font-size:18px;color:#303133}
+  .dlg .hd span:last-child{color:#909399;font-size:16px}
+  .dlg .bd{padding:18px 28px 6px}
+  .dlg .tip{color:#f00;margin:0 0 18px 108px;position:relative;display:inline-block;font-size:13px}
+  .dlg .fi{display:flex;margin-bottom:18px;align-items:flex-start;position:relative}
+  .dlg .fi>label{width:96px;text-align:right;padding-right:12px;line-height:32px;flex:none}
+  .dlg .fi>label::before{content:"*";color:var(--el-red);margin-right:4px}
+  .dlg .rad{display:flex;gap:24px;line-height:32px;position:relative}
+  .dlg .rad span:not(.mk){display:flex;align-items:center;gap:8px}
+  .dlg .rad span:not(.mk)::before{content:"";width:12px;height:12px;border:1px solid var(--el-border);border-radius:50%;background:#fff}
+  .dlg .rad span.on:not(.mk){color:var(--el-blue)}
+  .dlg .rad span.on:not(.mk)::before{border:4px solid var(--el-blue);width:6px;height:6px}
+  .dlg .ta{height:132px;border:1px solid var(--el-border);border-radius:4px;padding:8px 12px;color:var(--el-ph);font-size:13px;position:relative}
+  .dlg .fc{flex:1;min-width:0;position:relative}
+  .dlg .sl{height:36px;border:1px solid var(--el-border);border-radius:4px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;color:var(--el-text);position:relative}
+  .dlg .sl::after{content:"";width:7px;height:7px;border-right:1px solid #c0c4cc;border-bottom:1px solid #c0c4cc;transform:rotate(45deg) translateY(-3px)}
+  ul.pk,table.pk,div.pk{background:#ffe3ea}
+  table.in.pk th{background:#ffd3df}
+  .pk{background:#ffd3df;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .dlg .under{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:1px 2px}
+  .dlg .cnt{color:var(--el-text);font-size:14px;position:relative;display:inline-block}
+  .dlg .cnt .pin{right:-12px;top:-22px}
+  .dlg .tip2{color:#f00;font-size:13px}
+  .dlg .ft{padding:10px 20px 20px;display:flex;justify-content:flex-end;gap:10px;align-items:center}
+  .dlg .ft .b{height:32px;font-size:12px}
+  .dlg .ft .sp{flex:1}
+  .dlg .tip .pin{right:-34px;top:-3px}
+
+  .log table{width:100%;border-collapse:collapse;font-size:14px}
+  .log th,.log td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  .log th{background:#f7f9fc}
+  /* ===== 互動原型 ===== */
+  #tab-proto{max-width:none}
+  .pgrid{display:grid;grid-template-columns:264px minmax(0,1fr);gap:20px;align-items:start}
+  .scn{position:sticky;top:68px;max-height:calc(100vh - 84px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .scn h3{margin:0 0 8px;font-size:15px}
+  .scn .grp{font-size:12px;color:var(--sub);margin:12px 0 4px;letter-spacing:.04em}
+  .scn button{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;line-height:1.45;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:6px;cursor:pointer;color:var(--ink)}
+  .scn button:hover{border-color:var(--brand);color:var(--brand)}
+  .scn button.on{background:#eef2fb;border-color:var(--brand);color:var(--brand);font-weight:600}
+  .ptable{width:100%;border-collapse:collapse;font-size:13px}
+  .ptable th,.ptable td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap}
+  .ptable th{background:#f7f9fc}
+  .ptable td.e{color:#b6bdc9}
+  .ptable tr.hit td{background:#fff7d6}
+  .hintbox{scroll-margin:80px 0 40px;border-left:4px solid var(--brand);background:#f3f6fd;border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 16px}
+  .hintbox b{color:var(--brand)}
+  .hintbox ol{margin:4px 0 4px 0;padding-left:20px}
+  .modebar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .modebar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .pm{background:#fff;border:1px solid var(--el-border);border-radius:4px;padding:14px;font:12px/1.4 "Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--el-text)}
+  .pm .loc{font-size:14px;color:#303133;margin:0 0 12px 2px}
+  .pm .qrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .pm select,.pm input[type=text]{height:32px;border:1px solid var(--el-border);border-radius:4px;padding:0 10px;font:inherit;color:var(--el-text);background:#fff;outline:none}
+  .pm select:focus,.pm input[type=text]:focus,.pdlg select:focus,.pdlg textarea:focus{border-color:var(--el-blue)}
+  .pm input[type=text]::placeholder,.pdlg textarea::placeholder{color:var(--el-ph)}
+  .pm .ck{display:flex;align-items:center;gap:6px;color:var(--el-blue);font-size:14px;margin:0 6px;cursor:pointer}
+  .ebtn{height:32px;padding:0 15px;border-radius:3px;border:1px solid var(--el-blue);color:#fff;background:var(--el-blue);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+  .ebtn:hover{opacity:.88}
+  .ebtn.plain{background:#fff;color:var(--el-text);border-color:var(--el-border)}
+  .ebtn.plain:hover{color:var(--el-blue);border-color:#c6e2ff;background:#ecf5ff;opacity:1}
+  .pm .act2{font-size:14px;color:var(--el-text);margin-left:6px}
+  .pm .ptable{font-size:12px;margin-top:6px}
+  .pm .tot{text-align:right;margin-top:8px;font-size:13px}
+  .pm .emptyrow td{text-align:center;color:#909399;padding:22px}
+  .nt{margin:-2px 0 14px;padding:10px 14px;background:#fff7d6;border:1px solid #f0c94a;border-left:6px solid #f0b400;border-radius:0 8px 8px 0;font-weight:700;font-size:16px;color:#5a4300}
+  .opnote{margin:0 0 12px;padding:10px 14px;border:1px solid #ffc999;border-left:6px solid #ff7a00;border-radius:0 8px 8px 0;background:#fff6ee;font-weight:600;font-size:15px}
+  .opsw{display:inline-block;width:34px;height:16px;border:2px solid #ff7a00;border-radius:4px;vertical-align:-3px;margin-right:6px;background:#fff}
+  .adm.live .op{outline:3px solid #ff7a00 !important;outline-offset:1px;border-radius:4px}
+  .calc{font-size:15px}
+  .calc .rline{margin-bottom:8px}
+  .calc .dt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
+  .calc .tag{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;margin-right:6px;background:#eef2fb;color:#23408f}
+  .calc .ok{color:#1a7f4b}.calc .no{color:#c62828}
+  .calc table{border-collapse:collapse;margin-top:6px}
+  .calc td,.calc th{border:1px solid var(--line);padding:4px 9px;text-align:left;font-size:13px}
+  .calc th{background:#f7f9fc}
+  #p-fit{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#e8edf5;padding:10px}
+  .adm.live{zoom:1;width:1420px}
+  .adm.live .off{cursor:not-allowed}
+  .adm.live .fx{height:32px;border:1px solid var(--el-border);border-radius:4px;padding:0 10px;font:inherit;color:var(--el-text);background:#fff;outline:none;flex:none}
+  .adm.live .fx:focus{border-color:var(--el-blue)}
+  .adm.live input.fx::placeholder{color:var(--el-ph)}
+  .adm.live .chk2{display:flex;align-items:center;gap:8px;color:var(--el-blue);font-size:14px;margin:0 8px 0 4px;cursor:pointer}
+  .adm.live .act2{font-size:14px;color:var(--el-text);margin-left:14px;white-space:nowrap}
+  .adm .lst{border:1px solid #ebeef5;border-radius:4px;margin-top:14px;padding:12px}
+  .adm .reg{text-align:right;color:#f00;font-size:14px;margin-bottom:6px}
+  .adm .lscroll{overflow-x:auto}
+  .eltb{border-collapse:collapse;font-size:14px;color:var(--el-text);width:100%}
+  .eltb th{background:#f5f7fa;color:#909399;font-weight:600;text-align:center;padding:12px 10px;border:1px solid #ebeef5;white-space:nowrap}
+  .eltb td{border:1px solid #ebeef5;padding:10px 12px;vertical-align:middle;line-height:27px;white-space:nowrap}
+  .eltb td.c{text-align:center}
+  .eltb .tg{display:inline-block;border-radius:4px;padding:0 9px;line-height:22px;font-size:12px;border:1px solid}
+  .eltb .tg.g{color:#67c23a;background:#f0f9eb;border-color:#e1f3d8}
+  .eltb .tg.r{color:#f56c6c;background:#fef0f0;border-color:#fde2e2}
+  .eltb .tg.y{color:#e6a23c;background:#fdf6ec;border-color:#faecd8}
+  .eltb .tg.n{color:#909399;background:#f4f4f5;border-color:#e9e9eb}
+  .eltb .av{width:48px;height:48px;border-radius:50%;background:#c0c4cc;display:inline-block}
+  .eltb .red{color:#f00}
+  .eltb .lk{color:var(--el-blue);margin:0 5px;font-weight:600;font-size:12px}
+  .eltb .mb{display:inline-block;border:1px solid var(--el-border);border-radius:3px;padding:0 14px;line-height:30px;font-size:12px}
+  .eltb .empty td{text-align:center;color:#909399;padding:26px}
+  .adm .pager{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px;font-size:13px}
+  .adm .pager .pg{min-width:20px;text-align:center;color:#c0c4cc}
+  .adm .pager .pg.cur{color:var(--el-blue);font-weight:700}
+  .pov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding-top:12vh}
+  .pdlg{width:640px;max-width:calc(100vw - 24px);background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.3);font:14px/1.4 "Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--el-text)}
+  .pdlg .hd{padding:20px 20px 10px;display:flex;justify-content:space-between;font-size:18px;color:#303133}
+  .pdlg .hd button{border:0;background:none;font-size:16px;color:#909399;cursor:pointer}
+  .pdlg .bd{padding:18px 28px 6px}
+  .pdlg .fi{display:flex;margin-bottom:18px;align-items:flex-start}
+  .pdlg .fi>label{width:96px;text-align:right;padding-right:12px;line-height:36px;flex:none}
+  .pdlg .fi>label::before{content:"*";color:var(--el-red);margin-right:4px}
+  .pdlg .fc{flex:1;min-width:0}
+  .pdlg select{width:100%;height:36px;border:1px solid var(--el-border);border-radius:4px;padding:0 12px;font:inherit;color:var(--el-text);background:#fff;outline:none}
+  .pdlg textarea{width:100%;height:132px;border:1px solid var(--el-border);border-radius:4px;padding:8px 12px;font:inherit;font-size:13px;color:var(--el-text);resize:vertical;outline:none;display:block}
+  .pdlg textarea.err,.pdlg textarea.err:focus{border-color:#f56c6c}
+  .pdlg .under{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .pdlg .tip2{color:#f00;font-size:13px}
+  .pdlg .cnt{font-size:14px}
+  .pdlg .ft{padding:10px 20px 20px;display:flex;gap:10px;align-items:center}
+  .pdlg .ft .sp{flex:1}
+  .ptoast{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:60;background:#fef0f0;border:1px solid #fde2e2;color:#f56c6c;border-radius:4px;padding:12px 22px;font-size:14px;min-width:300px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  @media (max-width:1000px){.pgrid{grid-template-columns:1fr}.scn{position:static;max-height:none}}
+  [hidden]{display:none!important}
+  @media (max-width:900px){nav.toc{display:none}main{padding:20px 14px 60px}}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <span class="ttl">后台会员查询新增批量查询</span>
+  <button class="on" data-tab="spec">規格</button>
+  <button data-tab="proto">互動原型</button>
+  <button data-tab="log">版本更新紀錄</button>
+</div>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <div class="h">目錄</div>
+    <a href="#s1">一、需求目的</a>
+    <a href="#s2">二、調整位置</a>
+    <a href="#s3">三、查詢區</a>
+    <a class="s" href="#s3-1">3-1 移除「批量输入账号」欄位</a>
+    <a class="s" href="#s3-2">3-2 新增「批量查询」按鈕</a>
+    <a class="s" href="#s3-3">3-3 按鈕後面顯示生效中的批量條件</a>
+    <a href="#s4">四、「批量查询」彈窗</a>
+    <a class="s" href="#s4-1">4-1 查询类型</a>
+    <a class="s" href="#s4-2">4-2 查询内容</a>
+    <a class="s" href="#s4-3">4-3 提醒文字與筆數</a>
+    <a class="s" href="#s4-4">4-4 清空</a>
+    <a class="s" href="#s4-5">4-5 取消</a>
+    <a class="s" href="#s4-6">4-6 确定</a>
+    <a class="s" href="#s4-7">4-7 再次開啟彈窗</a>
+    <a href="#s5">五、查詢規則</a>
+    <a class="s" href="#s5-1">5-1 比對方式</a>
+    <a class="s" href="#s5-2">5-2 批量條件的保留</a>
+    <a class="s" href="#s5-3">5-3 與查詢區其他條件</a>
+    <a class="s" href="#s5-4">5-4 與「个人资料」關鍵字同時有值</a>
+  </nav>
+
+  <main id="tab-spec">
+    <h1>后台会员查询新增批量查询</h1>
+    <div class="meta">V1　2026-12-22</div>
+
+    <section id="s1">
+      <h2>一、需求目的</h2>
+      <ol class="pl">
+        <li>「用户管理 › 会员」查詢區的「搜索」按鈕後面新增「批量查询」按鈕，可用账号、手机号、邮箱、真实姓名批量查詢會員。</li>
+        <li>查詢區的「批量输入账号」欄位移除，批量账号查詢併入「批量查询」。</li>
+      </ol>
+    </section>
+
+    <section id="s2">
+      <h2>二、調整位置</h2>
+      <div>管理後台：<span class="path">用户管理 › 会员</span></div>
+    </section>
+
+    <section id="s3">
+      <h2>三、查詢區</h2>
+      <div class="mockbox">
+        <div class="adm">
+          <div class="loc">位置 &gt; 会员</div>
+          <div class="row">
+            <div class="f sel w110">全部国家</div><div class="f sel w110">全部币种</div><div class="f sel w110">全部状态</div><div class="f sel w110">所有用户层级</div>
+            <div class="f sel w168">所有身分证件类别</div><div class="f sel w168">所有总代/投注站</div><div class="f sel w110">设备类型</div><div class="f sel w110">账号</div>
+            <div class="f ph w168">账号/名/邮箱/手机号/身分证字号</div><div class="f ph w110">推广人账号</div>
+          </div>
+          <div class="row">
+            <div class="f ph w110">最小金额<span class="sfx">PHP</span></div><div class="f ph w110">最大金额<span class="sfx">PHP</span></div>
+            <div class="f rng w350"><i>▦</i><span>锁定开始日期</span><em>~</em><span>锁定结束日期</span></div>
+            <div class="f rng w400"><i>◷</i><span>注冊起始时间</span><em>~</em><span>注册结束时间</span></div>
+            <div class="f rng w400"><i>◷</i><span>KYC通过起始时间</span><em>~</em><span>KYC通过截止时间</span></div>
+          </div>
+          <div class="row">
+            <div class="f sel w110">kyc 状态</div><div class="f ph w110">未登录最小天数</div><div class="f ph w110">未登录最大天数</div><div class="f ph w110">所属代理</div><div class="f ph w110">存款次数大于</div>
+            <div class="f sel w110">不限制电话号码</div><div class="f sel w168">平台会员</div><div class="f ph w110">邀请码</div>
+            <div class="f ph w168 rm">批量输入账号，使用逗号隔开<span class="mk pin">1</span></div>
+            <div class="f sel ph w168">全部标签</div>
+          </div>
+          <div class="row">
+            <div class="f sel ph w110">全部产品偏好</div><div class="f sel ph w110">vip等级</div><span class="chk">过滤测试用户</span><span style="width:120px"></span><span class="b">搜索</span><span class="b new" style="margin-left:10px">批量查询<span class="mk pin">2</span></span><span class="act">手机号：3 笔<span class="mk pin">3</span></span>
+          </div>
+          <div class="brow">
+            <span class="b red">导出用户电话</span><span class="b pur">导出用户邮箱</span><span class="b">批量更新用户资讯</span><span class="b">新增会员</span><span class="b">批量更新用户余额</span><span class="b">批量更新用户积分</span><span class="b">批量额度修改</span><span class="b">导出用户数据</span><span class="b">导出不隐藏用户数据</span><span class="b">批量导入用户</span>
+          </div>
+        </div>
+      </div>
+      <p class="cap">紅色虛線加刪除線＝移除的欄位；紅色實線＝新增的按鈕。示意為有生效中的批量條件時的畫面；沒有生效中的批量條件時，按鈕後面不顯示文字。</p>
+
+      <table class="rule">
+        <tr><th>項次</th><th>項目</th><th>規則</th></tr>
+        <tr id="s3-1"><td class="n"><span class="mk">1</span></td><td class="i">「批量输入账号，使用逗号隔开」欄位</td><td>
+          <div class="ln d"><b>刪除：</b>查詢區第三排、位於「邀请码」與「全部标签」之間的欄位移除；右側欄位依序往前遞補。</div>
+        </td></tr>
+        <tr id="s3-2"><td class="n"><span class="mk">2</span></td><td class="i">「批量查询」按鈕</td><td>
+          <div class="ln g"><b>新增：</b>查詢區的「搜索」按鈕後面新增「批量查询」按鈕；點擊後開啟「批量查询」彈窗。</div>
+        </td></tr>
+        <tr id="s3-3"><td class="n"><span class="mk">3</span></td><td class="i">按鈕後面顯示生效中的批量條件</td><td>
+          <div class="ln g"><b>新增：</b>有生效中的批量條件時，在「批量查询」按鈕後面以文字顯示查询类型與筆數，例：「手机号：3 笔」。沒有生效中的批量條件時，按鈕後面空白、不顯示文字。</div>
+        </td></tr>
+      </table>
+    </section>
+
+    <section id="s4">
+      <h2>四、「批量查询」彈窗</h2>
+      <div class="dlgwrap">
+        <div class="dlg">
+          <div class="hd"><span>批量查询</span><span>✕</span></div>
+          <div class="bd">
+            <div class="fi"><label>查询类型:</label>
+              <div class="fc"><div class="sl">账号<span class="mk pin">1</span></div></div>
+            </div>
+            <div class="fi"><label>查询内容:</label>
+              <div class="fc">
+                <div class="ta">批量输入资料，使用,区隔<span class="mk pin">2</span></div>
+                <div class="under"><div class="tip2">提醒：批量查询时，使用,区隔，最多只能输入500笔</div><div class="cnt">0/500<span class="mk pin">3</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="ft">
+            <span class="b plain">清 空<span class="mk pin">4</span></span>
+            <span class="sp"></span>
+            <span class="b plain">取 消<span class="mk pin">5</span></span>
+            <span class="b">确 定<span class="mk pin">6</span></span>
+          </div>
+        </div>
+      </div>
+
+      <table class="rule">
+        <tr><th>項次</th><th>項目</th><th>規則</th></tr>
+        <tr id="s4-1"><td class="n"><span class="mk">1</span></td><td class="i">查询类型</td><td>
+          <div class="ln g"><b>新增：</b>下拉選單，選項依序為「账号」「手机号」「邮箱」「真实姓名」；一次只能選一種；預設選「账号」。</div>
+        </td></tr>
+        <tr id="s4-2"><td class="n"><span class="mk">2</span></td><td class="i">查询内容</td><td>
+          <div class="ln g"><b>新增：</b>多行輸入框。以半形逗號「,」分隔。提示文字固定為「批量输入资料，使用,区隔」。</div>
+          <div class="ln"><b>原：</b>批量账号沒有筆數上限。</div>
+          <div class="ln g"><b>調整：</b>四種查询类型一次最多 500 筆。</div>
+        </td></tr>
+        <tr id="s4-3"><td class="n"><span class="mk">3</span></td><td class="i">提醒文字與筆數</td><td>
+          <div class="ln g"><b>新增：</b>顯示在「查询内容」輸入框下方的同一行，提醒文字靠左、筆數靠右：
+            <ul>
+              <li>提醒文字（靠左）：「提醒：批量查询时，使用,区隔，最多只能输入500笔」。</li>
+              <li>筆數（靠右）：格式「已輸入筆數/500」，輸入時即時更新。一筆的算法：
+                <ul>
+                  <li>以半形逗號「,」把「查询内容」切開，每一段有內容的算一筆。</li>
+                  <li>沒有內容的段不算：最前面或最後面多的逗號、連續兩個逗號之間。</li>
+                  <li>重複的資料各算一筆。</li>
+                </ul>
+                <table class="in" style="margin-left:0">
+                  <tr><th>查询内容</th><th>筆數</th></tr>
+                  <tr><td>（未輸入）</td><td>0/500</td></tr>
+                  <tr><td><code>okbet001</code></td><td>1/500</td></tr>
+                  <tr><td><code>okbet001,okbet002,okbet003</code></td><td>3/500</td></tr>
+                  <tr><td><code>okbet001,okbet002,</code></td><td>2/500</td></tr>
+                  <tr><td><code>okbet001,,okbet002</code></td><td>2/500</td></tr>
+                  <tr><td><code>okbet001,okbet001,okbet002</code></td><td>3/500</td></tr>
+                </table>
+              </li>
+            </ul>
+          </div>
+        </td></tr>
+        <tr id="s4-4"><td class="n"><span class="mk">4</span></td><td class="i">「清空」按鈕</td><td>
+          <div class="ln g"><b>新增：</b>清除「查询内容」輸入框的內容，彈窗不關閉；接著按「确定」後，生效中的批量條件才清除。</div>
+        </td></tr>
+        <tr id="s4-5"><td class="n"><span class="mk">5</span></td><td class="i">「取消」按鈕與右上角 ✕</td><td>
+          <div class="ln g"><b>新增：</b>關閉彈窗，不變更生效中的批量條件，不重新查詢。</div>
+        </td></tr>
+        <tr id="s4-6"><td class="n"><span class="mk">6</span></td><td class="i">「确定」按鈕</td><td>
+          <div class="ln g"><b>新增：</b>等同查詢：關閉彈窗，以目前「查询内容」內的資料，連同查詢區的條件一起查詢，列表回到第 1 頁；查詢後這份資料保留為生效中的批量條件。
+            <div style="margin:6px 0 0 48px">以下兩種情況例外：</div>
+            <ul>
+              <li>「查询内容」超過 500 筆：不查詢，彈窗不關閉，提示「最多只能输入500笔」，同時「查询内容」輸入框的外框反紅；把內容改到 500 筆以內後，外框恢復原本的樣子。</li>
+              <li>「查询内容」沒有資料：關閉彈窗，只以查詢區的條件查詢，沒有生效中的批量條件。</li>
+            </ul>
+          </div>
+        </td></tr>
+        <tr id="s4-7"><td class="n">—</td><td class="i">再次開啟彈窗</td><td>
+          <div class="ln g"><b>新增：</b>有生效中的批量條件時，開啟彈窗會帶出生效中的查询类型與查询内容。</div>
+        </td></tr>
+      </table>
+    </section>
+
+    <section id="s5">
+      <h2>五、查詢規則</h2>
+      <table class="rule">
+        <tr><th>項次</th><th>項目</th><th>規則</th></tr>
+        <tr id="s5-1"><td class="n">5-1</td><td class="i">比對方式</td><td>
+          <div class="ln g"><b>新增：</b>批量查詢除了账号，新增手机号、邮箱、真实姓名三種查询类型。每一筆的比對方式如下表。</div>
+          <div class="note">備註：下表的比對方式與表後的三條規則，都是後台目前的邏輯，本次不調整。</div>
+          <table class="in">
+            <tr><th>查询类型</th><th>比對方式</th><th>後台目前用這個邏輯的地方</th><th>例</th></tr>
+            <tr><td>账号</td><td>每一筆要和账号完全相等才符合；不分大小寫。</td><td>查詢區的「批量输入账号」欄位。<br>（「个人资料」下拉選「账号」的查詢是開頭符合，批量查詢不是。）</td><td>後台有 tom、tom01 兩個账号：<br>輸入 <code>tom</code>：只列出 tom<br>輸入 <code>TOM</code>：列出 tom<br>輸入 <code>to</code>：查不到</td></tr>
+            <tr><td>手机号</td><td>每一筆要和後台存的手机号完全相等才符合。</td><td>「个人资料」下拉選「手机号」的查詢。</td><td>後台存的是 09771111117：<br>輸入 <code>09771111117</code>：符合<br>輸入 <code>9771111117</code>、<code>639771111117</code>、<code>0977111111</code>：查不到</td></tr>
+            <tr><td>邮箱</td><td>每一筆要和後台存的邮箱完全相等才符合；大小寫也要一致。</td><td>「个人资料」下拉選「邮箱」的查詢。</td><td>後台存的是 BatchTest1117@test.com：<br>輸入 <code>BatchTest1117@test.com</code>：符合<br>輸入 <code>batchtest1117@test.com</code>、<code>BatchTest1117@test</code>：查不到</td></tr>
+            <tr><td>真实姓名</td><td>每一筆要和整個全名完全相等才符合；輸入的內容會先轉成大寫再比對，所以不分大小寫。</td><td>「个人资料」下拉選「真实姓名」的查詢。</td><td>後台存的是 JUAN SANTOS DELA CRUZ：<br>輸入 <code>juan santos dela cruz</code>：符合<br>輸入 <code>JUAN SANTOS</code>：查不到<br>輸入 <code>JUAN&nbsp;&nbsp;SANTOS DELA CRUZ</code>（中間多一個空白）：查不到</td></tr>
+          </table>
+          <ul style="margin-left:48px">
+            <li>同一筆資料對到多個會員時，全部列出。例：真实姓名 JUAN SANTOS DELA CRUZ 有 3 個同名的會員，3 個都列出。</li>
+            <li>查不到的資料不提示，列表只列出查得到的會員。例：輸入 <code>tom,nobody</code>，只列出 tom。</li>
+            <li>空白：只去掉整串「查询内容」最前面與最後面的空白，逗號後面的空白不會去掉。例：輸入 <code>tom, amy</code>，第二筆是前面多一個空白的「 amy」，只列出 tom。</li>
+          </ul>
+        </td></tr>
+        <tr id="s5-2"><td class="n">5-2</td><td class="i">批量條件的保留</td><td>
+          <div class="ln "><b>原：</b>「批量输入账号」欄位有值時，每次按「搜索」都帶入；清空欄位後不帶入。</div>
+          <div class="ln g"><b>調整：</b>批量條件在彈窗按「确定」生效後一直保留，之後按「搜索」、翻頁、切換每頁筆數都帶入；直到在彈窗清空後按「确定」才清除。</div>
+        </td></tr>
+        <tr id="s5-3"><td class="n">5-3</td><td class="i">與查詢區其他條件</td><td>
+          <div class="ln g"><b>新增：</b>批量條件與查詢區其他條件同時成立，全部符合的會員才列出。</div>
+        </td></tr>
+        <tr id="s5-4"><td class="n">5-4</td><td class="i">與「个人资料」下拉＋關鍵字輸入框同時有值</td><td>
+          <div class="ln "><b>原：</b>關鍵字輸入框（提示文字「账号/名/邮箱/手机号/身分证字号」）與「批量输入账号」同時有值時，只以關鍵字查詢，批量输入账号不計入。</div>
+          <div class="ln g"><b>調整：</b>以下兩個做法擇一，由 RD 選定：</div>
+          <div class="opt"><strong>做法 A</strong>　維持原邏輯：關鍵字輸入框有值時，只以關鍵字查詢，批量條件不計入；查詢區其他條件照常同時成立。</div>
+          <div class="opt"><strong>做法 B</strong>　關鍵字與批量條件同時成立：會員要同時符合關鍵字、批量條件與查詢區其他條件才列出。</div>
+        </td></tr>
+      </table>
+    </section>
+
+  </main>
+
+  <main id="tab-proto" hidden>
+    <h1>互動原型</h1>
+    <div class="meta">假設後台有 10 個會員。可以直接操作下面的畫面；或點左邊的情境，照「操作畫面」裡列的步驟操作，查詢後最下面的「查詢結果說明」會說明這次的結果。</div>
+    <div class="pgrid">
+      <aside class="scn" id="p-scn"><h3>情境</h3></aside>
+      <div>
+        <section>
+          <h2>假資料：後台的 10 個會員</h2>
+          <div class="nt">查詢後，查詢結果列出的會員會在這張表反黃。</div>
+          <div style="overflow:auto"><table class="ptable" id="p-data"></table></div>
+        </section>
+
+        <section>
+          <h2>5-4 的做法切換</h2>
+          <div class="modebar">
+            <label><input type="radio" name="p-mode" value="A" checked> 做法 A：关键字有值時只照关键字查，批量條件不計入</label>
+            <label><input type="radio" name="p-mode" value="B"> 做法 B：关键字與批量條件同時成立</label>
+          </div>
+        </section>
+
+        <section>
+          <h2>操作畫面</h2>
+          <div class="hintbox" id="p-hint">還沒選情境。可以直接在下面操作，或從左邊選一個情境。</div>
+          <div class="opnote"><span class="opsw"></span>橘色框起來的是可以操作的條件：全部状态、个人资料下拉與旁邊的輸入框、过滤测试用户、搜索、批量查询。只有這幾個可以操作測試，其餘欄位與按鈕只是照後台畫出來。</div>
+          <div id="p-fit"><div class="adm live" id="p-adm">
+            <div class="loc">位置 &gt; 会员</div>
+            <div class="row">
+              <div class="f sel w110 off">全部国家</div><div class="f sel w110 off">全部币种</div>
+              <select class="fx w110 op" id="p-status"><option value="">全部状态</option><option>待审核</option><option>正常</option><option>冻结</option><option>停用</option><option>禁止投注</option><option>临时冻结</option><option>ndrp冻结</option><option>NDRP提款</option></select>
+              <div class="f sel w110 off">所有用户层级</div><div class="f sel w168 off">所有身分证件类别</div><div class="f sel w168 off">所有总代/投注站</div><div class="f sel w110 off">设备类型</div>
+              <select class="fx w110 op" id="p-kwtype"><option>账号</option><option>会员ID</option><option>银行卡号</option><option>昵称</option><option>真实姓名</option><option>姓氏</option><option>名字</option><option>中间名</option><option>邮箱</option><option>手机号</option><option>zalo</option><option>facebook</option><option>whatsapp</option><option>telegram</option><option>谷歌邮箱</option><option>安全问题回答</option><option>身分证字号</option></select>
+              <input type="text" class="fx w168 op" id="p-kw" placeholder="账号/名/邮箱/手机号/身分证字号"><div class="f ph w110 off">推广人账号</div>
+            </div>
+            <div class="row">
+              <div class="f ph w110 off">最小金额<span class="sfx">PHP</span></div><div class="f ph w110 off">最大金额<span class="sfx">PHP</span></div>
+              <div class="f rng w350 off"><i>▦</i><span>锁定开始日期</span><em>~</em><span>锁定结束日期</span></div>
+              <div class="f rng w400 off"><i>◷</i><span>注冊起始时间</span><em>~</em><span>注册结束时间</span></div>
+              <div class="f rng w400 off"><i>◷</i><span>KYC通过起始时间</span><em>~</em><span>KYC通过截止时间</span></div>
+            </div>
+            <div class="row">
+              <div class="f sel w110 off">kyc 状态</div><div class="f ph w110 off">未登录最小天数</div><div class="f ph w110 off">未登录最大天数</div><div class="f ph w110 off">所属代理</div><div class="f ph w110 off">存款次数大于</div>
+              <div class="f sel w110 off">不限制电话号码</div><div class="f sel w168 off">平台会员</div><div class="f ph w110 off">邀请码</div><div class="f sel ph w168 off">全部标签</div>
+            </div>
+            <div class="row">
+              <div class="f sel ph w110 off">全部产品偏好</div><div class="f sel ph w110 off">vip等级</div>
+              <label class="chk2 op" style="padding:6px 8px"><input type="checkbox" id="p-ft" checked> 过滤测试用户</label><span style="width:120px"></span>
+              <button class="ebtn op" id="p-search">搜索</button><button class="ebtn op" id="p-open" style="margin-left:10px">批量查询</button><span class="act2" id="p-act"></span>
+            </div>
+            <div class="brow">
+              <span class="b red off">导出用户电话</span><span class="b pur off">导出用户邮箱</span><span class="b off">批量更新用户资讯</span><span class="b off">新增会员</span><span class="b off">批量更新用户余额</span><span class="b off">批量更新用户积分</span><span class="b off">批量额度修改</span><span class="b off">导出用户数据</span><span class="b off">导出不隐藏用户数据</span><span class="b off">批量导入用户</span>
+            </div>
+            <div class="lst">
+              <div class="reg">当日注册：21，当日注册有效用户(首充)：2</div>
+              <div class="lscroll"><table class="eltb" id="p-res"></table></div>
+              <div class="pager"><span id="p-tot">共 0 条</span><span class="f sel" style="width:100px">10条/页</span><span class="pg">&lt;</span><span class="pg cur">1</span><span class="pg">&gt;</span><span>前往</span><span class="f" style="width:46px;justify-content:center">1</span><span>页</span></div>
+            </div>
+          </div></div>
+        </section>
+
+        <section>
+          <h2>查詢結果說明</h2>
+          <div class="calc" id="p-calc">還沒查詢。</div>
+        </section>
+      </div>
+    </div>
+
+    <div class="pov" id="p-ov" hidden>
+      <div class="pdlg">
+        <div class="hd"><span>批量查询</span><button id="p-x" title="關閉">✕</button></div>
+        <div class="bd">
+          <div class="fi"><label>查询类型:</label>
+            <div class="fc"><select id="p-btype"><option>账号</option><option>手机号</option><option>邮箱</option><option>真实姓名</option></select></div>
+          </div>
+          <div class="fi"><label>查询内容:</label>
+            <div class="fc">
+              <textarea id="p-bcontent" placeholder="批量输入资料，使用,区隔"></textarea>
+              <div class="under"><div class="tip2">提醒：批量查询时，使用,区隔，最多只能输入500笔</div><div class="cnt" id="p-cnt">0/500</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ft">
+          <button class="ebtn plain" id="p-clear">清 空</button><span class="sp"></span>
+          <button class="ebtn plain" id="p-cancel">取 消</button><button class="ebtn" id="p-ok">确 定</button>
+        </div>
+      </div>
+    </div>
+    <div class="ptoast" id="p-toast" hidden></div>
+  </main>
+
+  <main id="tab-log" class="log" hidden>
+    <h1>版本更新紀錄</h1>
+    <div class="meta">后台会员查询新增批量查询</div>
+    <section>
+      <table>
+        <tr><th style="width:120px">版本</th><th style="width:120px">日期</th><th>內容</th></tr>
+        <tr><td>V1</td><td>2026-12-22</td><td>定稿。內容：查詢區「搜索」按鈕後面新增「批量查询」按鈕、移除查詢區「批量输入账号」欄位、「批量查询」彈窗、查詢規則、互動原型。</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  const tabs=document.querySelectorAll('.tabs button');
+  function show(t){
+    tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+    ['spec','proto','log'].forEach(k=>document.getElementById('tab-'+k).hidden = t!==k);
+    document.getElementById('toc').style.display = t==='spec' ? '' : 'none';
+    if(t!=='spec') window.scrollTo(0,0);
+    window.dispatchEvent(new Event('resize'));
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+  document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>show('spec')));
+  /* ===== 互動原型 ===== */
+  (function(){
+    const $=id=>document.getElementById(id);
+    const M=[
+      {id:1001,account:'tom',     name:'TOM REYES SANTOS',     phone:'09171234567',email:'tom@gmail.com',          status:'正常',  test:false},
+      {id:1002,account:'tom01',   name:'TOM REYES SANTOS',     phone:'09181234567',email:'Tom01@Gmail.com',        status:'正常',  test:false},
+      {id:1003,account:'tommy',   name:'JUAN SANTOS DELA CRUZ',phone:'09771111117',email:'BatchTest1117@test.com', status:'正常',  test:false},
+      {id:1004,account:'amy',     name:'JUAN SANTOS DELA CRUZ',phone:'09171234567',email:'amy@yahoo.com',          status:'正常',  test:false},
+      {id:1005,account:'amy_02',  name:'MARIA CLARA LOPEZ',    phone:'09281112222',email:'maria@gmail.com',        status:'冻结',  test:false},
+      {id:1006,account:'jack',    name:'JUAN SANTOS DELA CRUZ',phone:'09391234567',email:'jack@gmail.com',         status:'正常',  test:false},
+      {id:1007,account:'okbet001',name:'ANA LIM',              phone:'',           email:'ana@test.com',           status:'正常',  test:false},
+      {id:1008,account:'okbet002',name:'',                     phone:'09451234567',email:'',                       status:'待审核',test:false},
+      {id:1009,account:'okbet003',name:'PEDRO CRUZ',           phone:'09561234567',email:'tom@gmail.com',          status:'正常',  test:false},
+      {id:1010,account:'testqa01',name:'TEST QA',              phone:'09990000001',email:'qa@test.com',            status:'正常',  test:true}
+    ];
+    const FIELD={'账号':'account','手机号':'phone','邮箱':'email','真实姓名':'name'};
+    let batch=null;            // 生效中的批量條件 {type, content}
+    let lastHit=new Set();
+    let pending=null;          // 情境帶入、還沒按确定的內容
+
+    // 一筆的算法：以半形逗號切開，每一段有內容的算一筆
+    const countOf=txt=>txt.split(',').filter(x=>x.trim()!=='').length;
+    // 查詢用：只去掉整串頭尾空白，逗號後面的空白不去掉
+    const entriesOf=txt=>txt.trim().split(',').filter(x=>x.trim()!=='');
+    // 批量每一筆的比對（後台目前邏輯）
+    function batchMatch(type,seg,m){
+      const v=m[FIELD[type]]; if(!v) return false;
+      if(type==='账号') return v.toLowerCase()===seg.replace(/\s+$/,'').toLowerCase();
+      if(type==='真实姓名') return v===seg.toUpperCase();
+      return v===seg;                         // 手机号、邮箱：完全相等
+    }
+    // 个人资料關鍵字的比對（後台目前邏輯）
+    function kwMatch(type,kw,m){
+      if(!FIELD[type]) return false;          // 原型沒有這個類型的假資料
+      const v=m[FIELD[type]]; if(!v) return false;
+      if(type==='账号') return v.toLowerCase().startsWith(kw.toLowerCase());   // 開頭符合
+      if(type==='真实姓名') return v===kw.toUpperCase();
+      return v===kw;
+    }
+    function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+    function vis(s){return esc(s).replace(/ /g,'<span style="background:#ffe08a">&nbsp;</span>');}
+
+    function renderData(){
+      $('p-data').innerHTML='<tr><th>会员名（账号）</th><th>真实姓名</th><th>手机号</th><th>邮箱</th><th>状态</th><th>账号类型</th></tr>'+
+        M.map(m=>'<tr class="'+(lastHit.has(m.id)?'hit':'')+'"><td>'+m.account+'</td>'+
+          ['name','phone','email'].map(k=>m[k]?'<td>'+esc(m[k])+'</td>':'<td class="e">（空）</td>').join('')+
+          '<td>'+m.status+'</td><td>'+(m.test?'内测账号':'普通账号')+'</td></tr>').join('');
+    }
+    const ST={'正常':'g','冻结':'r','待审核':'y'};
+    function rowHtml(m){
+      const L=a=>a.join('<br>'), D='<td class="c">-</td>';
+      return '<tr data-acc="'+m.account+'">'+
+        '<td class="c"><span class="tg n">离线</span></td><td class="c"><span class="av"></span></td>'+
+        '<td>'+L(['会员名：'+m.account,'真实姓名：'+esc(m.name)])+'</td>'+
+        D+D+D+
+        '<td class="c"><span class="tg '+(ST[m.status]||'n')+'">'+m.status+'</span></td>'+
+        D+D+
+        '<td class="c">'+(m.test?'<span class="tg g">test</span>':'')+'</td>'+D+D+
+        D+'</tr>';
+    }
+    const HEAD='<tr><th>在线</th><th>头像</th><th>会员信息</th><th>层级&amp;团队</th><th>信用 &amp; 额度</th><th>存提款</th><th>状态</th><th>日期信息</th><th>KYC状态</th><th>会员标签</th><th>用户标签</th><th>备注</th><th>操作</th></tr>';
+    function clearList(){
+      lastHit=new Set();
+      $('p-res').innerHTML=HEAD+'<tr class="empty"><td colspan="13">暂无数据</td></tr>';
+      $('p-tot').textContent='共 0 条'; $('p-calc').textContent='還沒查詢。';
+      renderData(); renderAct(); fit();
+    }
+    let cur=null;              // 目前選的情境
+    function explain(o){
+      let h='';
+      if(o.blocked){
+        h+='<div class="rline"><b>結果：</b>沒有查詢。查询内容有 '+o.blocked+' 筆，超過 500 筆，彈窗不關閉，上方提示「最多只能输入500笔」，輸入框外框反紅。</div>';
+      }else{
+        h+='<div class="rline"><b>結果：</b>共 '+o.res.length+' 條'+(o.res.length?'：'+o.res.map(m=>m.account).join('、'):'')+'</div>';
+      }
+      if(cur) h+='<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>';
+      if(!o.blocked){
+        h+='<div class="dt"><div><span class="tag">查詢區條件</span>状态：'+(o.status||'全部状态')+'　｜　过滤测试用户：'+(o.ft?'勾選（内测账号不列出）':'未勾選')+
+           '　｜　个人资料关键字：'+(o.kw!==''? o.kwType+'「'+vis(o.kw)+'」'+(o.kwType==='账号'?'（開頭符合）':'（完全相等）') : '未填')+'</div>';
+        if(batch){
+          h+='<div style="margin-top:6px"><span class="tag">批量條件</span>'+batch.type+'，'+o.ents.length+' 筆'+
+             (o.useBatch?'' : '　<b class="no">做法 A：关键字有值，批量條件不計入這次查詢</b>')+'</div>';
+          h+='<table><tr><th>第幾筆</th><th>內容</th><th>對到的會員（只看批量這一項）</th></tr>'+
+             o.ents.slice(0,20).map((x,i)=>{const hit=M.filter(m=>batchMatch(batch.type,x,m)).map(m=>m.account);
+               return '<tr><td>'+(i+1)+'</td><td><code>'+vis(x)+'</code></td><td>'+(hit.length?'<span class="ok">'+hit.join('、')+'</span>':'<span class="no">查不到</span>')+'</td></tr>';}).join('')+
+             (o.ents.length>20?'<tr><td colspan="3">…其餘 '+(o.ents.length-20)+' 筆省略</td></tr>':'')+'</table>'+
+             '<div style="margin-top:6px">黃色小塊是空白字元。上表只看批量條件；最後列出的會員還要同時符合查詢區的條件。</div>';
+        }else{
+          h+='<div style="margin-top:6px"><span class="tag">批量條件</span>沒有生效中的批量條件</div>';
+        }
+        h+='</div>';
+      }
+      $('p-calc').innerHTML=h;
+    }
+    function fit(){ const w=$('p-fit').clientWidth; if(w>0) $('p-adm').style.zoom=Math.max(.85,Math.min(1,w/1420)); }
+    window.addEventListener('resize',fit);
+    function renderAct(){
+      $('p-act').textContent = batch ? batch.type+'：'+countOf(batch.content)+' 笔' : '';
+    }
+    function mode(){return document.querySelector('input[name=p-mode]:checked').value;}
+
+    function search(){
+      const status=$('p-status').value, kwType=$('p-kwtype').value, kw=$('p-kw').value.trim(), ft=$('p-ft').checked;
+      const md=mode();
+      const useBatch = !!batch && !(md==='A' && kw!=='');
+      const ents = batch ? entriesOf(batch.content) : [];
+      const res=M.filter(m=>{
+        if(status && m.status!==status) return false;
+        if(ft && m.test) return false;
+        if(kw!=='' && !kwMatch(kwType,kw,m)) return false;
+        if(useBatch && !ents.some(s=>batchMatch(batch.type,s,m))) return false;
+        return true;
+      }).sort((a,b)=>b.id-a.id);
+      lastHit=new Set(res.map(m=>m.id));
+      $('p-res').innerHTML=HEAD+
+        (res.length? res.map(rowHtml).join('') : '<tr class="empty"><td colspan="13">暂无数据</td></tr>');
+      $('p-tot').textContent='共 '+res.length+' 条';
+      renderData(); renderAct(); fit();
+
+      explain({status,kwType,kw,ft,useBatch,ents,res});
+    }
+
+    // ---- 彈窗
+    function refreshCnt(){const n=countOf($('p-bcontent').value); $('p-cnt').textContent=n+'/500'; $('p-cnt').classList.toggle('over',n>500); if(n<=500) $('p-bcontent').classList.remove('err');}
+    function openDlg(pre){
+      const b=pre||pending||batch||{type:'账号',content:''}; pending=null;
+      $('p-btype').value=b.type; $('p-bcontent').value=b.content; $('p-bcontent').classList.remove('err'); refreshCnt(); $('p-ov').hidden=false; $('p-bcontent').focus();
+    }
+    function closeDlg(){ $('p-ov').hidden=true; }
+    let tt=null;
+    function toast(msg){const t=$('p-toast'); t.textContent='✕　'+msg; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,2600);}
+    $('p-open').onclick=()=>openDlg();
+    $('p-x').onclick=closeDlg; $('p-cancel').onclick=closeDlg;
+    $('p-clear').onclick=()=>{ $('p-bcontent').value=''; refreshCnt(); $('p-bcontent').focus(); };
+    $('p-bcontent').oninput=refreshCnt;
+    $('p-ok').onclick=()=>{
+      const txt=$('p-bcontent').value, n=countOf(txt);
+      if(n>500){ toast('最多只能输入500笔'); $('p-bcontent').classList.add('err'); explain({blocked:n}); return; }
+      batch = n===0 ? null : {type:$('p-btype').value, content:txt};
+      closeDlg(); search();
+    };
+    $('p-search').onclick=search;
+    $('p-kw').addEventListener('keydown',e=>{ if(e.key==='Enter') search(); });
+    document.querySelectorAll('input[name=p-mode]').forEach(r=>r.onchange=search);
+
+    // ---- 情境
+    const many=n=>Array.from({length:n},(_,i)=>'user'+String(i+1).padStart(3,'0')).join(',');
+    const S=[
+      ['基本'],
+      {t:'1. 批量账号：完全相等',           b:['账号','tom,amy,jack'], steps:['按「确定」。'], exp:'列出 tom、amy、jack 共 3 條。批量账号是完全相等，不會帶出 tom01、tommy、amy_02。'},
+      {t:'2. 批量账号：大小寫、查不到',     b:['账号','TOM,Amy,nobody'], steps:['按「确定」。'], exp:'列出 tom、amy 共 2 條。不分大小寫；nobody 查不到，畫面不提示。筆數顯示 3/500。'},
+      {t:'3. 批量手机号：同號碼多人',       b:['手机号','09171234567,09771111117'], steps:['按「确定」。'], exp:'列出 tom、amy、tommy 共 3 條。09171234567 同時是 tom 和 amy 的手机号，兩人都列出。'},
+      {t:'4. 批量手机号：格式不同',         b:['手机号','9171234567,639171234567,0917123'], steps:['按「确定」。'], exp:'共 0 條。少了開頭的 0、帶國碼、只打前幾碼都查不到，要和後台存的號碼完全相等。'},
+      {t:'5. 批量邮箱：同邮箱多人',         b:['邮箱','tom@gmail.com,ana@test.com'], steps:['按「确定」。'], exp:'列出 tom、okbet003、okbet001 共 3 條。tom@gmail.com 同時是 tom 和 okbet003 的邮箱。'},
+      {t:'6. 批量邮箱：大小寫',             b:['邮箱','Tom01@Gmail.com,Maria@Gmail.com'], steps:['按「确定」。'], exp:'只列出 tom01 共 1 條。第一筆和後台存的 Tom01@Gmail.com 大小寫一致，查得到。第二筆後台存的是 maria@gmail.com，輸入的 Maria@Gmail.com 大小寫不同，查不到 amy_02。'},
+      {t:'7. 批量真实姓名：同名多人',       b:['真实姓名','juan santos dela cruz,ana lim'], steps:['按「确定」。'], exp:'列出 tommy、amy、jack、okbet001 共 4 條。輸入小寫也查得到；JUAN SANTOS DELA CRUZ 有 3 個同名會員，全部列出。'},
+      {t:'8. 批量真实姓名：不是完整全名',   b:['真实姓名','JUAN SANTOS,TOM REYES SANTOS'], steps:['按「确定」。'], exp:'列出 tom、tom01 共 2 條。JUAN SANTOS 不是完整全名，查不到。'},
+      ['輸入格式'],
+      {t:'9. 逗號後面多空白',               b:['账号','tom, amy'], steps:['按「确定」。'], exp:'只列出 tom 共 1 條。第二筆是前面多一個空白的「 amy」，查不到。筆數仍是 2/500。'},
+      {t:'10. 全形逗號',                    b:['账号','tom，amy'], steps:['按「确定」。'], exp:'共 0 條。全形逗號不算分隔，整串被當成 1 筆，筆數顯示 1/500。'},
+      {t:'11. 多的逗號、重複資料',          b:['账号','tom,,amy,tom,'], steps:['看筆數，再按「确定」。'], exp:'筆數顯示 3/500：空的段不算，重複的 tom 各算一筆。結果列出 tom、amy 共 2 條。'},
+      {t:'12. 超過 500 筆',                 b:['账号',many(501)], steps:['按「确定」。','刪掉最後一筆，讓筆數變成 500/500。'], exp:'筆數顯示 501/500，超過上限，所以不查詢、彈窗不關閉，輸入框外框反紅。把內容改到 500 筆以內後，外框恢復原本的樣子。'},
+      ['和查詢區一起查'],
+      {t:'13. 加上状态條件',                q:{status:'正常'}, b:['账号','tom,amy_02,okbet002'], steps:['查詢區的状态已選「正常」。','按「确定」。'], exp:'只列出 tom 共 1 條。amy_02 是冻结、okbet002 是待审核，被状态條件排除。'},
+      {t:'14. 过滤测试用户',                b:['账号','tom,testqa01'], steps:['按「确定」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'按「确定」後：列出 tom 共 1 條，testqa01 是内测账号被过滤。取消勾選再按「搜索」後：列出 tom、testqa01 共 2 條；批量條件沒有重新輸入，一直帶著。'},
+      {t:'15. 关键字＋批量同時有值（5-4）', q:{kwType:'手机号',kw:'09171234567'}, b:['账号','tom,jack'], steps:['查詢區的个人资料已選「手机号」並填 09171234567。','按「确定」。','到上面切換做法 A／做法 B。'], exp:'做法 A：只照关键字查，列出 tom、amy 共 2 條，批量條件不計入。做法 B：兩邊都要符合，只列出 tom 共 1 條。'},
+      ['保留與清空'],
+      {t:'16. 批量條件一直保留',            b:['真实姓名','JUAN SANTOS DELA CRUZ'], steps:['按「确定」。','把查詢區的个人资料選「账号」、填 tom，再按「搜索」。','再點「批量查询」。'], exp:'按「确定」後：列出 tommy、amy、jack 共 3 條，按鈕後面顯示「真实姓名：1 笔」。再用账号 tom 按「搜索」後：做法 A 只照关键字查，列出 tom、tom01、tommy；做法 B 兩邊都要符合，只列出 tommy。再點「批量查询」：彈窗帶出剛剛的查询类型與查询内容，批量條件一直都在。'},
+      {t:'17. 清空批量條件',                b:['账号','tom,amy'], steps:['按「确定」。','再點「批量查询」，按「清空」。','按「确定」。'], exp:'第一次按「确定」後：列出 tom、amy 共 2 條，按鈕後面顯示「账号：2 笔」。按「清空」：只清掉輸入框，彈窗不關。再按「确定」後：按鈕後面的文字消失，列表只照查詢區條件查，列出 9 條（内测账号被过滤）。'},
+      {t:'18. 取消不會套用',                b:['账号','tom'], steps:['按「确定」。','再點「批量查询」，把內容改成 amy，按「取消」。'], exp:'按「确定」後：列出 tom 共 1 條，按鈕後面顯示「账号：1 笔」。改成 amy 按「取消」後：列表和按鈕後面的文字都不變，改的內容沒有套用。'}
+    ];
+    const box=$('p-scn');
+    S.forEach(s=>{
+      if(Array.isArray(s)){ const d=document.createElement('div'); d.className='grp'; d.textContent=s[0]; box.appendChild(d); return; }
+      const b=document.createElement('button'); if(s.pk) b.innerHTML='<span class="pk">'+esc(s.t)+'</span>'; else b.textContent=s.t; box.appendChild(b);
+      b.onclick=()=>{
+        box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+        batch=null;
+        const q=Object.assign({status:'',kwType:'账号',kw:''},s.q||{});
+        $('p-status').value=q.status; $('p-kwtype').value=q.kwType; $('p-kw').value=q.kw; $('p-ft').checked=true;
+        clearList();
+        cur=s;
+        $('p-hint').innerHTML='<b>'+esc(s.t)+'</b><ol><li>點「批量查询」，彈窗會帶入這個情境的查询类型與查询内容。</li>'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
+        pending={type:s.b[0],content:s.b[1]};
+        $('p-hint').scrollIntoView({behavior:'smooth',block:'nearest'});
+      };
+    });
+    const reset=document.createElement('button'); reset.textContent='重設畫面'; reset.style.marginTop='10px';
+    reset.onclick=()=>{ pending=null; cur=null; box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); batch=null; $('p-status').value=''; $('p-kwtype').value='账号'; $('p-kw').value=''; $('p-ft').checked=true; $('p-hint').textContent='還沒選情境。可以直接在下面操作，或從左邊選一個情境。'; clearList(); };
+    box.appendChild(reset);
+    clearList();
+  })();
+</script>
+</body>
+</html>
