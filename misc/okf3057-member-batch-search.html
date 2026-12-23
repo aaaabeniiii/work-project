@@ -200,7 +200,6 @@
   .pdlg .fc{flex:1;min-width:0}
   .pdlg select{width:100%;height:36px;border:1px solid var(--el-border);border-radius:4px;padding:0 12px;font:inherit;color:var(--el-text);background:#fff;outline:none}
   .pdlg textarea{width:100%;height:132px;border:1px solid var(--el-border);border-radius:4px;padding:8px 12px;font:inherit;font-size:13px;color:var(--el-text);resize:vertical;outline:none;display:block}
-  .pdlg textarea.err,.pdlg textarea.err:focus{border-color:#f56c6c}
   .pdlg .under{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
   .pdlg .tip2{color:#f00;font-size:13px}
   .pdlg .cnt{font-size:14px}
@@ -227,33 +226,21 @@
     <a href="#s1">一、需求目的</a>
     <a href="#s2">二、調整位置</a>
     <a href="#s3">三、查詢區</a>
-    <a class="s" href="#s3-1">3-1 移除「批量输入账号」欄位</a>
-    <a class="s" href="#s3-2">3-2 新增「批量查询」按鈕</a>
-    <a class="s" href="#s3-3">3-3 按鈕後面顯示生效中的批量條件</a>
-    <a href="#s4">四、「批量查询」彈窗</a>
-    <a class="s" href="#s4-1">4-1 查询类型</a>
-    <a class="s" href="#s4-2">4-2 查询内容</a>
-    <a class="s" href="#s4-3">4-3 提醒文字與筆數</a>
-    <a class="s" href="#s4-4">4-4 清空</a>
-    <a class="s" href="#s4-5">4-5 取消</a>
-    <a class="s" href="#s4-6">4-6 确定</a>
-    <a class="s" href="#s4-7">4-7 再次開啟彈窗</a>
-    <a href="#s5">五、查詢規則</a>
-    <a class="s" href="#s5-1">5-1 比對方式</a>
-    <a class="s" href="#s5-2">5-2 批量條件的保留</a>
-    <a class="s" href="#s5-3">5-3 與查詢區其他條件</a>
-    <a class="s" href="#s5-4">5-4 與「个人资料」關鍵字同時有值</a>
+    <a class="s" href="#s3-1">3-1 批量類型下拉選單</a>
+    <a class="s" href="#s3-2">3-2 批量輸入框</a>
+    <a class="s" href="#s3-3">3-3 切換下拉選單</a>
+    <a href="#s4">四、查詢規則</a>
+    <a class="s" href="#s4-1">4-1 比對方式</a>
   </nav>
 
   <main id="tab-spec">
     <h1>后台会员查询新增批量查询</h1>
-    <div class="meta">V1　2026-12-22</div>
+    <div class="meta">V1　2026-12-23</div>
 
     <section id="s1">
       <h2>一、需求目的</h2>
       <ol class="pl">
-        <li>「用户管理 › 会员」查詢區的「搜索」按鈕後面新增「批量查询」按鈕，可用账号、手机号、邮箱、真实姓名批量查詢會員。</li>
-        <li>查詢區的「批量输入账号」欄位移除，批量账号查詢併入「批量查询」。</li>
+        <li>「用户管理 › 会员」查詢區的「批量输入账号」輸入框前面新增下拉選單，可選擇用账号、手机号、邮箱、真实姓名批量查詢會員。</li>
       </ol>
     </section>
 
@@ -281,148 +268,66 @@
           <div class="row">
             <div class="f sel w110">kyc 状态</div><div class="f ph w110">未登录最小天数</div><div class="f ph w110">未登录最大天数</div><div class="f ph w110">所属代理</div><div class="f ph w110">存款次数大于</div>
             <div class="f sel w110">不限制电话号码</div><div class="f sel w168">平台会员</div><div class="f ph w110">邀请码</div>
-            <div class="f ph w168 rm">批量输入账号，使用逗号隔开<span class="mk pin">1</span></div>
-            <div class="f sel ph w168">全部标签</div>
+            <div class="f sel w110 new" style="overflow:visible;position:relative">批量账号<span class="mk pin" style="right:auto;left:-13px">1</span></div>
+            <div class="f ph w168" style="overflow:visible;position:relative">批量输入账号，使用逗号隔开<span class="mk pin">2</span></div>
           </div>
           <div class="row">
-            <div class="f sel ph w110">全部产品偏好</div><div class="f sel ph w110">vip等级</div><span class="chk">过滤测试用户</span><span style="width:120px"></span><span class="b">搜索</span><span class="b new" style="margin-left:10px">批量查询<span class="mk pin">2</span></span><span class="act">手机号：3 笔<span class="mk pin">3</span></span>
+            <div class="f sel ph w168">全部标签</div><div class="f sel ph w110">全部产品偏好</div><div class="f sel ph w110">vip等级</div><span class="chk">过滤测试用户</span><span style="width:120px"></span><span class="b">搜索</span>
           </div>
           <div class="brow">
             <span class="b red">导出用户电话</span><span class="b pur">导出用户邮箱</span><span class="b">批量更新用户资讯</span><span class="b">新增会员</span><span class="b">批量更新用户余额</span><span class="b">批量更新用户积分</span><span class="b">批量额度修改</span><span class="b">导出用户数据</span><span class="b">导出不隐藏用户数据</span><span class="b">批量导入用户</span>
           </div>
         </div>
       </div>
-      <p class="cap">紅色虛線加刪除線＝移除的欄位；紅色實線＝新增的按鈕。示意為有生效中的批量條件時的畫面；沒有生效中的批量條件時，按鈕後面不顯示文字。</p>
+      <p class="cap">紅色實線＝新增的下拉選單。</p>
 
       <table class="rule">
         <tr><th>項次</th><th>項目</th><th>規則</th></tr>
-        <tr id="s3-1"><td class="n"><span class="mk">1</span></td><td class="i">「批量输入账号，使用逗号隔开」欄位</td><td>
-          <div class="ln d"><b>刪除：</b>查詢區第三排、位於「邀请码」與「全部标签」之間的欄位移除；右側欄位依序往前遞補。</div>
+        <tr id="s3-1"><td class="n"><span class="mk">1</span></td><td class="i">批量類型下拉選單</td><td>
+          <div class="ln g"><b>新增：</b>在「批量输入账号」輸入框的前面新增下拉選單，選項依序為「批量账号」「批量手机号」「批量邮箱」「批量真实姓名」；預設選「批量账号」。</div>
         </td></tr>
-        <tr id="s3-2"><td class="n"><span class="mk">2</span></td><td class="i">「批量查询」按鈕</td><td>
-          <div class="ln g"><b>新增：</b>查詢區的「搜索」按鈕後面新增「批量查询」按鈕；點擊後開啟「批量查询」彈窗。</div>
+        <tr id="s3-2"><td class="n"><span class="mk">2</span></td><td class="i">批量輸入框</td><td>
+          <div class="ln"><b>原：</b>提示文字固定為「批量输入账号，使用逗号隔开」，只能批量查账号。</div>
+          <div class="ln g"><b>調整：</b>提示文字依下拉選單選的類型顯示；按「搜索」時，依下拉選單選的類型查詢輸入框的內容。</div>
+          <table class="in">
+            <tr><th>下拉選單</th><th>輸入框的提示文字</th></tr>
+            <tr><td>批量账号</td><td>批量输入账号，使用逗号隔开</td></tr>
+            <tr><td>批量手机号</td><td>批量输入手机号，使用逗号隔开</td></tr>
+            <tr><td>批量邮箱</td><td>批量输入邮箱，使用逗号隔开</td></tr>
+            <tr><td>批量真实姓名</td><td>批量输入真实姓名，使用逗号隔开</td></tr>
+          </table>
         </td></tr>
-        <tr id="s3-3"><td class="n"><span class="mk">3</span></td><td class="i">按鈕後面顯示生效中的批量條件</td><td>
-          <div class="ln g"><b>新增：</b>有生效中的批量條件時，在「批量查询」按鈕後面以文字顯示查询类型與筆數，例：「手机号：3 笔」。沒有生效中的批量條件時，按鈕後面空白、不顯示文字。</div>
+        <tr id="s3-3"><td class="n">—</td><td class="i">切換下拉選單</td><td>
+          <div class="ln g"><b>新增：</b>切換下拉選單時，輸入框已輸入的內容保留，只更換提示文字；按「搜索」後才依新選的類型查詢。</div>
         </td></tr>
       </table>
     </section>
 
     <section id="s4">
-      <h2>四、「批量查询」彈窗</h2>
-      <div class="dlgwrap">
-        <div class="dlg">
-          <div class="hd"><span>批量查询</span><span>✕</span></div>
-          <div class="bd">
-            <div class="fi"><label>查询类型:</label>
-              <div class="fc"><div class="sl">账号<span class="mk pin">1</span></div></div>
-            </div>
-            <div class="fi"><label>查询内容:</label>
-              <div class="fc">
-                <div class="ta">批量输入资料，使用,区隔<span class="mk pin">2</span></div>
-                <div class="under"><div class="tip2">提醒：批量查询时，使用,区隔，最多只能输入500笔</div><div class="cnt">0/500<span class="mk pin">3</span></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="ft">
-            <span class="b plain">清 空<span class="mk pin">4</span></span>
-            <span class="sp"></span>
-            <span class="b plain">取 消<span class="mk pin">5</span></span>
-            <span class="b">确 定<span class="mk pin">6</span></span>
-          </div>
-        </div>
-      </div>
-
+      <h2>四、查詢規則</h2>
       <table class="rule">
         <tr><th>項次</th><th>項目</th><th>規則</th></tr>
-        <tr id="s4-1"><td class="n"><span class="mk">1</span></td><td class="i">查询类型</td><td>
-          <div class="ln g"><b>新增：</b>下拉選單，選項依序為「账号」「手机号」「邮箱」「真实姓名」；一次只能選一種；預設選「账号」。</div>
-        </td></tr>
-        <tr id="s4-2"><td class="n"><span class="mk">2</span></td><td class="i">查询内容</td><td>
-          <div class="ln g"><b>新增：</b>多行輸入框。以半形逗號「,」分隔。提示文字固定為「批量输入资料，使用,区隔」。</div>
-          <div class="ln"><b>原：</b>批量账号沒有筆數上限。</div>
-          <div class="ln g"><b>調整：</b>四種查询类型一次最多 500 筆。</div>
-        </td></tr>
-        <tr id="s4-3"><td class="n"><span class="mk">3</span></td><td class="i">提醒文字與筆數</td><td>
-          <div class="ln g"><b>新增：</b>顯示在「查询内容」輸入框下方的同一行，提醒文字靠左、筆數靠右：
-            <ul>
-              <li>提醒文字（靠左）：「提醒：批量查询时，使用,区隔，最多只能输入500笔」。</li>
-              <li>筆數（靠右）：格式「已輸入筆數/500」，輸入時即時更新。一筆的算法：
-                <ul>
-                  <li>以半形逗號「,」把「查询内容」切開，每一段有內容的算一筆。</li>
-                  <li>沒有內容的段不算：最前面或最後面多的逗號、連續兩個逗號之間。</li>
-                  <li>重複的資料各算一筆。</li>
-                </ul>
-                <table class="in" style="margin-left:0">
-                  <tr><th>查询内容</th><th>筆數</th></tr>
-                  <tr><td>（未輸入）</td><td>0/500</td></tr>
-                  <tr><td><code>okbet001</code></td><td>1/500</td></tr>
-                  <tr><td><code>okbet001,okbet002,okbet003</code></td><td>3/500</td></tr>
-                  <tr><td><code>okbet001,okbet002,</code></td><td>2/500</td></tr>
-                  <tr><td><code>okbet001,,okbet002</code></td><td>2/500</td></tr>
-                  <tr><td><code>okbet001,okbet001,okbet002</code></td><td>3/500</td></tr>
-                </table>
-              </li>
-            </ul>
-          </div>
-        </td></tr>
-        <tr id="s4-4"><td class="n"><span class="mk">4</span></td><td class="i">「清空」按鈕</td><td>
-          <div class="ln g"><b>新增：</b>清除「查询内容」輸入框的內容，彈窗不關閉；接著按「确定」後，生效中的批量條件才清除。</div>
-        </td></tr>
-        <tr id="s4-5"><td class="n"><span class="mk">5</span></td><td class="i">「取消」按鈕與右上角 ✕</td><td>
-          <div class="ln g"><b>新增：</b>關閉彈窗，不變更生效中的批量條件，不重新查詢。</div>
-        </td></tr>
-        <tr id="s4-6"><td class="n"><span class="mk">6</span></td><td class="i">「确定」按鈕</td><td>
-          <div class="ln g"><b>新增：</b>等同查詢：關閉彈窗，以目前「查询内容」內的資料，連同查詢區的條件一起查詢，列表回到第 1 頁；查詢後這份資料保留為生效中的批量條件。
-            <div style="margin:6px 0 0 48px">以下兩種情況例外：</div>
-            <ul>
-              <li>「查询内容」超過 500 筆：不查詢，彈窗不關閉，提示「最多只能输入500笔」，同時「查询内容」輸入框的外框反紅；把內容改到 500 筆以內後，外框恢復原本的樣子。</li>
-              <li>「查询内容」沒有資料：關閉彈窗，只以查詢區的條件查詢，沒有生效中的批量條件。</li>
-            </ul>
-          </div>
-        </td></tr>
-        <tr id="s4-7"><td class="n">—</td><td class="i">再次開啟彈窗</td><td>
-          <div class="ln g"><b>新增：</b>有生效中的批量條件時，開啟彈窗會帶出生效中的查询类型與查询内容。</div>
-        </td></tr>
-      </table>
-    </section>
-
-    <section id="s5">
-      <h2>五、查詢規則</h2>
-      <table class="rule">
-        <tr><th>項次</th><th>項目</th><th>規則</th></tr>
-        <tr id="s5-1"><td class="n">5-1</td><td class="i">比對方式</td><td>
-          <div class="ln g"><b>新增：</b>批量查詢除了账号，新增手机号、邮箱、真实姓名三種查询类型。每一筆的比對方式如下表。</div>
-          <div class="note">備註：下表的比對方式與表後的三條規則，都是後台目前的邏輯，本次不調整。</div>
+        <tr id="s4-1"><td class="n">4-1</td><td class="i">比對方式</td><td>
+          <div class="ln g"><b>新增：</b>批量查詢除了账号，新增手机号、邮箱、真实姓名三種類型。每一筆的比對方式如下表。</div>
+          <div class="note">備註：下表的比對方式與表後的規則，都是後台目前的邏輯，本次不調整。</div>
           <table class="in">
-            <tr><th>查询类型</th><th>比對方式</th><th>後台目前用這個邏輯的地方</th><th>例</th></tr>
-            <tr><td>账号</td><td>每一筆要和账号完全相等才符合；不分大小寫。</td><td>查詢區的「批量输入账号」欄位。<br>（「个人资料」下拉選「账号」的查詢是開頭符合，批量查詢不是。）</td><td>後台有 tom、tom01 兩個账号：<br>輸入 <code>tom</code>：只列出 tom<br>輸入 <code>TOM</code>：列出 tom<br>輸入 <code>to</code>：查不到</td></tr>
-            <tr><td>手机号</td><td>每一筆要和後台存的手机号完全相等才符合。</td><td>「个人资料」下拉選「手机号」的查詢。</td><td>後台存的是 09771111117：<br>輸入 <code>09771111117</code>：符合<br>輸入 <code>9771111117</code>、<code>639771111117</code>、<code>0977111111</code>：查不到</td></tr>
-            <tr><td>邮箱</td><td>每一筆要和後台存的邮箱完全相等才符合；大小寫也要一致。</td><td>「个人资料」下拉選「邮箱」的查詢。</td><td>後台存的是 BatchTest1117@test.com：<br>輸入 <code>BatchTest1117@test.com</code>：符合<br>輸入 <code>batchtest1117@test.com</code>、<code>BatchTest1117@test</code>：查不到</td></tr>
-            <tr><td>真实姓名</td><td>每一筆要和整個全名完全相等才符合；輸入的內容會先轉成大寫再比對，所以不分大小寫。</td><td>「个人资料」下拉選「真实姓名」的查詢。</td><td>後台存的是 JUAN SANTOS DELA CRUZ：<br>輸入 <code>juan santos dela cruz</code>：符合<br>輸入 <code>JUAN SANTOS</code>：查不到<br>輸入 <code>JUAN&nbsp;&nbsp;SANTOS DELA CRUZ</code>（中間多一個空白）：查不到</td></tr>
+            <tr><th>類型</th><th>比對方式</th><th>後台目前用這個邏輯的地方</th><th>例</th></tr>
+            <tr><td>批量账号</td><td>每一筆要和账号完全相等才符合；不分大小寫。</td><td>查詢區的「批量输入账号」欄位。<br>（「个人资料」下拉選「账号」的查詢是開頭符合，批量查詢不是。）</td><td>後台有 tom、tom01 兩個账号：<br>輸入 <code>tom</code>：只列出 tom<br>輸入 <code>TOM</code>：列出 tom<br>輸入 <code>to</code>：查不到</td></tr>
+            <tr><td>批量手机号</td><td>每一筆要和後台存的手机号完全相等才符合。</td><td>「个人资料」下拉選「手机号」的查詢。</td><td>後台存的是 09771111117：<br>輸入 <code>09771111117</code>：符合<br>輸入 <code>9771111117</code>、<code>639771111117</code>、<code>0977111111</code>：查不到</td></tr>
+            <tr><td>批量邮箱</td><td>每一筆要和後台存的邮箱完全相等才符合；大小寫也要一致。</td><td>「个人资料」下拉選「邮箱」的查詢。</td><td>後台存的是 BatchTest1117@test.com：<br>輸入 <code>BatchTest1117@test.com</code>：符合<br>輸入 <code>batchtest1117@test.com</code>、<code>BatchTest1117@test</code>：查不到</td></tr>
+            <tr><td>批量真实姓名</td><td>每一筆要和整個全名完全相等才符合；輸入的內容會先轉成大寫再比對，所以不分大小寫。</td><td>「个人资料」下拉選「真实姓名」的查詢。</td><td>後台存的是 JUAN SANTOS DELA CRUZ：<br>輸入 <code>juan santos dela cruz</code>：符合<br>輸入 <code>JUAN SANTOS</code>：查不到<br>輸入 <code>JUAN&nbsp;&nbsp;SANTOS DELA CRUZ</code>（中間多一個空白）：查不到</td></tr>
           </table>
           <ul style="margin-left:48px">
+            <li>以半形逗號「,」分隔，筆數沒有上限。</li>
             <li>同一筆資料對到多個會員時，全部列出。例：真实姓名 JUAN SANTOS DELA CRUZ 有 3 個同名的會員，3 個都列出。</li>
             <li>查不到的資料不提示，列表只列出查得到的會員。例：輸入 <code>tom,nobody</code>，只列出 tom。</li>
-            <li>空白：只去掉整串「查询内容」最前面與最後面的空白，逗號後面的空白不會去掉。例：輸入 <code>tom, amy</code>，第二筆是前面多一個空白的「 amy」，只列出 tom。</li>
+            <li>空白：只去掉整串內容最前面與最後面的空白，逗號後面的空白不會去掉。例：輸入 <code>tom, amy</code>，第二筆是前面多一個空白的「 amy」，只列出 tom。</li>
+            <li>批量查詢與查詢區其他條件同時成立，全部符合的會員才列出。</li>
+            <li>「个人资料」下拉旁的關鍵字輸入框（提示文字「账号/名/邮箱/手机号/身分证字号」）有值時，只以關鍵字查詢，批量查詢不計入；查詢區其他條件照常同時成立。四種批量類型都一樣。</li>
           </ul>
-        </td></tr>
-        <tr id="s5-2"><td class="n">5-2</td><td class="i">批量條件的保留</td><td>
-          <div class="ln "><b>原：</b>「批量输入账号」欄位有值時，每次按「搜索」都帶入；清空欄位後不帶入。</div>
-          <div class="ln g"><b>調整：</b>批量條件在彈窗按「确定」生效後一直保留，之後按「搜索」、翻頁、切換每頁筆數都帶入；直到在彈窗清空後按「确定」才清除。</div>
-        </td></tr>
-        <tr id="s5-3"><td class="n">5-3</td><td class="i">與查詢區其他條件</td><td>
-          <div class="ln g"><b>新增：</b>批量條件與查詢區其他條件同時成立，全部符合的會員才列出。</div>
-        </td></tr>
-        <tr id="s5-4"><td class="n">5-4</td><td class="i">與「个人资料」下拉＋關鍵字輸入框同時有值</td><td>
-          <div class="ln "><b>原：</b>關鍵字輸入框（提示文字「账号/名/邮箱/手机号/身分证字号」）與「批量输入账号」同時有值時，只以關鍵字查詢，批量输入账号不計入。</div>
-          <div class="ln g"><b>調整：</b>以下兩個做法擇一，由 RD 選定：</div>
-          <div class="opt"><strong>做法 A</strong>　維持原邏輯：關鍵字輸入框有值時，只以關鍵字查詢，批量條件不計入；查詢區其他條件照常同時成立。</div>
-          <div class="opt"><strong>做法 B</strong>　關鍵字與批量條件同時成立：會員要同時符合關鍵字、批量條件與查詢區其他條件才列出。</div>
         </td></tr>
       </table>
     </section>
-
   </main>
 
   <main id="tab-proto" hidden>
@@ -438,17 +343,9 @@
         </section>
 
         <section>
-          <h2>5-4 的做法切換</h2>
-          <div class="modebar">
-            <label><input type="radio" name="p-mode" value="A" checked> 做法 A：关键字有值時只照关键字查，批量條件不計入</label>
-            <label><input type="radio" name="p-mode" value="B"> 做法 B：关键字與批量條件同時成立</label>
-          </div>
-        </section>
-
-        <section>
           <h2>操作畫面</h2>
           <div class="hintbox" id="p-hint">還沒選情境。可以直接在下面操作，或從左邊選一個情境。</div>
-          <div class="opnote"><span class="opsw"></span>橘色框起來的是可以操作的條件：全部状态、个人资料下拉與旁邊的輸入框、过滤测试用户、搜索、批量查询。只有這幾個可以操作測試，其餘欄位與按鈕只是照後台畫出來。</div>
+          <div class="opnote"><span class="opsw"></span>橘色框起來的是可以操作的條件：全部状态、个人资料下拉與旁邊的輸入框、批量類型下拉與批量輸入框、过滤测试用户、搜索。只有這幾個可以操作測試，其餘欄位與按鈕只是照後台畫出來。</div>
           <div id="p-fit"><div class="adm live" id="p-adm">
             <div class="loc">位置 &gt; 会员</div>
             <div class="row">
@@ -466,12 +363,14 @@
             </div>
             <div class="row">
               <div class="f sel w110 off">kyc 状态</div><div class="f ph w110 off">未登录最小天数</div><div class="f ph w110 off">未登录最大天数</div><div class="f ph w110 off">所属代理</div><div class="f ph w110 off">存款次数大于</div>
-              <div class="f sel w110 off">不限制电话号码</div><div class="f sel w168 off">平台会员</div><div class="f ph w110 off">邀请码</div><div class="f sel ph w168 off">全部标签</div>
+              <div class="f sel w110 off">不限制电话号码</div><div class="f sel w168 off">平台会员</div><div class="f ph w110 off">邀请码</div>
+              <select class="fx w110 op" id="p-btype"><option value="账号">批量账号</option><option value="手机号">批量手机号</option><option value="邮箱">批量邮箱</option><option value="真实姓名">批量真实姓名</option></select>
+              <input type="text" class="fx w168 op" id="p-bcontent" placeholder="批量输入账号，使用逗号隔开">
             </div>
             <div class="row">
-              <div class="f sel ph w110 off">全部产品偏好</div><div class="f sel ph w110 off">vip等级</div>
+              <div class="f sel ph w168 off">全部标签</div><div class="f sel ph w110 off">全部产品偏好</div><div class="f sel ph w110 off">vip等级</div>
               <label class="chk2 op" style="padding:6px 8px"><input type="checkbox" id="p-ft" checked> 过滤测试用户</label><span style="width:120px"></span>
-              <button class="ebtn op" id="p-search">搜索</button><button class="ebtn op" id="p-open" style="margin-left:10px">批量查询</button><span class="act2" id="p-act"></span>
+              <button class="ebtn op" id="p-search">搜索</button>
             </div>
             <div class="brow">
               <span class="b red off">导出用户电话</span><span class="b pur off">导出用户邮箱</span><span class="b off">批量更新用户资讯</span><span class="b off">新增会员</span><span class="b off">批量更新用户余额</span><span class="b off">批量更新用户积分</span><span class="b off">批量额度修改</span><span class="b off">导出用户数据</span><span class="b off">导出不隐藏用户数据</span><span class="b off">批量导入用户</span>
@@ -490,28 +389,6 @@
         </section>
       </div>
     </div>
-
-    <div class="pov" id="p-ov" hidden>
-      <div class="pdlg">
-        <div class="hd"><span>批量查询</span><button id="p-x" title="關閉">✕</button></div>
-        <div class="bd">
-          <div class="fi"><label>查询类型:</label>
-            <div class="fc"><select id="p-btype"><option>账号</option><option>手机号</option><option>邮箱</option><option>真实姓名</option></select></div>
-          </div>
-          <div class="fi"><label>查询内容:</label>
-            <div class="fc">
-              <textarea id="p-bcontent" placeholder="批量输入资料，使用,区隔"></textarea>
-              <div class="under"><div class="tip2">提醒：批量查询时，使用,区隔，最多只能输入500笔</div><div class="cnt" id="p-cnt">0/500</div></div>
-            </div>
-          </div>
-        </div>
-        <div class="ft">
-          <button class="ebtn plain" id="p-clear">清 空</button><span class="sp"></span>
-          <button class="ebtn plain" id="p-cancel">取 消</button><button class="ebtn" id="p-ok">确 定</button>
-        </div>
-      </div>
-    </div>
-    <div class="ptoast" id="p-toast" hidden></div>
   </main>
 
   <main id="tab-log" class="log" hidden>
@@ -520,12 +397,11 @@
     <section>
       <table>
         <tr><th style="width:120px">版本</th><th style="width:120px">日期</th><th>內容</th></tr>
-        <tr><td>V1</td><td>2026-12-22</td><td>定稿。內容：查詢區「搜索」按鈕後面新增「批量查询」按鈕、移除查詢區「批量输入账号」欄位、「批量查询」彈窗、查詢規則、互動原型。</td></tr>
+        <tr><td>V1</td><td>2026-12-23</td><td>定稿。內容：查詢區「批量输入账号」輸入框前面新增批量類型下拉選單、輸入框提示文字依類型顯示、查詢規則、互動原型。</td></tr>
       </table>
     </section>
   </main>
 </div>
-
 <script>
   const tabs=document.querySelectorAll('.tabs button');
   function show(t){
@@ -537,6 +413,7 @@
   }
   tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
   document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>show('spec')));
+
   /* ===== 互動原型 ===== */
   (function(){
     const $=id=>document.getElementById(id);
@@ -553,13 +430,9 @@
       {id:1010,account:'testqa01',name:'TEST QA',              phone:'09990000001',email:'qa@test.com',            status:'正常',  test:true}
     ];
     const FIELD={'账号':'account','手机号':'phone','邮箱':'email','真实姓名':'name'};
-    let batch=null;            // 生效中的批量條件 {type, content}
-    let lastHit=new Set();
-    let pending=null;          // 情境帶入、還沒按确定的內容
+    let lastHit=new Set(), cur=null;
 
-    // 一筆的算法：以半形逗號切開，每一段有內容的算一筆
-    const countOf=txt=>txt.split(',').filter(x=>x.trim()!=='').length;
-    // 查詢用：只去掉整串頭尾空白，逗號後面的空白不去掉
+    // 查詢用：只去掉整串頭尾空白，逗號後面的空白不去掉；空的段略過
     const entriesOf=txt=>txt.trim().split(',').filter(x=>x.trim()!=='');
     // 批量每一筆的比對（後台目前邏輯）
     function batchMatch(type,seg,m){
@@ -594,138 +467,98 @@
         D+D+D+
         '<td class="c"><span class="tg '+(ST[m.status]||'n')+'">'+m.status+'</span></td>'+
         D+D+
-        '<td class="c">'+(m.test?'<span class="tg g">test</span>':'')+'</td>'+D+D+
-        D+'</tr>';
+        '<td class="c">'+(m.test?'<span class="tg g">test</span>':'')+'</td>'+D+D+D+'</tr>';
     }
     const HEAD='<tr><th>在线</th><th>头像</th><th>会员信息</th><th>层级&amp;团队</th><th>信用 &amp; 额度</th><th>存提款</th><th>状态</th><th>日期信息</th><th>KYC状态</th><th>会员标签</th><th>用户标签</th><th>备注</th><th>操作</th></tr>';
+    function fit(){ const w=$('p-fit').clientWidth; if(w>0) $('p-adm').style.zoom=Math.max(.7,Math.min(1,(w-20)/1420)); }
+    window.addEventListener('resize',fit);
     function clearList(){
       lastHit=new Set();
       $('p-res').innerHTML=HEAD+'<tr class="empty"><td colspan="13">暂无数据</td></tr>';
       $('p-tot').textContent='共 0 条'; $('p-calc').textContent='還沒查詢。';
-      renderData(); renderAct(); fit();
+      renderData(); fit();
     }
-    let cur=null;              // 目前選的情境
-    function explain(o){
-      let h='';
-      if(o.blocked){
-        h+='<div class="rline"><b>結果：</b>沒有查詢。查询内容有 '+o.blocked+' 筆，超過 500 筆，彈窗不關閉，上方提示「最多只能输入500笔」，輸入框外框反紅。</div>';
-      }else{
-        h+='<div class="rline"><b>結果：</b>共 '+o.res.length+' 條'+(o.res.length?'：'+o.res.map(m=>m.account).join('、'):'')+'</div>';
-      }
-      if(cur) h+='<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>';
-      if(!o.blocked){
-        h+='<div class="dt"><div><span class="tag">查詢區條件</span>状态：'+(o.status||'全部状态')+'　｜　过滤测试用户：'+(o.ft?'勾選（内测账号不列出）':'未勾選')+
-           '　｜　个人资料关键字：'+(o.kw!==''? o.kwType+'「'+vis(o.kw)+'」'+(o.kwType==='账号'?'（開頭符合）':'（完全相等）') : '未填')+'</div>';
-        if(batch){
-          h+='<div style="margin-top:6px"><span class="tag">批量條件</span>'+batch.type+'，'+o.ents.length+' 筆'+
-             (o.useBatch?'' : '　<b class="no">做法 A：关键字有值，批量條件不計入這次查詢</b>')+'</div>';
-          h+='<table><tr><th>第幾筆</th><th>內容</th><th>對到的會員（只看批量這一項）</th></tr>'+
-             o.ents.slice(0,20).map((x,i)=>{const hit=M.filter(m=>batchMatch(batch.type,x,m)).map(m=>m.account);
-               return '<tr><td>'+(i+1)+'</td><td><code>'+vis(x)+'</code></td><td>'+(hit.length?'<span class="ok">'+hit.join('、')+'</span>':'<span class="no">查不到</span>')+'</td></tr>';}).join('')+
-             (o.ents.length>20?'<tr><td colspan="3">…其餘 '+(o.ents.length-20)+' 筆省略</td></tr>':'')+'</table>'+
-             '<div style="margin-top:6px">黃色小塊是空白字元。上表只看批量條件；最後列出的會員還要同時符合查詢區的條件。</div>';
-        }else{
-          h+='<div style="margin-top:6px"><span class="tag">批量條件</span>沒有生效中的批量條件</div>';
-        }
-        h+='</div>';
-      }
-      $('p-calc').innerHTML=h;
-    }
-    function fit(){ const w=$('p-fit').clientWidth; if(w>0) $('p-adm').style.zoom=Math.max(.85,Math.min(1,w/1420)); }
-    window.addEventListener('resize',fit);
-    function renderAct(){
-      $('p-act').textContent = batch ? batch.type+'：'+countOf(batch.content)+' 笔' : '';
-    }
-    function mode(){return document.querySelector('input[name=p-mode]:checked').value;}
+    function setPh(){ $('p-bcontent').placeholder='批量输入'+$('p-btype').value+'，使用逗号隔开'; }
 
     function search(){
       const status=$('p-status').value, kwType=$('p-kwtype').value, kw=$('p-kw').value.trim(), ft=$('p-ft').checked;
-      const md=mode();
-      const useBatch = !!batch && !(md==='A' && kw!=='');
-      const ents = batch ? entriesOf(batch.content) : [];
+      const btype=$('p-btype').value, ents=entriesOf($('p-bcontent').value), hasBatch=ents.length>0;
+      const useBatch = hasBatch && kw==='';     // 关键字有值時，批量查詢不計入（後台目前邏輯）
       const res=M.filter(m=>{
         if(status && m.status!==status) return false;
         if(ft && m.test) return false;
         if(kw!=='' && !kwMatch(kwType,kw,m)) return false;
-        if(useBatch && !ents.some(s=>batchMatch(batch.type,s,m))) return false;
+        if(useBatch && !ents.some(s=>batchMatch(btype,s,m))) return false;
         return true;
       }).sort((a,b)=>b.id-a.id);
       lastHit=new Set(res.map(m=>m.id));
-      $('p-res').innerHTML=HEAD+
-        (res.length? res.map(rowHtml).join('') : '<tr class="empty"><td colspan="13">暂无数据</td></tr>');
+      $('p-res').innerHTML=HEAD+(res.length? res.map(rowHtml).join('') : '<tr class="empty"><td colspan="13">暂无数据</td></tr>');
       $('p-tot').textContent='共 '+res.length+' 条';
-      renderData(); renderAct(); fit();
+      renderData(); fit();
 
-      explain({status,kwType,kw,ft,useBatch,ents,res});
+      let h='<div class="rline"><b>結果：</b>共 '+res.length+' 條'+(res.length?'：'+res.map(m=>m.account).join('、'):'')+'</div>';
+      if(cur) h+='<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>';
+      h+='<div class="dt"><div><span class="tag">查詢區條件</span>状态：'+(status||'全部状态')+'　｜　过滤测试用户：'+(ft?'勾選（内测账号不列出）':'未勾選')+
+         '　｜　个人资料关键字：'+(kw!==''? kwType+'「'+vis(kw)+'」'+(kwType==='账号'?'（開頭符合）':'（完全相等）') : '未填')+'</div>';
+      if(hasBatch){
+        h+='<div style="margin-top:6px"><span class="tag">批量查詢</span>批量'+btype+'，'+ents.length+' 筆'+
+           (useBatch?'' : '　<b class="no">关键字有值，批量查詢不計入這次查詢</b>')+'</div>';
+        h+='<table><tr><th>第幾筆</th><th>內容</th><th>對到的會員（只看批量這一項）</th></tr>'+
+           ents.slice(0,20).map((x,i)=>{const hit=M.filter(m=>batchMatch(btype,x,m)).map(m=>m.account);
+             return '<tr><td>'+(i+1)+'</td><td><code>'+vis(x)+'</code></td><td>'+(hit.length?'<span class="ok">'+hit.join('、')+'</span>':'<span class="no">查不到</span>')+'</td></tr>';}).join('')+
+           (ents.length>20?'<tr><td colspan="3">…其餘 '+(ents.length-20)+' 筆省略</td></tr>':'')+'</table>'+
+           '<div style="margin-top:6px">黃色小塊是空白字元。上表只看批量查詢；最後列出的會員還要同時符合查詢區的條件。</div>';
+      }else{
+        h+='<div style="margin-top:6px"><span class="tag">批量查詢</span>批量輸入框沒有內容</div>';
+      }
+      h+='</div>';
+      $('p-calc').innerHTML=h;
     }
-
-    // ---- 彈窗
-    function refreshCnt(){const n=countOf($('p-bcontent').value); $('p-cnt').textContent=n+'/500'; $('p-cnt').classList.toggle('over',n>500); if(n<=500) $('p-bcontent').classList.remove('err');}
-    function openDlg(pre){
-      const b=pre||pending||batch||{type:'账号',content:''}; pending=null;
-      $('p-btype').value=b.type; $('p-bcontent').value=b.content; $('p-bcontent').classList.remove('err'); refreshCnt(); $('p-ov').hidden=false; $('p-bcontent').focus();
-    }
-    function closeDlg(){ $('p-ov').hidden=true; }
-    let tt=null;
-    function toast(msg){const t=$('p-toast'); t.textContent='✕　'+msg; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,2600);}
-    $('p-open').onclick=()=>openDlg();
-    $('p-x').onclick=closeDlg; $('p-cancel').onclick=closeDlg;
-    $('p-clear').onclick=()=>{ $('p-bcontent').value=''; refreshCnt(); $('p-bcontent').focus(); };
-    $('p-bcontent').oninput=refreshCnt;
-    $('p-ok').onclick=()=>{
-      const txt=$('p-bcontent').value, n=countOf(txt);
-      if(n>500){ toast('最多只能输入500笔'); $('p-bcontent').classList.add('err'); explain({blocked:n}); return; }
-      batch = n===0 ? null : {type:$('p-btype').value, content:txt};
-      closeDlg(); search();
-    };
     $('p-search').onclick=search;
-    $('p-kw').addEventListener('keydown',e=>{ if(e.key==='Enter') search(); });
-    document.querySelectorAll('input[name=p-mode]').forEach(r=>r.onchange=search);
+    $('p-btype').onchange=setPh;
+    ['p-kw','p-bcontent'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') search(); }));
 
     // ---- 情境
-    const many=n=>Array.from({length:n},(_,i)=>'user'+String(i+1).padStart(3,'0')).join(',');
     const S=[
       ['基本'],
-      {t:'1. 批量账号：完全相等',           b:['账号','tom,amy,jack'], steps:['按「确定」。'], exp:'列出 tom、amy、jack 共 3 條。批量账号是完全相等，不會帶出 tom01、tommy、amy_02。'},
-      {t:'2. 批量账号：大小寫、查不到',     b:['账号','TOM,Amy,nobody'], steps:['按「确定」。'], exp:'列出 tom、amy 共 2 條。不分大小寫；nobody 查不到，畫面不提示。筆數顯示 3/500。'},
-      {t:'3. 批量手机号：同號碼多人',       b:['手机号','09171234567,09771111117'], steps:['按「确定」。'], exp:'列出 tom、amy、tommy 共 3 條。09171234567 同時是 tom 和 amy 的手机号，兩人都列出。'},
-      {t:'4. 批量手机号：格式不同',         b:['手机号','9171234567,639171234567,0917123'], steps:['按「确定」。'], exp:'共 0 條。少了開頭的 0、帶國碼、只打前幾碼都查不到，要和後台存的號碼完全相等。'},
-      {t:'5. 批量邮箱：同邮箱多人',         b:['邮箱','tom@gmail.com,ana@test.com'], steps:['按「确定」。'], exp:'列出 tom、okbet003、okbet001 共 3 條。tom@gmail.com 同時是 tom 和 okbet003 的邮箱。'},
-      {t:'6. 批量邮箱：大小寫',             b:['邮箱','Tom01@Gmail.com,Maria@Gmail.com'], steps:['按「确定」。'], exp:'只列出 tom01 共 1 條。第一筆和後台存的 Tom01@Gmail.com 大小寫一致，查得到。第二筆後台存的是 maria@gmail.com，輸入的 Maria@Gmail.com 大小寫不同，查不到 amy_02。'},
-      {t:'7. 批量真实姓名：同名多人',       b:['真实姓名','juan santos dela cruz,ana lim'], steps:['按「确定」。'], exp:'列出 tommy、amy、jack、okbet001 共 4 條。輸入小寫也查得到；JUAN SANTOS DELA CRUZ 有 3 個同名會員，全部列出。'},
-      {t:'8. 批量真实姓名：不是完整全名',   b:['真实姓名','JUAN SANTOS,TOM REYES SANTOS'], steps:['按「确定」。'], exp:'列出 tom、tom01 共 2 條。JUAN SANTOS 不是完整全名，查不到。'},
+      {t:'1. 批量账号：完全相等',           b:['账号','tom,amy,jack'], steps:['按「搜索」。'], exp:'列出 tom、amy、jack 共 3 條。批量账号是完全相等，不會帶出 tom01、tommy、amy_02。'},
+      {t:'2. 批量账号：大小寫、查不到',     b:['账号','TOM,Amy,nobody'], steps:['按「搜索」。'], exp:'列出 tom、amy 共 2 條。不分大小寫；nobody 查不到，畫面不提示。'},
+      {t:'3. 批量手机号：同號碼多人',       b:['手机号','09171234567,09771111117'], steps:['按「搜索」。'], exp:'列出 tom、amy、tommy 共 3 條。09171234567 同時是 tom 和 amy 的手机号，兩人都列出。'},
+      {t:'4. 批量手机号：格式不同',         b:['手机号','9171234567,639171234567,0917123'], steps:['按「搜索」。'], exp:'共 0 條。少了開頭的 0、帶國碼、只打前幾碼都查不到，要和後台存的號碼完全相等。'},
+      {t:'5. 批量邮箱：同邮箱多人',         b:['邮箱','tom@gmail.com,ana@test.com'], steps:['按「搜索」。'], exp:'列出 tom、okbet003、okbet001 共 3 條。tom@gmail.com 同時是 tom 和 okbet003 的邮箱。'},
+      {t:'6. 批量邮箱：大小寫',             b:['邮箱','Tom01@Gmail.com,Maria@Gmail.com'], steps:['按「搜索」。'], exp:'只列出 tom01 共 1 條。第一筆和後台存的 Tom01@Gmail.com 大小寫一致，查得到。第二筆後台存的是 maria@gmail.com，輸入的 Maria@Gmail.com 大小寫不同，查不到 amy_02。'},
+      {t:'7. 批量真实姓名：同名多人',       b:['真实姓名','juan santos dela cruz,ana lim'], steps:['按「搜索」。'], exp:'列出 tommy、amy、jack、okbet001 共 4 條。輸入小寫也查得到；JUAN SANTOS DELA CRUZ 有 3 個同名會員，全部列出。'},
+      {t:'8. 批量真实姓名：不是完整全名',   b:['真实姓名','JUAN SANTOS,TOM REYES SANTOS'], steps:['按「搜索」。'], exp:'列出 tom、tom01 共 2 條。JUAN SANTOS 不是完整全名，查不到。'},
       ['輸入格式'],
-      {t:'9. 逗號後面多空白',               b:['账号','tom, amy'], steps:['按「确定」。'], exp:'只列出 tom 共 1 條。第二筆是前面多一個空白的「 amy」，查不到。筆數仍是 2/500。'},
-      {t:'10. 全形逗號',                    b:['账号','tom，amy'], steps:['按「确定」。'], exp:'共 0 條。全形逗號不算分隔，整串被當成 1 筆，筆數顯示 1/500。'},
-      {t:'11. 多的逗號、重複資料',          b:['账号','tom,,amy,tom,'], steps:['看筆數，再按「确定」。'], exp:'筆數顯示 3/500：空的段不算，重複的 tom 各算一筆。結果列出 tom、amy 共 2 條。'},
-      {t:'12. 超過 500 筆',                 b:['账号',many(501)], steps:['按「确定」。','刪掉最後一筆，讓筆數變成 500/500。'], exp:'筆數顯示 501/500，超過上限，所以不查詢、彈窗不關閉，輸入框外框反紅。把內容改到 500 筆以內後，外框恢復原本的樣子。'},
+      {t:'9. 逗號後面多空白',               b:['账号','tom, amy'], steps:['按「搜索」。'], exp:'只列出 tom 共 1 條。第二筆是前面多一個空白的「 amy」，查不到。'},
+      {t:'10. 全形逗號',                    b:['账号','tom，amy'], steps:['按「搜索」。'], exp:'共 0 條。全形逗號不算分隔，整串被當成 1 筆。'},
+      {t:'11. 多的逗號、重複資料',          b:['账号','tom,,amy,tom,'], steps:['按「搜索」。'], exp:'列出 tom、amy 共 2 條。多的逗號和重複的 tom 不影響結果。'},
       ['和查詢區一起查'],
-      {t:'13. 加上状态條件',                q:{status:'正常'}, b:['账号','tom,amy_02,okbet002'], steps:['查詢區的状态已選「正常」。','按「确定」。'], exp:'只列出 tom 共 1 條。amy_02 是冻结、okbet002 是待审核，被状态條件排除。'},
-      {t:'14. 过滤测试用户',                b:['账号','tom,testqa01'], steps:['按「确定」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'按「确定」後：列出 tom 共 1 條，testqa01 是内测账号被过滤。取消勾選再按「搜索」後：列出 tom、testqa01 共 2 條；批量條件沒有重新輸入，一直帶著。'},
-      {t:'15. 关键字＋批量同時有值（5-4）', q:{kwType:'手机号',kw:'09171234567'}, b:['账号','tom,jack'], steps:['查詢區的个人资料已選「手机号」並填 09171234567。','按「确定」。','到上面切換做法 A／做法 B。'], exp:'做法 A：只照关键字查，列出 tom、amy 共 2 條，批量條件不計入。做法 B：兩邊都要符合，只列出 tom 共 1 條。'},
-      ['保留與清空'],
-      {t:'16. 批量條件一直保留',            b:['真实姓名','JUAN SANTOS DELA CRUZ'], steps:['按「确定」。','把查詢區的个人资料選「账号」、填 tom，再按「搜索」。','再點「批量查询」。'], exp:'按「确定」後：列出 tommy、amy、jack 共 3 條，按鈕後面顯示「真实姓名：1 笔」。再用账号 tom 按「搜索」後：做法 A 只照关键字查，列出 tom、tom01、tommy；做法 B 兩邊都要符合，只列出 tommy。再點「批量查询」：彈窗帶出剛剛的查询类型與查询内容，批量條件一直都在。'},
-      {t:'17. 清空批量條件',                b:['账号','tom,amy'], steps:['按「确定」。','再點「批量查询」，按「清空」。','按「确定」。'], exp:'第一次按「确定」後：列出 tom、amy 共 2 條，按鈕後面顯示「账号：2 笔」。按「清空」：只清掉輸入框，彈窗不關。再按「确定」後：按鈕後面的文字消失，列表只照查詢區條件查，列出 9 條（内测账号被过滤）。'},
-      {t:'18. 取消不會套用',                b:['账号','tom'], steps:['按「确定」。','再點「批量查询」，把內容改成 amy，按「取消」。'], exp:'按「确定」後：列出 tom 共 1 條，按鈕後面顯示「账号：1 笔」。改成 amy 按「取消」後：列表和按鈕後面的文字都不變，改的內容沒有套用。'}
+      {t:'12. 加上状态條件',                q:{status:'正常'}, b:['账号','tom,amy_02,okbet002'], steps:['查詢區的状态已選「正常」。','按「搜索」。'], exp:'只列出 tom 共 1 條。amy_02 是冻结、okbet002 是待审核，被状态條件排除。'},
+      {t:'13. 过滤测试用户',                b:['账号','tom,testqa01'], steps:['按「搜索」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom 共 1 條，testqa01 是内测账号被过滤。取消勾選再按「搜索」：列出 tom、testqa01 共 2 條。'},
+      {t:'14. 关键字＋批量同時有值',   q:{kwType:'手机号',kw:'09171234567'}, b:['账号','tom,jack'], steps:['查詢區的个人资料已選「手机号」並填 09171234567。','按「搜索」。','把个人资料的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：关键字有值，只照关键字查，列出 tom、amy 共 2 條，批量查詢不計入。清空关键字再按「搜索」：照批量账号查，列出 tom、jack 共 2 條。'},
+      ['下拉選單與輸入框'],
+      {t:'15. 切換下拉選單',                b:['账号','09171234567,09771111117'], steps:['下拉選單是「批量账号」，輸入框是兩個手机号，按「搜索」。','把下拉選單改成「批量手机号」，再按「搜索」。'], exp:'第一次按「搜索」：當成账号查，共 0 條。改成「批量手机号」後，輸入框的內容保留、提示文字換成手机号的；再按「搜索」：列出 tom、amy、tommy 共 3 條。'},
+      {t:'16. 清空輸入框',                  b:['账号','tom,amy'], steps:['按「搜索」。','把批量輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom、amy 共 2 條。清空後再按「搜索」：只照查詢區條件查，列出 9 條（内测账号被过滤）。'}
     ];
     const box=$('p-scn');
+    const HINT0='還沒選情境。可以直接在下面操作，或從左邊選一個情境。';
+    function setFields(q,b){
+      $('p-status').value=q.status; $('p-kwtype').value=q.kwType; $('p-kw').value=q.kw; $('p-ft').checked=true;
+      $('p-btype').value=b[0]; $('p-bcontent').value=b[1]; setPh();
+    }
     S.forEach(s=>{
       if(Array.isArray(s)){ const d=document.createElement('div'); d.className='grp'; d.textContent=s[0]; box.appendChild(d); return; }
-      const b=document.createElement('button'); if(s.pk) b.innerHTML='<span class="pk">'+esc(s.t)+'</span>'; else b.textContent=s.t; box.appendChild(b);
+      const b=document.createElement('button'); if(s.pk) b.innerHTML=''+esc(s.t)+''; else b.textContent=s.t; box.appendChild(b);
       b.onclick=()=>{
         box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-        batch=null;
-        const q=Object.assign({status:'',kwType:'账号',kw:''},s.q||{});
-        $('p-status').value=q.status; $('p-kwtype').value=q.kwType; $('p-kw').value=q.kw; $('p-ft').checked=true;
-        clearList();
-        cur=s;
-        $('p-hint').innerHTML='<b>'+esc(s.t)+'</b><ol><li>點「批量查询」，彈窗會帶入這個情境的查询类型與查询内容。</li>'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
-        pending={type:s.b[0],content:s.b[1]};
+        cur=s; setFields(Object.assign({status:'',kwType:'账号',kw:''},s.q||{}), s.b); clearList();
+        $('p-hint').innerHTML='<b>'+esc(s.t)+'</b><ol><li>情境已帶入批量的下拉選單與輸入框內容。</li>'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
         $('p-hint').scrollIntoView({behavior:'smooth',block:'nearest'});
       };
     });
     const reset=document.createElement('button'); reset.textContent='重設畫面'; reset.style.marginTop='10px';
-    reset.onclick=()=>{ pending=null; cur=null; box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); batch=null; $('p-status').value=''; $('p-kwtype').value='账号'; $('p-kw').value=''; $('p-ft').checked=true; $('p-hint').textContent='還沒選情境。可以直接在下面操作，或從左邊選一個情境。'; clearList(); };
+    reset.onclick=()=>{ box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); cur=null; setFields({status:'',kwType:'账号',kw:''},['账号','']); $('p-hint').textContent=HINT0; clearList(); };
     box.appendChild(reset);
     clearList();
   })();
