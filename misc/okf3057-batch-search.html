@@ -238,6 +238,18 @@
   .note ul.cur{font-weight:400;margin:4px 0 0;padding-left:20px}
   .note ul.cur li{margin:2px 0}
   .adm .f.sg{outline:2px dashed #2f6fed;outline-offset:1px}
+  .adm .miss{color:#f00;font-size:14px;line-height:1.5;margin-left:8px;position:relative}
+  .adm .misswrap{position:relative;flex:1;min-width:140px;margin-left:8px}
+  .adm .misswrap .miss{display:block;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+  .adm .mtip{display:none;position:absolute;left:0;top:100%;z-index:30;width:max-content;max-width:min(760px,100%);max-height:240px;overflow:auto;background:#303133;color:#fff;font-size:12px;line-height:1.7;border-radius:4px;padding:10px 12px;word-break:break-all;box-shadow:0 2px 12px rgba(0,0,0,.2);user-select:text}
+  .adm .misswrap:hover .mtip:not(:empty){display:block}
+  .tipdemo{margin:8px 0 6px 48px;padding:12px 14px 14px;background:#fff;border:1px solid var(--line);border-radius:6px;max-width:660px}
+  .tipdemo .cap2{font-size:12px;color:var(--sub);margin-bottom:8px}
+  .tipdemo .ln1{color:#f00;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tipdemo .tt{margin-top:8px;background:#303133;color:#fff;font-size:12px;line-height:1.7;border-radius:4px;padding:10px 12px;word-break:break-all;position:relative}
+  .tipdemo .tt::before{content:"";position:absolute;left:36px;top:-6px;border:6px solid transparent;border-bottom-color:#303133;border-top:0}
+  .adm .miss.new{flex:none;border-radius:2px;padding:1px 16px 1px 4px}
+  .mockbox .adm.rc{width:1500px;zoom:.663}
   .terms{margin:10px 0 14px;padding:10px 14px;background:#f5f7fb;border:1px solid #e3e8f2;border-radius:8px;font-size:14px;line-height:1.9}
 </style>
 </head>
@@ -260,6 +272,7 @@
     <a class="s" href="#s3-1">3-1 批量類型下拉選單</a>
     <a class="s" href="#s3-2">3-2 批量輸入框</a>
     <a class="s" href="#s3-3">3-3 切換下拉選單</a>
+    <a class="s" href="#s3-4">3-4 查無資料提示</a>
     <a href="#s4">四、会员：查詢規則</a>
     <a class="s" href="#s4-1">4-1 比對方式</a>
     <a class="s" href="#s4-2">4-2 單筆查詢、批量查詢同時有值</a>
@@ -267,6 +280,7 @@
     <a class="s" href="#s5-1">5-1 批量類型下拉選單</a>
     <a class="s" href="#s5-2">5-2 批量輸入框</a>
     <a class="s" href="#s5-3">5-3 切換下拉選單</a>
+    <a class="s" href="#s5-4">5-4 查無資料提示</a>
     <a href="#s6">六、充值记录：查詢規則</a>
     <a class="s" href="#s6-1">6-1 比對方式</a>
     <a class="s" href="#s6-2">6-2 輸入格式</a>
@@ -283,6 +297,7 @@
       <ol class="pl">
         <li>「用户管理 › 会员」查詢區的「批量输入账号」輸入框前面新增下拉選單，可選擇用账号、手机号、邮箱、真实姓名批量查詢會員。</li>
         <li>「财务管理 › 充值记录」查詢區新增批量類型下拉選單與批量輸入框，可一次輸入多個帐户或订单号查詢充值記錄。</li>
+        <li id="p3">会员、充值记录照批量查詢查的時候，查不到的內容在「搜索」按鈕後方以紅字提示。</li>
       </ol>
     </section>
 
@@ -314,7 +329,7 @@
             <div class="f ph w168" style="overflow:visible;position:relative">批量输入账号，使用逗号隔开<span class="mk pin">2</span></div>
           </div>
           <div class="row">
-            <div class="f sel ph w168">全部标签</div><div class="f sel ph w110">全部产品偏好</div><div class="f sel ph w110">vip等级</div><span class="chk">过滤测试用户</span><span style="width:120px"></span><span class="b">搜索</span>
+            <div class="f sel ph w168">全部标签</div><div class="f sel ph w110">全部产品偏好</div><div class="f sel ph w110">vip等级</div><span class="chk">过滤测试用户</span><span style="width:120px"></span><span class="b">搜索</span><span class="miss new">查无资料 2 笔：tom99,nobody<span class="mk pin">3</span></span>
           </div>
           <div class="brow">
             <span class="b red">导出用户电话</span><span class="b pur">导出用户邮箱</span><span class="b">批量更新用户资讯</span><span class="b">新增会员</span><span class="b">批量更新用户余额</span><span class="b">批量更新用户积分</span><span class="b">批量额度修改</span><span class="b">导出用户数据</span><span class="b">导出不隐藏用户数据</span><span class="b">批量导入用户</span>
@@ -346,6 +361,24 @@
         <tr id="s3-3"><td class="n">—</td><td class="i">切換下拉選單</td><td>
           <div class="ln g"><b>新增：</b>切換下拉選單時，輸入框已輸入的內容保留，只更換提示文字；按「搜索」後才依新選的類型查詢。</div>
         </td></tr>
+        <tr id="s3-4"><td class="n"><span class="mk">3</span></td><td class="i">查無資料提示</td><td>
+          <div class="ln"><b>原：</b>批量輸入的內容查不到時不提示。</div>
+          <div class="ln g"><b>調整：</b>照批量查詢查的時候，批量輸入的內容只要有查不到的，按「搜索」後在「搜索」按鈕後方以紅字顯示「查无资料 N 笔：」，後面接查不到的內容，以半形逗號「,」分隔；N 是查不到的筆數。</div>
+          <ul class="rl">
+            <li>例：批量账号輸入 <code>tom,tom99,nobody</code>，tom99、nobody 查不到，顯示「查无资料 2 笔：tom99,nobody」。</li>
+            <li>怎樣算查不到：批量輸入的每一筆，在這次查詢結果的所有分頁裡都沒有對應的會員，就算查不到。不區分原因，資料不存在、被查詢區其他條件排除都算。例：状态選「正常」，批量账号輸入的 amy_02 是冻结，列表不會列出，amy_02 算查不到。</li>
+            <li>查不到的內容照輸入的樣子顯示；同樣的內容重複輸入只算 1 筆、只顯示一次。</li>
+            <li>以下情況不顯示：全部都查得到、批量輸入框沒有內容、單筆查詢的輸入框有值（批量查詢不計入）。</li>
+            <li>紅字固定只顯示一行；內容超出寬度時，後面以「…」截斷。</li>
+            <li>滑鼠移到整行紅字上，以黑底提示框顯示完整內容（「查无资料 N 笔：」＋全部查不到的內容），樣式與後台現有「?」圖示的黑底提示框相同。<span class="rnd">提示框顯示在紅字的下方，往下展開（後台現有「?」圖示的提示框是往上，這裡內容可能很多，改為往下）。</span>內容多時在提示框內自動換行；提示框有高度上限，超過時在框內捲動。滑鼠可以移進提示框，選取、複製裡面的內容。</li>
+            <li>每次按「搜索」都重新判斷。</li>
+          </ul>
+          <div class="tipdemo">
+            <div class="cap2">示意：內容被截斷時，滑鼠移到紅字上</div>
+            <div class="ln1">查无资料 20 笔：okbet71003k0qz,okbet71176k7qz,okbet71349k4qz,okbet71522k1qz,okbet71695k8qz,okbet71868k5qz,okbet72041k2qz,okbet72214k9qz</div>
+            <div class="tt">查无资料 20 笔：okbet71003k0qz,okbet71176k7qz,okbet71349k4qz,okbet71522k1qz,okbet71695k8qz,okbet71868k5qz,okbet72041k2qz,okbet72214k9qz,okbet72387k6qz,okbet72560k3qz,okbet72733k0qz,okbet72906k7qz,okbet73079k4qz,okbet73252k1qz,okbet73425k8qz,okbet73598k5qz,okbet73771k2qz,okbet73944k9qz,okbet74117k6qz,okbet74290k3qz</div>
+          </div>
+        </td></tr>
       </table>
     </section>
 
@@ -366,7 +399,7 @@
           <ul style="margin-left:48px">
             <li>以半形逗號「,」分隔，筆數沒有上限。</li>
             <li>同一筆資料對到多個會員時，全部列出。例：真实姓名 JUAN SANTOS DELA CRUZ 有 3 個同名的會員，3 個都列出。</li>
-            <li>查不到的資料不提示，列表只列出查得到的會員。例：輸入 <code>tom,nobody</code>，只列出 tom。</li>
+            <li id="b41">查不到的資料，列表不會列出。例：輸入 <code>tom,nobody</code>，只列出 tom。</li>
             <li>空白：只去掉整串內容最前面與最後面的空白，逗號後面的空白不會去掉。例：輸入 <code>tom, amy</code>，第二筆是前面多一個空白的「 amy」，只列出 tom。</li>
             <li>批量查詢與查詢區其他條件同時成立，全部符合的會員才列出。</li>
           </ul>
@@ -393,10 +426,10 @@
             <div class="f sel v new" style="width:118px">批量帐户<span class="mk pin l">1</span></div>
             <div class="f ph new" style="width:200px">批量输入帐户，使用逗号隔开<span class="mk pin">2</span></div>
             <div class="f ph" style="width:95px">昵称</div><div class="f ph" style="width:76px">最小金额</div><div class="f ph" style="width:76px">最大金额</div><div class="f ph" style="width:95px">入款人账号</div><div class="f ph" style="width:95px">备注码</div>
-            <div class="f sel v" style="width:86px">All</div><div class="f sel v" style="width:94px">订单时间</div>
-            <div class="f date" style="width:332px"><i>◷</i><span>2026-12-23 00:00:00</span><span>~</span><span>2026-12-23 23:59:59</span></div>
-            <div class="f sel v" style="width:88px">今日</div><div class="f sel v" style="width:112px">全部订单类型</div><div class="f sel v" style="width:99px">全部</div>
-            <span class="chk">过滤测试用户</span><span class="b">搜索</span><span class="b">当前页转账状态更新</span>
+            <div class="f sel v" style="width:74px">All</div><div class="f sel v" style="width:94px">订单时间</div>
+            <div class="f date" style="width:322px"><i>◷</i><span>2026-12-23 00:00:00</span><span>~</span><span>2026-12-23 23:59:59</span></div>
+            <div class="f sel v" style="width:78px">今日</div><div class="f sel v" style="width:106px">全部订单类型</div><div class="f sel v" style="width:84px">全部</div>
+            <span class="chk">过滤测试用户</span><span class="b">搜索</span><span class="b">当前页转账状态更新</span><span class="miss new">查无资料 2 笔：tom9,amy9<span class="mk pin">3</span></span>
           </div>
           <div class="r3">
             <span class="sw"></span><span class="swl">自动刷新</span>
@@ -432,6 +465,23 @@
         <tr id="s5-3"><td class="n">—</td><td class="i">切換下拉選單</td><td>
           <div class="ln g"><b>新增：</b>切換批量類型下拉選單時，輸入框已輸入的內容保留，只更換提示文字；按「搜索」後才依新選的類型查詢。</div>
         </td></tr>
+        <tr id="s5-4"><td class="n"><span class="mk">3</span></td><td class="i">查無資料提示</td><td>
+          <div class="ln g"><b>新增：</b>照批量查詢查的時候，批量輸入的內容只要有查不到的，按「搜索」後在「搜索」「当前页转账状态更新」這排按鈕的後方以紅字顯示「查无资料 N 笔：」，後面接查不到的內容，以半形逗號「,」分隔；N 是查不到的筆數。</div>
+          <ul class="rl">
+            <li>例：批量帐户輸入 <code>okbet001,tom9,amy9</code>，tom9、amy9 查不到，顯示「查无资料 2 笔：tom9,amy9」。</li>
+            <li>怎樣算查不到：批量輸入的每一筆，在這次查詢結果的所有分頁裡都沒有對應的订单，就算查不到。不區分原因，資料不存在、不在所選時間內、被查詢區其他條件排除都算。例：時間選 2026-12-21 ~ 2026-12-23，批量订单号輸入的其中 1 筆是 12-18 的订单，列表不會列出，這一筆算查不到。</li>
+            <li>查不到的內容照輸入的樣子顯示；同樣的內容重複輸入只算 1 筆、只顯示一次。</li>
+            <li>以下情況不顯示：全部都查得到、批量輸入框沒有內容、單筆查詢的輸入框有值（批量查詢不計入）。</li>
+            <li>紅字固定只顯示一行；內容超出寬度時，後面以「…」截斷。</li>
+            <li>滑鼠移到整行紅字上，以黑底提示框顯示完整內容（「查无资料 N 笔：」＋全部查不到的內容），樣式與後台現有「?」圖示的黑底提示框相同。<span class="rnd">提示框顯示在紅字的下方，往下展開（後台現有「?」圖示的提示框是往上，這裡內容可能很多，改為往下）。</span>內容多時在提示框內自動換行；提示框有高度上限，超過時在框內捲動。滑鼠可以移進提示框，選取、複製裡面的內容。</li>
+            <li>每次按「搜索」都重新判斷。</li>
+          </ul>
+          <div class="tipdemo">
+            <div class="cap2">示意：內容被截斷時，滑鼠移到紅字上</div>
+            <div class="ln1">查无资料 12 笔：R01585330000000000000,R01585330000123456789,R01585330000246913578,R01585330000370370367,R01585330000493827156</div>
+            <div class="tt">查无资料 12 笔：R01585330000000000000,R01585330000123456789,R01585330000246913578,R01585330000370370367,R01585330000493827156,R01585330000617283945,R01585330000740740734,R01585330000864197523,R01585330000987654312,R01585330001111111101,R01585330001234567890,R01585330001358024679</div>
+          </div>
+        </td></tr>
       </table>
     </section>
 
@@ -453,7 +503,7 @@
           <ul class="rl">
             <li>以半形逗號「,」分隔，筆數沒有上限。例：<code>okbet1117au2vp,okbet71782jczu</code>、<code>R01585350787243126784,R01585349152517320704</code></li>
             <li>輸入內容裡的空白不會自動去掉，每一筆照輸入的內容比對。例：輸入 <code>R01585350787243126784, R01585349152517320704</code>，第二筆是前面多一個空白的「 R01585349152517320704」，只列出第一筆。</li>
-            <li>查不到的不提示，列表只列出查得到的订单。例：批量订单号輸入 3 個订单号，其中 1 個查不到，列表列出另外 2 筆。</li>
+            <li id="b62">查不到的，列表不會列出。例：批量订单号輸入 3 個订单号，其中 1 個查不到，列表列出另外 2 筆。</li>
           </ul>
         </td></tr>
         <tr id="s6-3"><td class="n">6-3</td><td class="i">單筆查詢、批量查詢同時有值</td><td>
@@ -523,7 +573,7 @@
             <div class="row">
               <div class="f sel ph w168 off">全部标签</div><div class="f sel ph w110 off">全部产品偏好</div><div class="f sel ph w110 off">vip等级</div>
               <label class="chk2 op" style="padding:6px 8px"><input type="checkbox" id="p-ft" checked> 过滤测试用户</label><span style="width:120px"></span>
-              <button class="ebtn op" id="p-search">搜索</button>
+              <button class="ebtn op" id="p-search">搜索</button><span class="misswrap"><span class="miss" id="p-miss"></span><span class="mtip" id="p-mtip"></span></span>
             </div>
             <div class="brow">
               <span class="b red off">导出用户电话</span><span class="b pur off">导出用户邮箱</span><span class="b off">批量更新用户资讯</span><span class="b off">新增会员</span><span class="b off">批量更新用户余额</span><span class="b off">批量更新用户积分</span><span class="b off">批量额度修改</span><span class="b off">导出用户数据</span><span class="b off">导出不隐藏用户数据</span><span class="b off">批量导入用户</span>
@@ -574,7 +624,7 @@
               <div class="f date op" style="width:332px"><i>◷</i><input type="date" class="dt" id="r-d1"><span>~</span><input type="date" class="dt" id="r-d2"></div>
               <div class="f sel v off" style="width:88px">今日</div><div class="f sel v off" style="width:112px">全部订单类型</div><div class="f sel v off" style="width:99px">全部</div>
               <label class="chk2 op" style="padding:6px 8px"><input type="checkbox" id="r-ft" checked> 过滤测试用户</label>
-              <button class="ebtn op" id="r-search">搜索</button><span class="b off">当前页转账状态更新</span>
+              <button class="ebtn op" id="r-search">搜索</button><span class="b off">当前页转账状态更新</span><span class="misswrap"><span class="miss" id="r-miss"></span><span class="mtip" id="r-mtip"></span></span>
             </div>
             <div class="r3">
               <span class="sw"></span><span class="swl">自动刷新</span>
@@ -607,7 +657,7 @@
     <section>
       <table>
         <tr><th style="width:120px">版本</th><th style="width:120px">日期</th><th>內容</th></tr>
-        <tr><td>V1</td><td>2026-12-24</td><td>定稿。內容：会员查詢區「批量输入账号」輸入框前面新增批量類型下拉選單、輸入框提示文字依類型顯示、查詢規則；充值记录查詢區新增批量類型下拉選單與批量輸入框（批量帐户、批量订单号）、查詢規則；会员、充值记录的互動原型。</td></tr>
+        <tr><td>V1</td><td>2026-12-24</td><td>定稿。內容：会员查詢區「批量输入账号」輸入框前面新增批量類型下拉選單、輸入框提示文字依類型顯示、查詢規則；充值记录查詢區新增批量類型下拉選單與批量輸入框（批量帐户、批量订单号）、查詢規則；会员、充值记录的互動原型；批量查詢的查無資料提示。</td></tr>
       </table>
     </section>
   </main>
@@ -685,7 +735,7 @@
     function clearList(){
       lastHit=new Set();
       $('p-res').innerHTML=HEAD+'<tr class="empty"><td colspan="13">暂无数据</td></tr>';
-      $('p-tot').textContent='共 0 条'; $('p-calc').textContent='還沒查詢。';
+      $('p-tot').textContent='共 0 条'; $('p-calc').textContent='還沒查詢。'; $('p-miss').textContent=''; $('p-mtip').textContent='';
       renderData(); fit();
     }
     function setPh(){ $('p-bcontent').placeholder='批量输入'+$('p-btype').value+'，使用逗号隔开'; }
@@ -702,11 +752,16 @@
         return true;
       }).sort((a,b)=>b.id-a.id);
       lastHit=new Set(res.map(m=>m.id));
+      // 查無資料提示：照批量查詢查時，批量輸入的每一筆在查詢結果裡沒有對應會員的就列出（不區分原因；重複的只算一次）
+      const miss = useBatch ? [...new Set(ents)].filter(x=>!res.some(m=>batchMatch(btype,x,m))) : [];
+      const missTxt = miss.length ? '查无资料 '+miss.length+' 笔：'+miss.join(',') : '';
+      $('p-miss').textContent = missTxt; $('p-mtip').textContent = missTxt;
       $('p-res').innerHTML=HEAD+(res.length? res.map(rowHtml).join('') : '<tr class="empty"><td colspan="13">暂无数据</td></tr>');
       $('p-tot').textContent='共 '+res.length+' 条';
       renderData(); fit();
 
       let h='<div class="rline"><b>結果：</b>共 '+res.length+' 條'+(res.length?'：'+res.map(m=>m.account).join('、'):'')+'</div>';
+      h+='<div class="rline"><b>查無資料提示：</b>'+(missTxt?'<span class="no">'+vis(missTxt)+'</span>（顯示在「搜索」按鈕後方，只顯示一行；滑鼠移到紅字上看全部）':'這次不顯示'+(hasBatch&&!useBatch?'（批量查詢不計入）':(hasBatch?'（批量輸入的每一筆都查得到）':'（批量輸入框沒有內容）')))+'</div>';
       if(cur) h+='<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>';
       h+='<div class="dt"><div><span class="tag">查詢區條件</span>状态：'+(status||'全部状态')+'　｜　过滤测试用户：'+(ft?'勾選（内测账号不列出）':'未勾選')+
          '　｜　單筆查詢：'+(kw!==''? kwType+'「'+vis(kw)+'」'+(kwType==='账号'?'（開頭符合）':'（完全相等）') : '未填')+'</div>';
@@ -732,7 +787,7 @@
     const S=[
       ['基本'],
       {t:'1. 批量账号：完全相等',           b:['账号','tom,amy,jack'], steps:['按「搜索」。'], exp:'列出 tom、amy、jack 共 3 條。批量账号是完全相等，不會帶出 tom01、tommy、amy_02。'},
-      {t:'2. 批量账号：大小寫、查不到',     b:['账号','TOM,Amy,nobody'], steps:['按「搜索」。'], exp:'列出 tom、amy 共 2 條。不分大小寫；nobody 查不到，畫面不提示。'},
+      {t:'2. 批量账号：大小寫、查不到',     b:['账号','TOM,Amy,nobody'], steps:['按「搜索」。'], exp:'列出 tom、amy 共 2 條。不分大小寫；nobody 查不到，「搜索」按鈕後方顯示「查无资料 1 笔：nobody」。'},
       {t:'3. 批量手机号：同號碼多人',       b:['手机号','09171234567,09771111117'], steps:['按「搜索」。'], exp:'列出 tom、amy、tommy 共 3 條。09171234567 同時是 tom 和 amy 的手机号，兩人都列出。'},
       {t:'4. 批量手机号：格式不同',         b:['手机号','9171234567,639171234567,0917123'], steps:['按「搜索」。'], exp:'共 0 條。少了開頭的 0、帶國碼、只打前幾碼都查不到，要和後台存的號碼完全相等。'},
       {t:'5. 批量邮箱：同邮箱多人',         b:['邮箱','tom@gmail.com,ana@test.com'], steps:['按「搜索」。'], exp:'列出 tom、okbet003、okbet001 共 3 條。tom@gmail.com 同時是 tom 和 okbet003 的邮箱。'},
@@ -740,16 +795,19 @@
       {t:'7. 批量真实姓名：同名多人',       b:['真实姓名','juan santos dela cruz,ana lim'], steps:['按「搜索」。'], exp:'列出 tommy、amy、jack、okbet001 共 4 條。輸入小寫也查得到；JUAN SANTOS DELA CRUZ 有 3 個同名會員，全部列出。'},
       {t:'8. 批量真实姓名：不是完整全名',   b:['真实姓名','JUAN SANTOS,TOM REYES SANTOS'], steps:['按「搜索」。'], exp:'列出 tom、tom01 共 2 條。JUAN SANTOS 不是完整全名，查不到。'},
       ['輸入格式'],
-      {t:'9. 逗號後面多空白',               b:['账号','tom, amy'], steps:['按「搜索」。'], exp:'只列出 tom 共 1 條。第二筆是前面多一個空白的「 amy」，查不到。'},
+      {t:'9. 逗號後面多空白',               b:['账号','tom, amy'], steps:['按「搜索」。'], exp:'只列出 tom 共 1 條。第二筆是前面多一個空白的「 amy」，查不到，「搜索」按鈕後方顯示查無資料 1 筆。'},
       {t:'10. 全形逗號',                    b:['账号','tom，amy'], steps:['按「搜索」。'], exp:'共 0 條。全形逗號不算分隔，整串被當成 1 筆。'},
       {t:'11. 多的逗號、重複資料',          b:['账号','tom,,amy,tom,'], steps:['按「搜索」。'], exp:'列出 tom、amy 共 2 條。多的逗號和重複的 tom 不影響結果。'},
       ['和查詢區一起查'],
-      {t:'12. 加上状态條件',                q:{status:'正常'}, b:['账号','tom,amy_02,okbet002'], steps:['查詢區的状态已選「正常」。','按「搜索」。'], exp:'只列出 tom 共 1 條。amy_02 是冻结、okbet002 是待审核，被状态條件排除。'},
+      {t:'12. 加上状态條件',                q:{status:'正常'}, b:['账号','tom,amy_02,okbet002'], steps:['查詢區的状态已選「正常」。','按「搜索」。'], exp:'只列出 tom 共 1 條。amy_02 是冻结、okbet002 是待审核，被状态條件排除；被排除的也算查不到，「搜索」按鈕後方顯示「查无资料 2 笔：amy_02,okbet002」。'},
       {t:'13. 过滤测试用户',                b:['账号','tom,testqa01'], steps:['按「搜索」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom 共 1 條，testqa01 是内测账号被过滤。取消勾選再按「搜索」：列出 tom、testqa01 共 2 條。'},
-      {t:'14. 單筆查詢＋批量查詢同時有值',   q:{kwType:'手机号',kw:'09171234567'}, b:['账号','tom,jack'], steps:['單筆查詢已選「手机号」並填 09171234567。','按「搜索」。','把單筆查詢的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：單筆查詢的輸入框有值，只照單筆查詢查，列出 tom、amy 共 2 條，批量查詢不計入。清空單筆查詢的輸入框再按「搜索」：照批量账号查，列出 tom、jack 共 2 條。'},
+      {t:'14. 單筆查詢＋批量查詢同時有值',   q:{kwType:'手机号',kw:'09171234567'}, b:['账号','tom,jack'], steps:['單筆查詢已選「手机号」並填 09171234567。','按「搜索」。','把單筆查詢的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：單筆查詢的輸入框有值，只照單筆查詢查，列出 tom、amy 共 2 條，批量查詢不計入，也不顯示查無資料提示。清空單筆查詢的輸入框再按「搜索」：照批量账号查，列出 tom、jack 共 2 條。'},
       ['下拉選單與輸入框'],
       {t:'15. 切換下拉選單',                b:['账号','09171234567,09771111117'], steps:['下拉選單是「批量账号」，輸入框是兩個手机号，按「搜索」。','把下拉選單改成「批量手机号」，再按「搜索」。'], exp:'第一次按「搜索」：當成账号查，共 0 條。改成「批量手机号」後，輸入框的內容保留、提示文字換成手机号的；再按「搜索」：列出 tom、amy、tommy 共 3 條。'},
-      {t:'16. 清空輸入框',                  b:['账号','tom,amy'], steps:['按「搜索」。','把批量輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom、amy 共 2 條。清空後再按「搜索」：只照查詢區條件查，列出 9 條（内测账号被过滤）。'}
+      {t:'16. 清空輸入框',                  b:['账号','tom,amy'], steps:['按「搜索」。','把批量輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom、amy 共 2 條。清空後再按「搜索」：只照查詢區條件查，列出 9 條（内测账号被过滤）。'},
+      ['查無資料提示'],
+      {t:'17. 查無資料提示',                b:['手机号','09171234567,09990000001,0900000000'], steps:['按「搜索」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom、amy 共 2 條。09990000001 是内测账号 testqa01 的手机号，被过滤；0900000000 沒有這個手机号；兩筆都算查不到，「搜索」按鈕後方顯示「查无资料 2 笔：09990000001,0900000000」。取消勾選再按「搜索」：多列出 testqa01，提示變成「查无资料 1 笔：0900000000」。'},
+      {t:'18. 很多筆查不到',                b:['账号','tom,amy,'+Array.from({length:80},(_,i)=>'okbet'+(71003+i*173)+'k'+(i*7%10)+'qz').join(',')], steps:['批量輸入框已帶入 82 個账号，按「搜索」。','把滑鼠移到「搜索」按鈕後方的紅字上。'], exp:'列出 tom、amy 共 2 條。其餘 80 個账号查不到，「搜索」按鈕後方顯示「查无资料 80 笔：…」，只顯示一行，超出的部分以「…」截斷；滑鼠移到紅字上，黑底提示框顯示全部 80 筆。'}
     ];
     const box=$('p-scn');
     const HINT0='還沒選情境。可以直接在下面操作，或從左邊選一個情境。';
@@ -815,7 +873,7 @@
     const HEAD='<tr><th>订单日期</th><th>处理日期</th><th>会员信息</th><th>订单号</th><th>三方订单号</th><th>付款方式</th><th>交易金额/手续费</th><th>是否首充</th><th>收款信息</th><th>入款信息</th><th>状态</th><th>操作人</th><th>操作</th></tr>';
     function fit(){ const w=$('r-fit').clientWidth; if(w>0) $('r-adm').style.zoom=Math.max(.7,Math.min(1,(w-20)/1420)); }
     window.addEventListener('resize',fit);
-    function emptyList(){ $('r-res').innerHTML=HEAD+'<tr class="empty"><td colspan="13">暂无数据</td></tr>'; $('r-tot').textContent='共 0 条'; }
+    function emptyList(){ $('r-res').innerHTML=HEAD+'<tr class="empty"><td colspan="13">暂无数据</td></tr>'; $('r-tot').textContent='共 0 条'; $('r-miss').textContent=''; $('r-mtip').textContent=''; }
     function clearList(){ lastHit=new Set(); emptyList(); $('r-calc').textContent='還沒查詢。'; renderData(); fit(); }
     function setPh(){ $('r-bcontent').placeholder='批量输入'+$('r-btype').value+'，使用逗号隔开'; $('r-kw').placeholder=$('r-kwtype').value; }
 
@@ -854,11 +912,16 @@
         return true;
       });
       lastHit=new Set(res.map(o=>o.no));
+      // 查無資料提示：照批量查詢查時，批量輸入的每一筆在查詢結果裡沒有對應订单的就列出（不區分原因；重複的只算一次）
+      const miss = useBatch ? [...new Set(ents)].filter(x=>!res.some(o=>eq(btype,x,o))) : [];
+      const missTxt = miss.length ? '查无资料 '+miss.length+' 笔：'+miss.join(',') : '';
+      $('r-miss').textContent = missTxt; $('r-mtip').textContent = missTxt;
       $('r-res').innerHTML=HEAD+(res.length? res.map(rowHtml).join('') : '<tr class="empty"><td colspan="13">暂无数据</td></tr>');
       $('r-tot').textContent='共 '+res.length+' 条';
       renderData(); fit();
 
       let h='<div class="rline"><b>結果：</b>共 '+res.length+' 條'+(res.length?'：'+res.map(label).join('、'):'')+'</div>';
+      h+='<div class="rline"><b>查無資料提示：</b>'+(missTxt?'<span class="no">'+vis(missTxt)+'</span>（顯示在「搜索」那排按鈕的後方，只顯示一行；滑鼠移到紅字上看全部）':'這次不顯示'+(hasBatch&&!useBatch?'（批量查詢不計入）':(hasBatch?'（批量輸入的每一筆都查得到）':'（批量輸入框沒有內容）')))+'</div>';
       if(cur) h+='<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>';
       h+='<div class="dt"><div><span class="tag">查詢區條件</span>時間：'+d1+' 00:00:00 ~ '+d2+' 23:59:59　｜　充值状态：'+(status||'沒有選')+'　｜　过滤测试用户：'+(ft?'勾選（内测账号不列出）':'未勾選')+
          '　｜　單筆查詢：'+(hasKw? kwType+'「'+vis(kw)+'」（完全相等）' : '未填')+'</div>';
@@ -888,24 +951,27 @@
     const S=[
       ['基本'],
       {t:'1. 批量订单号：完全相等',         b:['订单号',A+','+C], steps:['按「搜索」。'], exp:'列出 2 條。兩個订单号都和後台的订单号完全相等。'},
-      {t:'2. 批量订单号：大小寫、查不到',   b:['订单号',A.toLowerCase()+',R0158535,R99999999999999999999'], steps:['按「搜索」。'], exp:'列出 1 條。第一筆開頭的 r 是小寫，不分大小寫所以查得到；R0158535 只輸入前幾碼，查不到；R99999999999999999999 沒有這個订单号，查不到，畫面不提示。'},
+      {t:'2. 批量订单号：大小寫、查不到',   b:['订单号',A.toLowerCase()+',R0158535,R99999999999999999999'], steps:['按「搜索」。'], exp:'列出 1 條。第一筆開頭的 r 是小寫，不分大小寫所以查得到；R0158535 只輸入前幾碼，查不到；R99999999999999999999 沒有這個订单号，查不到。「搜索」那排按鈕的後方顯示「查无资料 2 笔：R0158535,R99999999999999999999」。'},
       {t:'3. 批量帐户：一個帐户多筆订单',   b:['帐户','okbet001,okbet002'], steps:['按「搜索」。'], exp:'列出 4 條。okbet001、okbet002 在所選時間內各有 2 筆订单，全部列出；okbet001 另外一筆 12-18 的订单不在所選時間內，不列出。'},
       {t:'4. 批量帐户：大小寫、只輸入一部分', b:['帐户','OKBET003,okbet00,tom'], steps:['按「搜索」。'], exp:'列出 2 條：okbet003、tom 在所選時間內各 1 筆。OKBET003 不分大小寫查得到；okbet00 只輸入前幾碼，查不到。'},
       ['輸入格式'],
-      {t:'5. 逗號後面多空白',               b:['订单号',A+', '+B], steps:['按「搜索」。'], exp:'只列出第一筆共 1 條。第二筆是前面多一個空白的订单号，查不到。'},
+      {t:'5. 逗號後面多空白',               b:['订单号',A+', '+B], steps:['按「搜索」。'], exp:'只列出第一筆共 1 條。第二筆是前面多一個空白的订单号，查不到，「搜索」那排按鈕的後方顯示查無資料 1 筆。'},
       {t:'6. 全形逗號',                     b:['帐户','okbet001，okbet002'], steps:['按「搜索」。'], exp:'共 0 條。全形逗號不算分隔，整串被當成 1 筆。'},
       {t:'7. 多的逗號、重複資料',           b:['订单号',A+',,'+C+','+A+','], steps:['按「搜索」。'], exp:'列出 2 條。多的逗號和重複的订单号不影響結果。'},
       ['時間範圍'],
-      {t:'8. 订单不在所選時間內',           b:['订单号',A+','+E+','+F], steps:['時間是 2026-12-21 ~ 2026-12-23，按「搜索」。','把時間改成 2026-12-18 ~ 2026-12-20，再按「搜索」。'], exp:'第一次按「搜索」：列出 2 條，第三筆是 12-18 的订单，不在所選時間內，不列出。時間改成 12-18 ~ 12-20 再按「搜索」：只列出 12-18 那 1 筆。'},
+      {t:'8. 订单不在所選時間內',           b:['订单号',A+','+E+','+F], steps:['時間是 2026-12-21 ~ 2026-12-23，按「搜索」。','把時間改成 2026-12-18 ~ 2026-12-20，再按「搜索」。'], exp:'第一次按「搜索」：列出 2 條，第三筆是 12-18 的订单，不在所選時間內，不列出，也算查不到，顯示「查无资料 1 笔：R01585340011223344773」。時間改成 12-18 ~ 12-20 再按「搜索」：只列出 12-18 那 1 筆。'},
       {t:'9. 時間跨度超過 3 天',            q:{d1:'2026-12-18',d2:'2026-12-23'}, b:['订单号',A+','+F], steps:['時間已改成 2026-12-18 ~ 2026-12-23（6 天）。','按「搜索」。'], exp:'不會查詢。時間跨度最多 3 天，批量查詢也一樣；兩筆订单相隔超過 3 天時要分兩次查。'},
       ['和查詢區一起查'],
       {t:'10. 充值中的订单',                b:['订单号',B+','+A], steps:['充值状态沒有選，按「搜索」。','把批量輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：列出 2 條，其中 1 筆是充值中的線上充值订单，照批量查詢查的時候會列出。清空批量輸入框再按「搜索」：列出 4 條，充值中的線上充值订单預設不列出。'},
-      {t:'11. 加上充值状态條件',            q:{status:'充值失败'}, b:['帐户','okbet002,tom'], steps:['充值状态已選「充值失败」。','按「搜索」。'], exp:'只列出 1 條：okbet002 充值失败的那筆。okbet002 另一筆是充值中、tom 在所選時間內的那筆是充值成功，被充值状态條件排除。'},
+      {t:'11. 加上充值状态條件',            q:{status:'充值失败'}, b:['帐户','okbet002,tom'], steps:['充值状态已選「充值失败」。','按「搜索」。'], exp:'只列出 1 條：okbet002 充值失败的那筆。okbet002 另一筆是充值中、tom 在所選時間內的那筆是充值成功，被充值状态條件排除。tom 沒有任何一筆列出，顯示「查无资料 1 笔：tom」；okbet002 有 1 筆列出，不算查不到。'},
       {t:'12. 过滤测试用户',                b:['帐户','tom,testqa01'], steps:['按「搜索」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom 的 1 條，testqa01 是内测账号被过滤。取消勾選再按「搜索」：列出 2 條。'},
       ['單筆查詢、批量查詢同時有值'],
-      {t:'13. 單筆查詢＋批量查詢同時有值',  q:{kwType:'帐户',kw:'okbet003'}, b:['订单号',A+','+G], steps:['單筆查詢已選「帐户」並填 okbet003。','按「搜索」。','把單筆查詢的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：單筆查詢的輸入框有值，只照單筆查詢查，列出 okbet003 在所選時間內的 1 條，批量查詢不計入。清空單筆查詢的輸入框再按「搜索」：照批量订单号查，列出 2 條。'},
+      {t:'13. 單筆查詢＋批量查詢同時有值',  q:{kwType:'帐户',kw:'okbet003'}, b:['订单号',A+','+G], steps:['單筆查詢已選「帐户」並填 okbet003。','按「搜索」。','把單筆查詢的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：單筆查詢的輸入框有值，只照單筆查詢查，列出 okbet003 在所選時間內的 1 條，批量查詢不計入，也不顯示查無資料提示。清空單筆查詢的輸入框再按「搜索」：照批量订单号查，列出 2 條。'},
       ['下拉選單與輸入框'],
-      {t:'14. 切換下拉選單',                b:['帐户',A+','+C], steps:['下拉選單是「批量帐户」，輸入框是兩個订单号，按「搜索」。','把下拉選單改成「批量订单号」，再按「搜索」。'], exp:'第一次按「搜索」：當成帐户查，共 0 條。改成「批量订单号」後，輸入框的內容保留、提示文字換成订单号的；再按「搜索」：列出 2 條。'}
+      {t:'14. 切換下拉選單',                b:['帐户',A+','+C], steps:['下拉選單是「批量帐户」，輸入框是兩個订单号，按「搜索」。','把下拉選單改成「批量订单号」，再按「搜索」。'], exp:'第一次按「搜索」：當成帐户查，共 0 條。改成「批量订单号」後，輸入框的內容保留、提示文字換成订单号的；再按「搜索」：列出 2 條。'},
+      ['查無資料提示'],
+      {t:'15. 查無資料提示',                b:['帐户','okbet001,okbet003,nobody'], steps:['時間是 2026-12-21 ~ 2026-12-23，按「搜索」。','把時間改成 2026-12-22 ~ 2026-12-23，再按「搜索」。'], exp:'第一次按「搜索」：列出 okbet001 的 2 條、okbet003 的 1 條，共 3 條；nobody 沒有這個帐户，顯示「查无资料 1 笔：nobody」。時間改成 12-22 ~ 12-23 再按「搜索」：okbet003 的订单是 12-21 的，不在所選時間內，也算查不到，顯示「查无资料 2 笔：okbet003,nobody」。'},
+      {t:'16. 很多筆查不到',                b:['订单号',A+','+C+','+Array.from({length:50},(_,i)=>'R01585'+String(330000000000000+i*123456789)).join(',')], steps:['批量輸入框已帶入 52 個订单号，按「搜索」。','把滑鼠移到那排按鈕後方的紅字上。'], exp:'列出 2 條。其餘 50 個订单号查不到，「搜索」那排按鈕的後方顯示「查无资料 50 笔：…」，只顯示一行，超出的部分以「…」截斷；滑鼠移到紅字上，黑底提示框顯示全部 50 筆。'}
     ];
     const box=$('r-scn');
     const HINT0='還沒選情境。可以直接在下面操作，或從左邊選一個情境。';
@@ -917,7 +983,7 @@
     }
     S.forEach(s=>{
       if(Array.isArray(s)){ const d=document.createElement('div'); d.className='grp'; d.textContent=s[0]; box.appendChild(d); return; }
-      const b=document.createElement('button'); b.textContent=s.t; box.appendChild(b);
+      const b=document.createElement('button'); if(s.pk) b.innerHTML='<span class="p'+'k">'+esc(s.t)+'</span>'; else b.textContent=s.t; box.appendChild(b);
       b.onclick=()=>{
         box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
         cur=s; setFields(Object.assign({},Q0,s.q||{}), s.b); clearList();
