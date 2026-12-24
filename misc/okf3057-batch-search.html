@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>后台会员查询新增批量查询</title>
+<title>新增批量查询</title>
 <style>
   :root{
     --ink:#1f2733; --sub:#5b6676; --line:#dfe4ec; --bg:#f4f6fa; --card:#fff;
@@ -116,7 +116,9 @@
   .log th,.log td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
   .log th{background:#f7f9fc}
   /* ===== 互動原型 ===== */
-  #tab-proto{max-width:none}
+  #tab-proto,#tab-proto2{max-width:none}
+  .adm.rc.live .dt{border:0;outline:0;font:inherit;color:inherit;background:transparent;width:122px;padding:0}
+  .adm.rc.live .lst{margin-top:10px}
   .pgrid{display:grid;grid-template-columns:264px minmax(0,1fr);gap:20px;align-items:start}
   .scn{position:sticky;top:68px;max-height:calc(100vh - 84px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
   .scn h3{margin:0 0 8px;font-size:15px}
@@ -209,14 +211,43 @@
   @media (max-width:1000px){.pgrid{grid-template-columns:1fr}.scn{position:static;max-height:none}}
   [hidden]{display:none!important}
   @media (max-width:900px){nav.toc{display:none}main{padding:20px 14px 60px}}
+
+  /* ===== 充值记录示意 ===== */
+  .adm.rc .flow{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}
+  .adm.rc .f.v{color:var(--el-text)}
+  .adm.rc .f.new{overflow:visible;position:relative}
+  .adm.rc .date{justify-content:flex-start;gap:14px;color:var(--el-text)}
+  .adm.rc .date i{font-style:normal;color:var(--el-ph)}
+  .adm.rc .r3{display:flex;align-items:center;margin-top:12px;gap:10px}
+  .adm.rc .sw{width:40px;height:20px;border-radius:10px;background:#dcdfe6;position:relative;flex:none}
+  .adm.rc .sw::after{content:"";position:absolute;left:1px;top:1px;width:18px;height:18px;border-radius:50%;background:#fff}
+  .adm.rc .swl{font-size:14px;color:#303133;margin-right:4px}
+  .adm.rc .seg{display:flex}
+  .adm.rc .seg span{height:32px;padding:0 15px;display:flex;align-items:center;border:1px solid #ebeef5;border-left:0;color:#c0c4cc;font-size:12px;background:#fff}
+  .adm.rc .seg span:first-child{border-left:1px solid #ebeef5;border-radius:4px 0 0 4px}
+  .adm.rc .seg span:last-child{border-radius:0 4px 4px 0}
+  .adm.rc .gap{flex:1}
+  .adm.rc .cols{width:330px;justify-content:flex-start;gap:6px}
+  .adm.rc .cols em{font-style:normal;background:#f4f4f5;border:1px solid #e9e9eb;border-radius:4px;color:#909399;padding:0 8px;line-height:22px;font-size:12px}
+  .adm.rc .cols::after{margin-left:auto}
+  .adm.rc .sum{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:#909399;font-style:italic}
+  .adm.rc .sum u{text-decoration:none;color:#f00;font-style:normal}
+  .adm.rc .sum .b{font-style:normal}
+  ul.rl{margin:4px 0 4px 48px;padding-left:18px}
+  ul.rl li{margin:3px 0}
+  .note ul.cur{font-weight:400;margin:4px 0 0;padding-left:20px}
+  .note ul.cur li{margin:2px 0}
+  .adm .f.sg{outline:2px dashed #2f6fed;outline-offset:1px}
+  .terms{margin:10px 0 14px;padding:10px 14px;background:#f5f7fb;border:1px solid #e3e8f2;border-radius:8px;font-size:14px;line-height:1.9}
 </style>
 </head>
 <body>
 
 <div class="tabs">
-  <span class="ttl">后台会员查询新增批量查询</span>
+  <span class="ttl">新增批量查询</span>
   <button class="on" data-tab="spec">規格</button>
-  <button data-tab="proto">互動原型</button>
+  <button data-tab="proto">互動原型（会员）</button>
+  <button data-tab="proto2">互動原型（充值记录）</button>
   <button data-tab="log">版本更新紀錄</button>
 </div>
 
@@ -225,39 +256,50 @@
     <div class="h">目錄</div>
     <a href="#s1">一、需求目的</a>
     <a href="#s2">二、調整位置</a>
-    <a href="#s3">三、查詢區</a>
+    <a href="#s3">三、会员：查詢區</a>
     <a class="s" href="#s3-1">3-1 批量類型下拉選單</a>
     <a class="s" href="#s3-2">3-2 批量輸入框</a>
     <a class="s" href="#s3-3">3-3 切換下拉選單</a>
-    <a href="#s4">四、查詢規則</a>
+    <a href="#s4">四、会员：查詢規則</a>
     <a class="s" href="#s4-1">4-1 比對方式</a>
+    <a class="s" href="#s4-2">4-2 單筆查詢、批量查詢同時有值</a>
+    <a href="#s5">五、充值记录：查詢區</a>
+    <a class="s" href="#s5-1">5-1 批量類型下拉選單</a>
+    <a class="s" href="#s5-2">5-2 批量輸入框</a>
+    <a class="s" href="#s5-3">5-3 切換下拉選單</a>
+    <a href="#s6">六、充值记录：查詢規則</a>
+    <a class="s" href="#s6-1">6-1 比對方式</a>
+    <a class="s" href="#s6-2">6-2 輸入格式</a>
+    <a class="s" href="#s6-3">6-3 單筆查詢、批量查詢同時有值</a>
+    <a class="s" href="#s6-4">6-4 與查詢區其他條件</a>
   </nav>
 
   <main id="tab-spec">
-    <h1>后台会员查询新增批量查询</h1>
-    <div class="meta">V1　2026-12-23</div>
+    <h1>新增批量查询</h1>
+    <div class="meta">V1　2026-12-24</div>
 
     <section id="s1">
       <h2>一、需求目的</h2>
       <ol class="pl">
         <li>「用户管理 › 会员」查詢區的「批量输入账号」輸入框前面新增下拉選單，可選擇用账号、手机号、邮箱、真实姓名批量查詢會員。</li>
+        <li>「财务管理 › 充值记录」查詢區新增批量類型下拉選單與批量輸入框，可一次輸入多個帐户或订单号查詢充值記錄。</li>
       </ol>
     </section>
 
     <section id="s2">
       <h2>二、調整位置</h2>
-      <div>管理後台：<span class="path">用户管理 › 会员</span></div>
+      <div>管理後台：<span class="path">用户管理 › 会员</span>　<span class="path">财务管理 › 充值记录</span></div>
     </section>
 
     <section id="s3">
-      <h2>三、查詢區</h2>
+      <h2>三、会员：查詢區</h2>
       <div class="mockbox">
         <div class="adm">
           <div class="loc">位置 &gt; 会员</div>
           <div class="row">
             <div class="f sel w110">全部国家</div><div class="f sel w110">全部币种</div><div class="f sel w110">全部状态</div><div class="f sel w110">所有用户层级</div>
-            <div class="f sel w168">所有身分证件类别</div><div class="f sel w168">所有总代/投注站</div><div class="f sel w110">设备类型</div><div class="f sel w110">账号</div>
-            <div class="f ph w168">账号/名/邮箱/手机号/身分证字号</div><div class="f ph w110">推广人账号</div>
+            <div class="f sel w168">所有身分证件类别</div><div class="f sel w168">所有总代/投注站</div><div class="f sel w110">设备类型</div><div class="f sel w110 sg">账号</div>
+            <div class="f ph w168 sg">账号/名/邮箱/手机号/身分证字号</div><div class="f ph w110">推广人账号</div>
           </div>
           <div class="row">
             <div class="f ph w110">最小金额<span class="sfx">PHP</span></div><div class="f ph w110">最大金额<span class="sfx">PHP</span></div>
@@ -279,7 +321,11 @@
           </div>
         </div>
       </div>
-      <p class="cap">紅色實線＝新增的下拉選單。</p>
+      <p class="cap">藍色虛線＝單筆查詢（原本就有，本次不調整）；紅色實線＝新增的下拉選單。</p>
+      <div class="terms">
+        <div><b>單筆查詢</b>：原本的「个人资料」下拉選單（示意圖中顯示「账号」，可選账号、手机号、邮箱、真实姓名等）＋右邊的輸入框，一次查一個值。</div>
+        <div><b>批量查詢</b>：批量類型下拉選單＋批量輸入框，一次查多個值。</div>
+      </div>
 
       <table class="rule">
         <tr><th>項次</th><th>項目</th><th>規則</th></tr>
@@ -304,7 +350,7 @@
     </section>
 
     <section id="s4">
-      <h2>四、查詢規則</h2>
+      <h2>四、会员：查詢規則</h2>
       <table class="rule">
         <tr><th>項次</th><th>項目</th><th>規則</th></tr>
         <tr id="s4-1"><td class="n">4-1</td><td class="i">比對方式</td><td>
@@ -312,10 +358,10 @@
           <div class="note">備註：下表的比對方式與表後的規則，都是後台目前的邏輯，本次不調整。</div>
           <table class="in">
             <tr><th>類型</th><th>比對方式</th><th>後台目前用這個邏輯的地方</th><th>例</th></tr>
-            <tr><td>批量账号</td><td>每一筆要和账号完全相等才符合；不分大小寫。</td><td>查詢區的「批量输入账号」欄位。<br>（「个人资料」下拉選「账号」的查詢是開頭符合，批量查詢不是。）</td><td>後台有 tom、tom01 兩個账号：<br>輸入 <code>tom</code>：只列出 tom<br>輸入 <code>TOM</code>：列出 tom<br>輸入 <code>to</code>：查不到</td></tr>
-            <tr><td>批量手机号</td><td>每一筆要和後台存的手机号完全相等才符合。</td><td>「个人资料」下拉選「手机号」的查詢。</td><td>後台存的是 09771111117：<br>輸入 <code>09771111117</code>：符合<br>輸入 <code>9771111117</code>、<code>639771111117</code>、<code>0977111111</code>：查不到</td></tr>
-            <tr><td>批量邮箱</td><td>每一筆要和後台存的邮箱完全相等才符合；大小寫也要一致。</td><td>「个人资料」下拉選「邮箱」的查詢。</td><td>後台存的是 BatchTest1117@test.com：<br>輸入 <code>BatchTest1117@test.com</code>：符合<br>輸入 <code>batchtest1117@test.com</code>、<code>BatchTest1117@test</code>：查不到</td></tr>
-            <tr><td>批量真实姓名</td><td>每一筆要和整個全名完全相等才符合；輸入的內容會先轉成大寫再比對，所以不分大小寫。</td><td>「个人资料」下拉選「真实姓名」的查詢。</td><td>後台存的是 JUAN SANTOS DELA CRUZ：<br>輸入 <code>juan santos dela cruz</code>：符合<br>輸入 <code>JUAN SANTOS</code>：查不到<br>輸入 <code>JUAN&nbsp;&nbsp;SANTOS DELA CRUZ</code>（中間多一個空白）：查不到</td></tr>
+            <tr><td>批量账号</td><td>每一筆要和账号完全相等才符合；不分大小寫。</td><td>查詢區的「批量输入账号」欄位。<br>（單筆查詢選「账号」是開頭符合，批量查詢不是。）</td><td>後台有 tom、tom01 兩個账号：<br>輸入 <code>tom</code>：只列出 tom<br>輸入 <code>TOM</code>：列出 tom<br>輸入 <code>to</code>：查不到</td></tr>
+            <tr><td>批量手机号</td><td>每一筆要和後台存的手机号完全相等才符合。</td><td>單筆查詢選「手机号」。</td><td>後台存的是 09771111117：<br>輸入 <code>09771111117</code>：符合<br>輸入 <code>9771111117</code>、<code>639771111117</code>、<code>0977111111</code>：查不到</td></tr>
+            <tr><td>批量邮箱</td><td>每一筆要和後台存的邮箱完全相等才符合；大小寫也要一致。</td><td>單筆查詢選「邮箱」。</td><td>後台存的是 BatchTest1117@test.com：<br>輸入 <code>BatchTest1117@test.com</code>：符合<br>輸入 <code>batchtest1117@test.com</code>、<code>BatchTest1117@test</code>：查不到</td></tr>
+            <tr><td>批量真实姓名</td><td>每一筆要和整個全名完全相等才符合；輸入的內容會先轉成大寫再比對，所以不分大小寫。</td><td>單筆查詢選「真实姓名」。</td><td>後台存的是 JUAN SANTOS DELA CRUZ：<br>輸入 <code>juan santos dela cruz</code>：符合<br>輸入 <code>JUAN SANTOS</code>：查不到<br>輸入 <code>JUAN&nbsp;&nbsp;SANTOS DELA CRUZ</code>（中間多一個空白）：查不到</td></tr>
           </table>
           <ul style="margin-left:48px">
             <li>以半形逗號「,」分隔，筆數沒有上限。</li>
@@ -323,15 +369,122 @@
             <li>查不到的資料不提示，列表只列出查得到的會員。例：輸入 <code>tom,nobody</code>，只列出 tom。</li>
             <li>空白：只去掉整串內容最前面與最後面的空白，逗號後面的空白不會去掉。例：輸入 <code>tom, amy</code>，第二筆是前面多一個空白的「 amy」，只列出 tom。</li>
             <li>批量查詢與查詢區其他條件同時成立，全部符合的會員才列出。</li>
-            <li>「个人资料」下拉旁的關鍵字輸入框（提示文字「账号/名/邮箱/手机号/身分证字号」）有值時，只以關鍵字查詢，批量查詢不計入；查詢區其他條件照常同時成立。四種批量類型都一樣。</li>
           </ul>
+        </td></tr>
+        <tr id="s4-2"><td class="n">4-2</td><td class="i">單筆查詢、批量查詢同時有值</td><td>
+          <div class="note">備註：這是後台目前的邏輯，本次不調整。</div>
+          <div class="ln" style="margin-left:48px">單筆查詢的輸入框有值時，以單筆查詢為優先：只照單筆查詢查，批量查詢不計入；查詢區其他條件照常同時成立。四種批量類型都一樣。</div>
+          <ul class="rl">
+            <li>例：單筆查詢選「手机号」並輸入 <code>09771111117</code>，批量查詢選「批量账号」並輸入 2 個账号，按「搜索」：只照手机号 09771111117 查，批量輸入的账号不計入。</li>
+            <li>把單筆查詢的輸入框清空再按「搜索」，才照批量查詢查。</li>
+          </ul>
+        </td></tr>
+      </table>
+    </section>
+
+    <section id="s5">
+      <h2>五、充值记录：查詢區</h2>
+      <div class="mockbox">
+        <div class="adm rc">
+          <div class="loc">位置 &gt; 充值记录</div>
+          <div class="flow">
+            <div class="f sel ph" style="width:113px">充值类型</div><div class="f sel ph" style="width:96px">支付渠道</div><div class="f sel ph" style="width:114px">支付层级</div><div class="f sel ph" style="width:95px">充值状态</div>
+            <div class="f sel v sg" style="width:96px">帐户</div><div class="f ph sg" style="width:95px">帐户</div>
+            <div class="f sel v new" style="width:118px">批量帐户<span class="mk pin l">1</span></div>
+            <div class="f ph new" style="width:200px">批量输入帐户，使用逗号隔开<span class="mk pin">2</span></div>
+            <div class="f ph" style="width:95px">昵称</div><div class="f ph" style="width:76px">最小金额</div><div class="f ph" style="width:76px">最大金额</div><div class="f ph" style="width:95px">入款人账号</div><div class="f ph" style="width:95px">备注码</div>
+            <div class="f sel v" style="width:86px">All</div><div class="f sel v" style="width:94px">订单时间</div>
+            <div class="f date" style="width:332px"><i>◷</i><span>2026-12-23 00:00:00</span><span>~</span><span>2026-12-23 23:59:59</span></div>
+            <div class="f sel v" style="width:88px">今日</div><div class="f sel v" style="width:112px">全部订单类型</div><div class="f sel v" style="width:99px">全部</div>
+            <span class="chk">过滤测试用户</span><span class="b">搜索</span><span class="b">当前页转账状态更新</span>
+          </div>
+          <div class="r3">
+            <span class="sw"></span><span class="swl">自动刷新</span>
+            <span class="seg"><span>10S</span><span>60S</span><span>300S</span><span>600S</span></span>
+            <span class="gap"></span>
+            <div class="f sel cols"><em>订单日期 ⊗</em><em>+ 10</em></div>
+          </div>
+          <div class="sum">
+            <span>首存人数:</span><span>首存金额:</span><span>充值总人数: <u>0</u></span><span>充值赠送: <u>0.00(PHP)</u></span><span>充值总额: <u>0.00(PHP)</u></span>
+            <span class="b">查询总计</span><span class="b">导出</span>
+          </div>
+        </div>
+      </div>
+      <p class="cap">藍色虛線＝單筆查詢（原本就有，本次不調整）；紅色實線＝批量查詢（本次新增）。</p>
+      <div class="terms">
+        <div><b>單筆查詢</b>：原本的查詢類型下拉選單（示意圖中顯示「帐户」，可選帐户、订单号等）＋右邊的輸入框，一次查一個值。</div>
+        <div><b>批量查詢</b>：新增的批量類型下拉選單＋批量輸入框，一次查多個值。</div>
+      </div>
+
+      <table class="rule">
+        <tr><th>項次</th><th>項目</th><th>規則</th></tr>
+        <tr id="s5-1"><td class="n"><span class="mk">1</span></td><td class="i">批量類型下拉選單</td><td>
+          <div class="ln g"><b>新增：</b>在單筆查詢的輸入框後面新增下拉選單，選項依序為「批量帐户」「批量订单号」；預設選「批量帐户」。</div>
+        </td></tr>
+        <tr id="s5-2"><td class="n"><span class="mk">2</span></td><td class="i">批量輸入框</td><td>
+          <div class="ln g"><b>新增：</b>在批量類型下拉選單的右邊新增輸入框。提示文字依下拉選單選的類型顯示；按「搜索」時，依下拉選單選的類型查詢輸入框的內容。</div>
+          <table class="in">
+            <tr><th>下拉選單</th><th>輸入框的提示文字</th></tr>
+            <tr><td>批量帐户</td><td>批量输入帐户，使用逗号隔开</td></tr>
+            <tr><td>批量订单号</td><td>批量输入订单号，使用逗号隔开</td></tr>
+          </table>
+        </td></tr>
+        <tr id="s5-3"><td class="n">—</td><td class="i">切換下拉選單</td><td>
+          <div class="ln g"><b>新增：</b>切換批量類型下拉選單時，輸入框已輸入的內容保留，只更換提示文字；按「搜索」後才依新選的類型查詢。</div>
+        </td></tr>
+      </table>
+    </section>
+
+    <section id="s6">
+      <h2>六、充值记录：查詢規則</h2>
+      <table class="rule">
+        <tr><th>項次</th><th>項目</th><th>規則</th></tr>
+        <tr id="s6-1"><td class="n">6-1</td><td class="i">比對方式</td><td>
+          <div class="ln g"><b>新增：</b>批量查詢每一筆的比對方式如下表。</div>
+          <div class="note">備註：下表的比對方式，是後台目前單筆查詢選「帐户」「订单号」的邏輯，本次不調整。</div>
+          <table class="in">
+            <tr><th>類型</th><th>比對方式</th><th>例</th></tr>
+            <tr><td style="white-space:nowrap">批量帐户</td><td>每一筆要和會員帐户完全相等才符合；不分大小寫。符合的帐户在所選時間內的充值订单全部列出。</td><td>後台有帐户 okbet1117au2vp：<br>輸入 <code>okbet1117au2vp</code>：符合<br>輸入 <code>OKBET1117AU2VP</code>：符合<br>輸入 <code>okbet1117au</code>（只輸入前幾碼）、<code>1117au2vp</code>（只輸入後幾碼）：查不到</td></tr>
+            <tr><td style="white-space:nowrap">批量订单号</td><td>每一筆要和订单号完全相等才符合；不分大小寫。</td><td>後台有订单号 R01585350787243126784：<br>輸入 <code>R01585350787243126784</code>：符合<br>輸入 <code>r01585350787243126784</code>：符合<br>輸入 <code>01585350787243126784</code>（少了 R）、<code>R0158535</code>（只輸入前幾碼）、<code>243126784</code>（只輸入後幾碼）：查不到</td></tr>
+          </table>
+        </td></tr>
+        <tr id="s6-2"><td class="n">6-2</td><td class="i">輸入格式</td><td>
+          <div class="ln g"><b>新增：</b></div>
+          <ul class="rl">
+            <li>以半形逗號「,」分隔，筆數沒有上限。例：<code>okbet1117au2vp,okbet71782jczu</code>、<code>R01585350787243126784,R01585349152517320704</code></li>
+            <li>輸入內容裡的空白不會自動去掉，每一筆照輸入的內容比對。例：輸入 <code>R01585350787243126784, R01585349152517320704</code>，第二筆是前面多一個空白的「 R01585349152517320704」，只列出第一筆。</li>
+            <li>查不到的不提示，列表只列出查得到的订单。例：批量订单号輸入 3 個订单号，其中 1 個查不到，列表列出另外 2 筆。</li>
+          </ul>
+        </td></tr>
+        <tr id="s6-3"><td class="n">6-3</td><td class="i">單筆查詢、批量查詢同時有值</td><td>
+          <div class="ln g"><b>新增：</b>單筆查詢的輸入框有值時，以單筆查詢為優先：只照單筆查詢查，批量查詢不計入。兩種批量類型都一樣。</div>
+          <ul class="rl">
+            <li>例：單筆查詢選「帐户」並輸入 <code>okbet1117au2vp</code>，批量查詢選「批量订单号」並輸入 2 個订单号，按「搜索」：只照帐户 okbet1117au2vp 查，列出該帐户在所選時間內的充值订单，批量輸入的订单号不計入。</li>
+            <li>把單筆查詢的輸入框清空再按「搜索」，才照批量查詢查。</li>
+          </ul>
+          <div class="note" id="n63">備註：這條比照「用户管理 › 会员」的邏輯。会员頁目前就是單筆查詢的輸入框有值時只照單筆查詢查，批量查詢不計入。</div>
+        </td></tr>
+        <tr id="s6-4"><td class="n">6-4</td><td class="i">與查詢區其他條件</td><td>
+          <div class="ln g"><b>新增：</b></div>
+          <ul class="rl">
+            <li>批量查詢與查詢區其他條件同時成立，全部符合的订单才列出。</li>
+            <li>照批量查詢查的時候，「充值中」的線上充值订单也會列出。例：充值状态沒有選，批量订单号輸入 2 個订单号，其中 1 筆是充值中的線上充值订单，2 筆都列出。</li>
+            <li>批量查詢一樣要在所選時間內才列出，帐户、订单号完全正確也一樣。例：時間選 2026-12-21 00:00:00 ~ 2026-12-23 23:59:59，批量订单号輸入 3 個订单号，其中 1 筆是 12-18 的订单，列表只列出另外 2 筆。</li>
+          </ul>
+          <div class="note">備註：上面是依照後台目前的邏輯補充的。後台目前的邏輯如下，本次不調整。
+            <ul class="cur">
+              <li>查詢區的條件同時成立，全部符合的订单才列出。</li>
+              <li>「充值中」的線上充值订单預設不列出，要單筆查詢填了帐户或订单号、或充值状态選「充值中」才會列出。</li>
+              <li>一定要選時間才能查詢，時間跨度最多 3 天；订单不在所選時間內不會列出。</li>
+            </ul>
+          </div>
         </td></tr>
       </table>
     </section>
   </main>
 
   <main id="tab-proto" hidden>
-    <h1>互動原型</h1>
+    <h1>互動原型（会员）</h1>
     <div class="meta">假設後台有 10 個會員。可以直接操作下面的畫面；或點左邊的情境，照「操作畫面」裡列的步驟操作，查詢後最下面的「查詢結果說明」會說明這次的結果。</div>
     <div class="pgrid">
       <aside class="scn" id="p-scn"><h3>情境</h3></aside>
@@ -345,7 +498,7 @@
         <section>
           <h2>操作畫面</h2>
           <div class="hintbox" id="p-hint">還沒選情境。可以直接在下面操作，或從左邊選一個情境。</div>
-          <div class="opnote"><span class="opsw"></span>橘色框起來的是可以操作的條件：全部状态、个人资料下拉與旁邊的輸入框、批量類型下拉與批量輸入框、过滤测试用户、搜索。只有這幾個可以操作測試，其餘欄位與按鈕只是照後台畫出來。</div>
+          <div class="opnote"><span class="opsw"></span>橘色框起來的是可以操作的條件：全部状态、單筆查詢（个人资料下拉與旁邊的輸入框）、批量查詢（批量類型下拉與批量輸入框）、过滤测试用户、搜索。只有這幾個可以操作測試，其餘欄位與按鈕只是照後台畫出來。</div>
           <div id="p-fit"><div class="adm live" id="p-adm">
             <div class="loc">位置 &gt; 会员</div>
             <div class="row">
@@ -391,13 +544,70 @@
     </div>
   </main>
 
+  <main id="tab-proto2" hidden>
+    <h1>互動原型（充值记录）</h1>
+    <div class="meta">假設後台有 10 筆充值订单。可以直接操作下面的畫面；或點左邊的情境，照「操作畫面」裡列的步驟操作，查詢後最下面的「查詢結果說明」會說明這次的結果。</div>
+    <div class="pgrid">
+      <aside class="scn" id="r-scn"><h3>情境</h3></aside>
+      <div>
+        <section>
+          <h2>假資料：後台的 10 筆充值订单</h2>
+          <div class="nt">查詢後，查詢結果列出的订单會在這張表反黃。</div>
+          <div style="overflow:auto"><table class="ptable" id="r-data"></table></div>
+        </section>
+
+        <section>
+          <h2>操作畫面</h2>
+          <div class="hintbox" id="r-hint">還沒選情境。可以直接在下面操作，或從左邊選一個情境。</div>
+          <div class="opnote"><span class="opsw"></span>橘色框起來的是可以操作的條件：充值状态、單筆查詢（帐户下拉與旁邊的輸入框）、批量查詢（批量類型下拉與批量輸入框）、時間範圍、过滤测试用户、搜索。只有這幾個可以操作測試，其餘欄位與按鈕只是照後台畫出來。時間範圍只選日期，時段固定是開始日 00:00:00 ~ 結束日 23:59:59。</div>
+          <div id="r-fit"><div class="adm rc live" id="r-adm">
+            <div class="loc">位置 &gt; 充值记录</div>
+            <div class="flow">
+              <div class="f sel ph off" style="width:113px">充值类型</div><div class="f sel ph off" style="width:96px">支付渠道</div><div class="f sel ph off" style="width:114px">支付层级</div>
+              <select class="fx op" id="r-status" style="width:104px"><option value="">充值状态</option><option>充值中</option><option>充值成功</option><option>充值失败</option></select>
+              <select class="fx op" id="r-kwtype" style="width:104px"><option>帐户</option><option>订单号</option><option>操作人</option><option>三方订单号</option></select>
+              <input type="text" class="fx op" id="r-kw" style="width:110px" placeholder="帐户">
+              <select class="fx op" id="r-btype" style="width:118px"><option value="帐户">批量帐户</option><option value="订单号">批量订单号</option></select>
+              <input type="text" class="fx op" id="r-bcontent" style="width:200px" placeholder="批量输入帐户，使用逗号隔开">
+              <div class="f ph off" style="width:95px">昵称</div><div class="f ph off" style="width:76px">最小金额</div><div class="f ph off" style="width:76px">最大金额</div><div class="f ph off" style="width:95px">入款人账号</div><div class="f ph off" style="width:95px">备注码</div>
+              <div class="f sel v off" style="width:86px">All</div><div class="f sel v off" style="width:94px">订单时间</div>
+              <div class="f date op" style="width:332px"><i>◷</i><input type="date" class="dt" id="r-d1"><span>~</span><input type="date" class="dt" id="r-d2"></div>
+              <div class="f sel v off" style="width:88px">今日</div><div class="f sel v off" style="width:112px">全部订单类型</div><div class="f sel v off" style="width:99px">全部</div>
+              <label class="chk2 op" style="padding:6px 8px"><input type="checkbox" id="r-ft" checked> 过滤测试用户</label>
+              <button class="ebtn op" id="r-search">搜索</button><span class="b off">当前页转账状态更新</span>
+            </div>
+            <div class="r3">
+              <span class="sw"></span><span class="swl">自动刷新</span>
+              <span class="seg"><span>10S</span><span>60S</span><span>300S</span><span>600S</span></span>
+              <span class="gap"></span>
+              <div class="f sel cols off"><em>订单日期 ⊗</em><em>+ 10</em></div>
+            </div>
+            <div class="sum">
+              <span>首存人数:</span><span>首存金额:</span><span>充值总人数: <u>0</u></span><span>充值赠送: <u>0.00(PHP)</u></span><span>充值总额: <u>0.00(PHP)</u></span>
+              <span class="b off">查询总计</span><span class="b off">导出</span>
+            </div>
+            <div class="lst">
+              <div class="lscroll"><table class="eltb" id="r-res"></table></div>
+              <div class="pager"><span id="r-tot">共 0 条</span><span class="f sel" style="width:100px">10条/页</span><span class="pg">&lt;</span><span class="pg cur">1</span><span class="pg">&gt;</span><span>前往</span><span class="f" style="width:46px;justify-content:center">1</span><span>页</span></div>
+            </div>
+          </div></div>
+        </section>
+
+        <section>
+          <h2>查詢結果說明</h2>
+          <div class="calc" id="r-calc">還沒查詢。</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
   <main id="tab-log" class="log" hidden>
     <h1>版本更新紀錄</h1>
-    <div class="meta">后台会员查询新增批量查询</div>
+    <div class="meta">新增批量查询</div>
     <section>
       <table>
         <tr><th style="width:120px">版本</th><th style="width:120px">日期</th><th>內容</th></tr>
-        <tr><td>V1</td><td>2026-12-23</td><td>定稿。內容：查詢區「批量输入账号」輸入框前面新增批量類型下拉選單、輸入框提示文字依類型顯示、查詢規則、互動原型。</td></tr>
+        <tr><td>V1</td><td>2026-12-24</td><td>定稿。內容：会员查詢區「批量输入账号」輸入框前面新增批量類型下拉選單、輸入框提示文字依類型顯示、查詢規則；充值记录查詢區新增批量類型下拉選單與批量輸入框（批量帐户、批量订单号）、查詢規則；会员、充值记录的互動原型。</td></tr>
       </table>
     </section>
   </main>
@@ -406,7 +616,7 @@
   const tabs=document.querySelectorAll('.tabs button');
   function show(t){
     tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-    ['spec','proto','log'].forEach(k=>document.getElementById('tab-'+k).hidden = t!==k);
+    ['spec','proto','proto2','log'].forEach(k=>document.getElementById('tab-'+k).hidden = t!==k);
     document.getElementById('toc').style.display = t==='spec' ? '' : 'none';
     if(t!=='spec') window.scrollTo(0,0);
     window.dispatchEvent(new Event('resize'));
@@ -441,7 +651,7 @@
       if(type==='真实姓名') return v===seg.toUpperCase();
       return v===seg;                         // 手机号、邮箱：完全相等
     }
-    // 个人资料關鍵字的比對（後台目前邏輯）
+    // 單筆查詢的比對（後台目前邏輯）
     function kwMatch(type,kw,m){
       if(!FIELD[type]) return false;          // 原型沒有這個類型的假資料
       const v=m[FIELD[type]]; if(!v) return false;
@@ -483,7 +693,7 @@
     function search(){
       const status=$('p-status').value, kwType=$('p-kwtype').value, kw=$('p-kw').value.trim(), ft=$('p-ft').checked;
       const btype=$('p-btype').value, ents=entriesOf($('p-bcontent').value), hasBatch=ents.length>0;
-      const useBatch = hasBatch && kw==='';     // 关键字有值時，批量查詢不計入（後台目前邏輯）
+      const useBatch = hasBatch && kw==='';     // 單筆查詢有值時，批量查詢不計入（後台目前邏輯）
       const res=M.filter(m=>{
         if(status && m.status!==status) return false;
         if(ft && m.test) return false;
@@ -499,10 +709,10 @@
       let h='<div class="rline"><b>結果：</b>共 '+res.length+' 條'+(res.length?'：'+res.map(m=>m.account).join('、'):'')+'</div>';
       if(cur) h+='<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>';
       h+='<div class="dt"><div><span class="tag">查詢區條件</span>状态：'+(status||'全部状态')+'　｜　过滤测试用户：'+(ft?'勾選（内测账号不列出）':'未勾選')+
-         '　｜　个人资料关键字：'+(kw!==''? kwType+'「'+vis(kw)+'」'+(kwType==='账号'?'（開頭符合）':'（完全相等）') : '未填')+'</div>';
+         '　｜　單筆查詢：'+(kw!==''? kwType+'「'+vis(kw)+'」'+(kwType==='账号'?'（開頭符合）':'（完全相等）') : '未填')+'</div>';
       if(hasBatch){
         h+='<div style="margin-top:6px"><span class="tag">批量查詢</span>批量'+btype+'，'+ents.length+' 筆'+
-           (useBatch?'' : '　<b class="no">关键字有值，批量查詢不計入這次查詢</b>')+'</div>';
+           (useBatch?'' : '　<b class="no">單筆查詢的輸入框有值，批量查詢不計入這次查詢</b>')+'</div>';
         h+='<table><tr><th>第幾筆</th><th>內容</th><th>對到的會員（只看批量這一項）</th></tr>'+
            ents.slice(0,20).map((x,i)=>{const hit=M.filter(m=>batchMatch(btype,x,m)).map(m=>m.account);
              return '<tr><td>'+(i+1)+'</td><td><code>'+vis(x)+'</code></td><td>'+(hit.length?'<span class="ok">'+hit.join('、')+'</span>':'<span class="no">查不到</span>')+'</td></tr>';}).join('')+
@@ -536,7 +746,7 @@
       ['和查詢區一起查'],
       {t:'12. 加上状态條件',                q:{status:'正常'}, b:['账号','tom,amy_02,okbet002'], steps:['查詢區的状态已選「正常」。','按「搜索」。'], exp:'只列出 tom 共 1 條。amy_02 是冻结、okbet002 是待审核，被状态條件排除。'},
       {t:'13. 过滤测试用户',                b:['账号','tom,testqa01'], steps:['按「搜索」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom 共 1 條，testqa01 是内测账号被过滤。取消勾選再按「搜索」：列出 tom、testqa01 共 2 條。'},
-      {t:'14. 关键字＋批量同時有值',   q:{kwType:'手机号',kw:'09171234567'}, b:['账号','tom,jack'], steps:['查詢區的个人资料已選「手机号」並填 09171234567。','按「搜索」。','把个人资料的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：关键字有值，只照关键字查，列出 tom、amy 共 2 條，批量查詢不計入。清空关键字再按「搜索」：照批量账号查，列出 tom、jack 共 2 條。'},
+      {t:'14. 單筆查詢＋批量查詢同時有值',   q:{kwType:'手机号',kw:'09171234567'}, b:['账号','tom,jack'], steps:['單筆查詢已選「手机号」並填 09171234567。','按「搜索」。','把單筆查詢的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：單筆查詢的輸入框有值，只照單筆查詢查，列出 tom、amy 共 2 條，批量查詢不計入。清空單筆查詢的輸入框再按「搜索」：照批量账号查，列出 tom、jack 共 2 條。'},
       ['下拉選單與輸入框'],
       {t:'15. 切換下拉選單',                b:['账号','09171234567,09771111117'], steps:['下拉選單是「批量账号」，輸入框是兩個手机号，按「搜索」。','把下拉選單改成「批量手机号」，再按「搜索」。'], exp:'第一次按「搜索」：當成账号查，共 0 條。改成「批量手机号」後，輸入框的內容保留、提示文字換成手机号的；再按「搜索」：列出 tom、amy、tommy 共 3 條。'},
       {t:'16. 清空輸入框',                  b:['账号','tom,amy'], steps:['按「搜索」。','把批量輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom、amy 共 2 條。清空後再按「搜索」：只照查詢區條件查，列出 9 條（内测账号被过滤）。'}
@@ -561,6 +771,164 @@
     reset.onclick=()=>{ box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); cur=null; setFields({status:'',kwType:'账号',kw:''},['账号','']); $('p-hint').textContent=HINT0; clearList(); };
     box.appendChild(reset);
     clearList();
+  })();
+
+  /* ===== 互動原型（充值记录） ===== */
+  (function(){
+    const $=id=>document.getElementById(id);
+    const A='R01585350787243126784', B='R01585349152517320704', C='R01585348999488139264', D='R01585347811223344551', E='R01585346700998877662',
+          F='R01585340011223344773', G='R01585339900112233884', H='R01585338800223344995', I='R01585337700334455006', J='R01585336600445566117';
+    const O=[
+      {no:G, acc:'tom',      t:'2026-12-23 15:20:45', amt:'100.00',   pay:'在线支付', st:'充值成功', test:false},
+      {no:A, acc:'okbet001', t:'2026-12-23 10:15:02', amt:'500.00',   pay:'在线支付', st:'充值成功', test:false},
+      {no:B, acc:'okbet001', t:'2026-12-22 18:40:11', amt:'1,000.00', pay:'在线支付', st:'充值中',   test:false},
+      {no:I, acc:'testqa01', t:'2026-12-22 13:00:00', amt:'50.00',    pay:'在线支付', st:'充值成功', test:true},
+      {no:C, acc:'okbet002', t:'2026-12-22 09:05:47', amt:'300.00',   pay:'在线支付', st:'充值失败', test:false},
+      {no:D, acc:'okbet002', t:'2026-12-21 21:30:00', amt:'200.00',   pay:'在线支付', st:'充值中',   test:false},
+      {no:E, acc:'okbet003', t:'2026-12-21 08:12:30', amt:'1,500.00', pay:'线下充值', st:'充值成功', test:false},
+      {no:H, acc:'tom',      t:'2026-12-20 11:11:11', amt:'250.00',   pay:'在线支付', st:'充值失败', test:false},
+      {no:F, acc:'okbet003', t:'2026-12-18 14:00:00', amt:'800.00',   pay:'在线支付', st:'充值成功', test:false},
+      {no:J, acc:'okbet001', t:'2026-12-18 09:00:00', amt:'600.00',   pay:'在线支付', st:'充值中',   test:false}
+    ];
+    const FIELD={'帐户':'acc','订单号':'no'};
+    const D1='2026-12-21', D2='2026-12-23';
+    let lastHit=new Set(), cur=null;
+
+    // 以半形逗號分隔；輸入內容裡的空白不會自動去掉；空的段略過
+    const entriesOf=txt=>txt.split(',').filter(x=>x.trim()!=='');
+    // 單筆查詢、批量查詢每一筆的比對：完全相等、不分大小寫（後台目前單筆查詢的邏輯）
+    function eq(type,seg,o){ const k=FIELD[type]; if(!k) return false; return o[k].toLowerCase()===seg.toLowerCase(); }
+    function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+    function vis(s){return esc(s).replace(/ /g,'<span style="background:#ffe08a">&nbsp;</span>');}
+    const label=o=>o.no+'（'+o.acc+'）';
+
+    function renderData(){
+      $('r-data').innerHTML='<tr><th>订单号</th><th>帐户</th><th>订单时间</th><th>交易金额</th><th>付款方式</th><th>状态</th><th>账号类型</th></tr>'+
+        O.map(o=>'<tr class="'+(lastHit.has(o.no)?'hit':'')+'"><td>'+o.no+'</td><td>'+o.acc+'</td><td>'+o.t+'</td><td>'+o.amt+'</td><td>'+o.pay+'</td><td>'+o.st+'</td><td>'+(o.test?'内测账号':'普通账号')+'</td></tr>').join('');
+    }
+    const ST={'充值成功':'g','充值失败':'r','充值中':'y'};
+    function rowHtml(o){
+      const Dd='<td class="c">-</td>';
+      return '<tr data-no="'+o.no+'"><td class="c">'+o.t+'</td>'+Dd+'<td>'+o.acc+'</td><td>'+o.no+'</td>'+Dd+'<td class="c">'+o.pay+'</td>'+
+        '<td class="c"><span class="red">'+o.amt+'</span></td>'+Dd+Dd+Dd+'<td class="c"><span class="tg '+(ST[o.st]||'n')+'">'+o.st+'</span></td>'+Dd+Dd+'</tr>';
+    }
+    const HEAD='<tr><th>订单日期</th><th>处理日期</th><th>会员信息</th><th>订单号</th><th>三方订单号</th><th>付款方式</th><th>交易金额/手续费</th><th>是否首充</th><th>收款信息</th><th>入款信息</th><th>状态</th><th>操作人</th><th>操作</th></tr>';
+    function fit(){ const w=$('r-fit').clientWidth; if(w>0) $('r-adm').style.zoom=Math.max(.7,Math.min(1,(w-20)/1420)); }
+    window.addEventListener('resize',fit);
+    function emptyList(){ $('r-res').innerHTML=HEAD+'<tr class="empty"><td colspan="13">暂无数据</td></tr>'; $('r-tot').textContent='共 0 条'; }
+    function clearList(){ lastHit=new Set(); emptyList(); $('r-calc').textContent='還沒查詢。'; renderData(); fit(); }
+    function setPh(){ $('r-bcontent').placeholder='批量输入'+$('r-btype').value+'，使用逗号隔开'; $('r-kw').placeholder=$('r-kwtype').value; }
+
+    function search(){
+      const status=$('r-status').value, kwType=$('r-kwtype').value, kw=$('r-kw').value, ft=$('r-ft').checked;
+      const d1=$('r-d1').value, d2=$('r-d2').value;
+      const btype=$('r-btype').value, ents=entriesOf($('r-bcontent').value), hasBatch=ents.length>0;
+      const hasKw = kw!=='';
+      const useBatch = hasBatch && !hasKw;      // 單筆查詢有值時，批量查詢不計入
+
+      // 時間範圍：一定要選、跨度最多 3 天（後台目前邏輯）
+      let block='';
+      if(!d1 || !d2) block='沒有選時間，後台不會查詢。';
+      else if(d2<d1) block='結束日期比開始日期早，後台不會查詢。';
+      else if((new Date(d2)-new Date(d1))/86400000 > 2) block='時間跨度超過 3 天，後台不會查詢。';
+      if(block){
+        lastHit=new Set(); emptyList(); renderData(); fit();
+        $('r-calc').innerHTML='<div class="rline"><b>結果：</b><span class="no">沒有查詢。</span>'+block+'（實際的提示文字以後台為準）</div>'+(cur?'<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>':'');
+        return;
+      }
+      const inTime=o=>{const d=o.t.slice(0,10); return d>=d1 && d<=d2;};
+      // 「充值中」的線上充值订单：預設不列出；單筆查詢填了帐户或订单号、充值状态選「充值中」、或照批量查詢查時才列出
+      const showPending = (hasKw && (kwType==='帐户'||kwType==='订单号')) || status==='充值中' || useBatch;
+      const pendingOnline=o=>o.st==='充值中' && o.pay==='在线支付';
+      const why=o=>{
+        if(!inTime(o)) return '不在所選時間內';
+        if(status && o.st!==status) return '充值状态不符';
+        if(ft && o.test) return '内测账号被过滤';
+        if(!showPending && pendingOnline(o)) return '充值中的線上充值订单預設不列出';
+        return '';
+      };
+      const res=O.filter(o=>{
+        if(why(o)) return false;
+        if(hasKw && !eq(kwType,kw,o)) return false;
+        if(useBatch && !ents.some(s=>eq(btype,s,o))) return false;
+        return true;
+      });
+      lastHit=new Set(res.map(o=>o.no));
+      $('r-res').innerHTML=HEAD+(res.length? res.map(rowHtml).join('') : '<tr class="empty"><td colspan="13">暂无数据</td></tr>');
+      $('r-tot').textContent='共 '+res.length+' 条';
+      renderData(); fit();
+
+      let h='<div class="rline"><b>結果：</b>共 '+res.length+' 條'+(res.length?'：'+res.map(label).join('、'):'')+'</div>';
+      if(cur) h+='<div class="rline"><b>說明：</b>'+esc(cur.exp)+'</div>';
+      h+='<div class="dt"><div><span class="tag">查詢區條件</span>時間：'+d1+' 00:00:00 ~ '+d2+' 23:59:59　｜　充值状态：'+(status||'沒有選')+'　｜　过滤测试用户：'+(ft?'勾選（内测账号不列出）':'未勾選')+
+         '　｜　單筆查詢：'+(hasKw? kwType+'「'+vis(kw)+'」（完全相等）' : '未填')+'</div>';
+      h+='<div style="margin-top:6px"><span class="tag">充值中的订单</span>'+(showPending
+            ? '這次會列出「充值中」的線上充值订单（'+(useBatch?'照批量查詢查':(status==='充值中'?'充值状态選了「充值中」':'單筆查詢填了'+kwType))+'）。'
+            : '這次不列出「充值中」的線上充值订单（單筆查詢沒有填帐户或订单号、沒有照批量查詢查、充值状态也沒有選「充值中」）。')+'</div>';
+      if(hasBatch){
+        h+='<div style="margin-top:6px"><span class="tag">批量查詢</span>批量'+btype+'，'+ents.length+' 筆'+
+           (useBatch?'' : '　<b class="no">單筆查詢的輸入框有值，批量查詢不計入這次查詢</b>')+'</div>';
+        h+='<table><tr><th>第幾筆</th><th>內容</th><th>對到的订单（只看批量這一項）</th>'+(useBatch?'<th>有沒有列出</th>':'')+'</tr>'+
+           ents.slice(0,20).map((x,i)=>{const hit=O.filter(o=>eq(btype,x,o));
+             return '<tr><td>'+(i+1)+'</td><td><code>'+vis(x)+'</code></td><td>'+(hit.length?hit.map(label).join('<br>'):'<span class="no">查不到</span>')+'</td>'+
+               (useBatch?'<td>'+hit.map(o=>lastHit.has(o.no)?'<span class="ok">列出</span>':'<span class="no">沒列出：'+why(o)+'</span>').join('<br>')+'</td>':'')+'</tr>';}).join('')+
+           (ents.length>20?'<tr><td colspan="4">…其餘 '+(ents.length-20)+' 筆省略</td></tr>':'')+'</table>'+
+           '<div style="margin-top:6px">黃色小塊是空白字元。「對到的订单」只看批量查詢；最後有沒有列出，還要同時符合時間範圍與查詢區的其他條件。</div>';
+      }else{
+        h+='<div style="margin-top:6px"><span class="tag">批量查詢</span>批量輸入框沒有內容</div>';
+      }
+      h+='</div>';
+      $('r-calc').innerHTML=h;
+    }
+    $('r-search').onclick=search;
+    $('r-btype').onchange=setPh; $('r-kwtype').onchange=setPh;
+    ['r-kw','r-bcontent'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') search(); }));
+
+    // ---- 情境
+    const S=[
+      ['基本'],
+      {t:'1. 批量订单号：完全相等',         b:['订单号',A+','+C], steps:['按「搜索」。'], exp:'列出 2 條。兩個订单号都和後台的订单号完全相等。'},
+      {t:'2. 批量订单号：大小寫、查不到',   b:['订单号',A.toLowerCase()+',R0158535,R99999999999999999999'], steps:['按「搜索」。'], exp:'列出 1 條。第一筆開頭的 r 是小寫，不分大小寫所以查得到；R0158535 只輸入前幾碼，查不到；R99999999999999999999 沒有這個订单号，查不到，畫面不提示。'},
+      {t:'3. 批量帐户：一個帐户多筆订单',   b:['帐户','okbet001,okbet002'], steps:['按「搜索」。'], exp:'列出 4 條。okbet001、okbet002 在所選時間內各有 2 筆订单，全部列出；okbet001 另外一筆 12-18 的订单不在所選時間內，不列出。'},
+      {t:'4. 批量帐户：大小寫、只輸入一部分', b:['帐户','OKBET003,okbet00,tom'], steps:['按「搜索」。'], exp:'列出 2 條：okbet003、tom 在所選時間內各 1 筆。OKBET003 不分大小寫查得到；okbet00 只輸入前幾碼，查不到。'},
+      ['輸入格式'],
+      {t:'5. 逗號後面多空白',               b:['订单号',A+', '+B], steps:['按「搜索」。'], exp:'只列出第一筆共 1 條。第二筆是前面多一個空白的订单号，查不到。'},
+      {t:'6. 全形逗號',                     b:['帐户','okbet001，okbet002'], steps:['按「搜索」。'], exp:'共 0 條。全形逗號不算分隔，整串被當成 1 筆。'},
+      {t:'7. 多的逗號、重複資料',           b:['订单号',A+',,'+C+','+A+','], steps:['按「搜索」。'], exp:'列出 2 條。多的逗號和重複的订单号不影響結果。'},
+      ['時間範圍'],
+      {t:'8. 订单不在所選時間內',           b:['订单号',A+','+E+','+F], steps:['時間是 2026-12-21 ~ 2026-12-23，按「搜索」。','把時間改成 2026-12-18 ~ 2026-12-20，再按「搜索」。'], exp:'第一次按「搜索」：列出 2 條，第三筆是 12-18 的订单，不在所選時間內，不列出。時間改成 12-18 ~ 12-20 再按「搜索」：只列出 12-18 那 1 筆。'},
+      {t:'9. 時間跨度超過 3 天',            q:{d1:'2026-12-18',d2:'2026-12-23'}, b:['订单号',A+','+F], steps:['時間已改成 2026-12-18 ~ 2026-12-23（6 天）。','按「搜索」。'], exp:'不會查詢。時間跨度最多 3 天，批量查詢也一樣；兩筆订单相隔超過 3 天時要分兩次查。'},
+      ['和查詢區一起查'],
+      {t:'10. 充值中的订单',                b:['订单号',B+','+A], steps:['充值状态沒有選，按「搜索」。','把批量輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：列出 2 條，其中 1 筆是充值中的線上充值订单，照批量查詢查的時候會列出。清空批量輸入框再按「搜索」：列出 4 條，充值中的線上充值订单預設不列出。'},
+      {t:'11. 加上充值状态條件',            q:{status:'充值失败'}, b:['帐户','okbet002,tom'], steps:['充值状态已選「充值失败」。','按「搜索」。'], exp:'只列出 1 條：okbet002 充值失败的那筆。okbet002 另一筆是充值中、tom 在所選時間內的那筆是充值成功，被充值状态條件排除。'},
+      {t:'12. 过滤测试用户',                b:['帐户','tom,testqa01'], steps:['按「搜索」。','取消勾選「过滤测试用户」，再按「搜索」。'], exp:'第一次按「搜索」：列出 tom 的 1 條，testqa01 是内测账号被过滤。取消勾選再按「搜索」：列出 2 條。'},
+      ['單筆查詢、批量查詢同時有值'],
+      {t:'13. 單筆查詢＋批量查詢同時有值',  q:{kwType:'帐户',kw:'okbet003'}, b:['订单号',A+','+G], steps:['單筆查詢已選「帐户」並填 okbet003。','按「搜索」。','把單筆查詢的輸入框清空，再按「搜索」。'], exp:'第一次按「搜索」：單筆查詢的輸入框有值，只照單筆查詢查，列出 okbet003 在所選時間內的 1 條，批量查詢不計入。清空單筆查詢的輸入框再按「搜索」：照批量订单号查，列出 2 條。'},
+      ['下拉選單與輸入框'],
+      {t:'14. 切換下拉選單',                b:['帐户',A+','+C], steps:['下拉選單是「批量帐户」，輸入框是兩個订单号，按「搜索」。','把下拉選單改成「批量订单号」，再按「搜索」。'], exp:'第一次按「搜索」：當成帐户查，共 0 條。改成「批量订单号」後，輸入框的內容保留、提示文字換成订单号的；再按「搜索」：列出 2 條。'}
+    ];
+    const box=$('r-scn');
+    const HINT0='還沒選情境。可以直接在下面操作，或從左邊選一個情境。';
+    const Q0={status:'',kwType:'帐户',kw:'',d1:D1,d2:D2};
+    function setFields(q,b){
+      $('r-status').value=q.status; $('r-kwtype').value=q.kwType; $('r-kw').value=q.kw; $('r-ft').checked=true;
+      $('r-d1').value=q.d1; $('r-d2').value=q.d2;
+      $('r-btype').value=b[0]; $('r-bcontent').value=b[1]; setPh();
+    }
+    S.forEach(s=>{
+      if(Array.isArray(s)){ const d=document.createElement('div'); d.className='grp'; d.textContent=s[0]; box.appendChild(d); return; }
+      const b=document.createElement('button'); b.textContent=s.t; box.appendChild(b);
+      b.onclick=()=>{
+        box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+        cur=s; setFields(Object.assign({},Q0,s.q||{}), s.b); clearList();
+        $('r-hint').innerHTML='<b>'+esc(s.t)+'</b><ol><li>情境已帶入批量的下拉選單與輸入框內容，時間是 '+$('r-d1').value+' ~ '+$('r-d2').value+'。</li>'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
+        $('r-hint').scrollIntoView({behavior:'smooth',block:'nearest'});
+      };
+    });
+    const reset=document.createElement('button'); reset.textContent='重設畫面'; reset.style.marginTop='10px';
+    reset.onclick=()=>{ box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); cur=null; setFields(Q0,['帐户','']); $('r-hint').textContent=HINT0; clearList(); };
+    box.appendChild(reset);
+    setFields(Q0,['帐户','']); clearList();
   })();
 </script>
 </body>
