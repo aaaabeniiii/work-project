@@ -1,0 +1,914 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多幣種重啟盤點 12/24</title>
+<style>
+:root{--t1:#1f2937;--t2:#4b5563;--t3:#9ca3af;--bd:#e5e7eb;--bg:#f7f8fa;--blue:#2563eb;--green:#15803d;--amber:#b45309;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--t1);background:var(--bg)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:12px 28px 0}
+.top h1{margin:0 0 2px;font-size:18px}.top .sub{color:var(--t2);font-size:12.5px;margin-bottom:10px}
+.tabs{display:flex;gap:4px}.tabs button{border:0;background:none;padding:8px 16px;font:inherit;font-weight:600;color:var(--t2);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.pg{display:none;padding:22px 28px 60px;max-width:1380px}.pg.on{display:block}
+h2{font-size:16px;margin:28px 0 8px}h2:first-child{margin-top:0}.note{color:var(--t2);font-size:13px;margin:0 0 10px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}.kpi{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 18px;min-width:120px}
+.kpi b{display:block;font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums}.kpi span{color:var(--t2);font-size:12.5px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+th,td{border-bottom:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:#f3f4f6;font-size:12.5px;color:var(--t2);white-space:nowrap}
+tr:last-child td{border-bottom:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.k{white-space:nowrap}
+.wrap{overflow-x:auto}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;line-height:20px;white-space:nowrap}
+.done{background:#dcfce7;color:var(--green)}.hold{background:#fef3c7;color:var(--amber)}.nb{background:#e5e7eb;color:var(--t2)}.ph{background:#dbeafe;color:#1d4ed8}.wait{background:#fee2e2;color:var(--red)}
+.bar{height:8px;background:#e5e7eb;border-radius:4px;min-width:120px}.bar i{display:block;height:8px;border-radius:4px;background:var(--blue)}
+details{background:#fff;border:1px solid var(--bd);border-radius:8px;margin-top:10px}summary{padding:9px 14px;cursor:pointer;font-weight:600}details .wrap{border-top:1px solid var(--bd)}details table{border:0;border-radius:0}
+h3.h3{font-size:14px;margin:18px 0 6px;color:var(--t2)}ol.hl{margin:0;padding-left:22px}ol.hl li{margin:6px 0}.sm{color:var(--t3);font-size:12.5px}
+</style></head><body>
+<div class="top"><h1>多幣種重啟盤點</h1><div class="sub">資料來源：JIRA（OKB、OKF），讀取時間 2026-12-24。第一、二分頁只讀 JIRA 與單子附的原型；第三分頁是實際掃測試站後台的結果。規格書未改動。</div>
+<div class="tabs"><button class="on" data-p="o">重點摘要</button><button data-p="a">一、多幣種 BUG 盤點</button><button data-p="b">二、JIRA 後台改動清單</button><button data-p="c">三、後台掃描</button><button data-p="d">四、落地清單</button></div></div>
+<div class="pg on" id="pg-o">
+<h2>這份在講什麼</h2><p class="note">多幣種在 11/6 出完 V5.08 規格書之後停工，12/24 重啟。停工期間後台照常每週改版，規格書沒有跟著更新。這份盤點三件事：多幣種 BUG 單現況、這段時間後台改了什麼、規格書要補多少。規格書本身還沒有動。</p>
+<h2>規格書要補多少</h2>
+<div class="kpis"><div class="kpi"><b>141</b><span>張小卡要動或要補</span></div><div class="kpi"><b>106</b><span>張既有卡要改</span></div><div class="kpi"><b>35</b><span>張新卡要補（估）</span></div><div class="kpi"><b>8</b><span>處側欄要調</span></div><div class="kpi"><b>107</b><span>個頁／分頁要新畫後台畫面</span></div><div class="kpi"><b>10</b><span>頁既有後台畫面要更新</span></div><div class="kpi"><b>13</b><span>項待 PM 定</span></div></div>
+<div class="wrap"><table><tr><th>為什麼要補</th><th>要補什麼</th><th class="n">數量</th></tr>
+<tr><td>後台選單搬家、頁名與分頁名改名</td><td>既有卡只改位置路徑或名稱；規格書側欄跟著調</td><td class="n">72 張、8 處</td></tr>
+<tr><td>後台現在的欄位、按鈕、彈窗跟卡文寫的對不上</td><td>既有卡改卡文內容 26 張、整張重寫 4 張、移到刪除紀錄 4 張</td><td class="n">34 張</td></tr>
+<tr><td>後台多了新頁、新分頁、新區塊，規格書沒有卡</td><td>補新卡（張數是比照同類舊卡估的）</td><td class="n">35 張</td></tr>
+<tr><td>規格書 142 個有小卡的頁／分頁，只有 36 個附了後台畫面</td><td>沒附的全部新畫（含新卡帶出的 6 個新頁）</td><td class="n">107 個</td></tr>
+<tr><td>已附的後台畫面，後台又多了欄位或參數</td><td>既有後台畫面更新</td><td class="n">10 頁</td></tr>
+</table></div>
+<h2>各期要補的量</h2><div class="wrap"><table><tr><th>期別</th><th>狀態</th><th class="n">分期表列的小卡</th><th class="n">只改路徑或名稱</th><th class="n">改卡文內容</th><th class="n">整張重寫</th><th class="n">移到刪除紀錄</th><th class="n">補新卡（估）</th><th class="n">小卡合計</th><th class="n">後台畫面要新畫</th></tr>
+<tr><td class="k"><b>期 1</b></td><td class="k">已上測試站</td><td class="n">35</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>—</b></td><td class="n"><b>1 個</b></td></tr>
+<tr><td class="k"><b>期 2</b></td><td class="k">未開發</td><td class="n">61</td><td class="n">14 張</td><td class="n">3 張</td><td class="n">—</td><td class="n">—</td><td class="n">14 張</td><td class="n"><b>31 張</b></td><td class="n"><b>9 個</b></td></tr>
+<tr><td class="k"><b>期 3</b></td><td class="k">已上測試站</td><td class="n">58</td><td class="n">4 張</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">6 張</td><td class="n"><b>10 張</b></td><td class="n"><b>3 個</b></td></tr>
+<tr><td class="k"><b>期 4</b></td><td class="k">已上測試站</td><td class="n">77</td><td class="n">4 張</td><td class="n">5 張</td><td class="n">—</td><td class="n">—</td><td class="n">2 張</td><td class="n"><b>11 張</b></td><td class="n"><b>9 個</b></td></tr>
+<tr><td class="k"><b>期 5</b></td><td class="k">未開發</td><td class="n">74</td><td class="n">—</td><td class="n">6 張</td><td class="n">—</td><td class="n">—</td><td class="n">7 張</td><td class="n"><b>13 張</b></td><td class="n"><b>17 個</b></td></tr>
+<tr><td class="k"><b>期 6</b></td><td class="k">未開發</td><td class="n">21</td><td class="n">—</td><td class="n">2 張</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>2 張</b></td><td class="n"><b>3 個</b></td></tr>
+<tr><td class="k"><b>期 7</b></td><td class="k">未開發</td><td class="n">19</td><td class="n">19 張</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">4 張</td><td class="n"><b>23 張</b></td><td class="n"><b>1 個</b></td></tr>
+<tr><td class="k"><b>期 8</b></td><td class="k">UAT 範圍外</td><td class="n">212</td><td class="n">31 張</td><td class="n">10 張</td><td class="n">4 張</td><td class="n">4 張</td><td class="n">2 張</td><td class="n"><b>51 張</b></td><td class="n"><b>57 個</b></td></tr>
+<tr><td class="k"><b>期 9</b></td><td class="k">UAT 範圍外</td><td class="n">28</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>—</b></td><td class="n"><b>7 個</b></td></tr>
+<tr style="background:#f3f4f6"><td class="k"><b>總計</b></td><td></td><td class="n"><b>585</b></td><td class="n"><b>72 張</b></td><td class="n"><b>26 張</b></td><td class="n"><b>4 張</b></td><td class="n"><b>4 張</b></td><td class="n"><b>35 張</b></td><td class="n"><b>141 張</b></td><td class="n"><b>107 個</b></td></tr></table></div>
+<p class="note">投注站頁同時有期 1、期 3 的卡，後台畫面算在期 1。既有後台畫面要更新的 10 頁、側欄 8 處不分期，列在第四分頁各批數量表。</p>
+<h2>BUG 與 JIRA 現況</h2><div class="wrap"><table><tr><th style="width:190px">項目</th><th>現況</th></tr>
+<tr><td class="k"><b>多幣種 BUG 單</b></td><td>期 1、期 3、期 4 共 77 張，全部已結案：完成 62 張、暫不解決 6 張（都在期 4）、確認非 Bug 9 張。其餘各期還沒開發，沒有 BUG 單。明細在第一分頁。</td></tr>
+<tr><td class="k"><b>停工期間的後台改動</b></td><td>20261008～20261223 版共 145 張後台單，逐張對過哪些動到規格書寫的頁。明細在第二分頁。</td></tr>
+<tr><td class="k"><b>後台實際掃描</b></td><td>測試站管理後台與控制後台全部選單掃過一輪，共 19 輪、170 頁，另加專項活動選單 63 項。明細在第三分頁。</td></tr>
+</table></div>
+<h2>要先知道的事</h2><div class="wrap"><table><tr><th style="width:190px">項目</th><th>說明</th></tr>
+<tr><td class="k"><b>待 RD 確認</b></td><td>卡 658、659（期 4，11/4 加的）在測試站控制後台沒有看到對應的國家／幣種欄位，要確認是還沒做還是沒上測試站。</td></tr>
+<tr><td class="k"><b>待 PM 定</b></td><td>13 項，牽涉 8 張既有卡，列在第四分頁各批的「待 PM 定」。</td></tr>
+<tr><td class="k"><b>掃描的限制</b></td><td>測試站只開菲律賓、PHP，只能確認欄位有沒有做出來，多國家切換的行為驗不到。系統管理的「维护管理」頁打開是 404，沒有掃。</td></tr>
+<tr><td class="k"><b>落地方式</b></td><td>分 12 批，一批一個一級選單，先做規格書右側的修改浮窗。規格書版本從 V5.09 起，新卡從 660 起編號。時程還沒排。</td></tr>
+</table></div></div>
+<div class="pg" id="pg-a">
+<h2>總覽</h2><p class="note">範圍：掛在各期子任務（OKF-2026 期 1、OKF-2330 期 3、OKF-2331 期 4）底下的 OKB 單，共 77 張，不含 OKF-2074。期 2、5、6、7 的子任務底下沒有任何 BUG 單。</p>
+<div class="kpis"><div class="kpi"><b>77</b><span>BUG 單總數</span></div><div class="kpi"><b>62</b><span>完成</span></div><div class="kpi"><b>6</b><span>暫不解決</span></div><div class="kpi"><b>9</b><span>確認非 Bug</span></div><div class="kpi"><b>0</b><span>未結案</span></div></div>
+<p class="note">最早一張開於 2026-09-10，最後一張開於 2026-10-29。之後沒有新的多幣種 BUG 單。</p>
+<h2>每期張數</h2><div class="wrap"><table><tr><th>期別</th><th>JIRA 子任務</th><th class="n">總數</th><th class="n">完成</th><th class="n">暫不解決</th><th class="n">確認非 Bug</th><th class="n">未結案</th></tr>
+<tr><td>期 1　基礎工程</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2026" target="_blank" rel="noopener">OKF-2026</a></td><td class="n"><b>48</b></td><td class="n">41</td><td class="n">0</td><td class="n">7</td><td class="n">0</td></tr>
+<tr><td>期 3　代理線</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2330" target="_blank" rel="noopener">OKF-2330</a></td><td class="n"><b>13</b></td><td class="n">12</td><td class="n">0</td><td class="n">1</td><td class="n">0</td></tr>
+<tr><td>期 4　三方 GAME＋體育</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2331" target="_blank" rel="noopener">OKF-2331</a></td><td class="n"><b>16</b></td><td class="n">9</td><td class="n">6</td><td class="n">1</td><td class="n">0</td></tr>
+<tr><td>期 2、5、6、7</td><td>—</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td><b>合計</b></td><td></td><td class="n"><b>77</b></td><td class="n"><b>62</b></td><td class="n"><b>6</b></td><td class="n"><b>9</b></td><td class="n"><b>0</b></td></tr></table></div>
+<h2>還沒處理的 6 張（狀態：暫不解決，全部在期 4）</h2><div class="wrap"><table><tr><th>單號</th><th>優先級</th><th>問題</th><th>JIRA 留言裡的現況</th><th>卡在哪</th></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5518" target="_blank" rel="noopener">OKB-5518</a></td><td>P2</td><td>游戏管理 菜单不显示「赛事管理」「联赛管理」</td><td>RD 回覆因其他單有權限更動，請登出重登再試；之後沒有人回覆結果</td><td><span class="tag wait">等 QA 重登後回覆</span></td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5521" target="_blank" rel="noopener">OKB-5521</a></td><td>P3</td><td>球类报表等体育页面 搜索栏缺少栏位标题文字</td><td>RD 回覆沒有需求文件、依原本做法；10/27 QA 已與 PM 確認「搜索項標題規則和當頁其他搜索項一致即可」，之後沒有再改</td><td><span class="tag wait">已有結論，等 RD 改</span></td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5666" target="_blank" rel="noopener">OKB-5666</a></td><td>P1</td><td>前台 大代理直属会员进入三方游戏 thirdapi/login/new 回「Agent is not exist」</td><td>RD 回覆修到後面廠商回 403，建議改用別款遊戲測試</td><td><span class="tag wait">等換遊戲重測</span></td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5670" target="_blank" rel="noopener">OKB-5670</a></td><td>P2</td><td>JILI 同一注单在三方注单、第三方对局查询、第三方对局查询(首页分类) 金额不一致（5／10／20）</td><td>同一筆注單三頁金額為 1：2：4。RD 回覆是原本就有的邏輯（依頁面的注單費率計算狀態設定而不同），需不需要改請 PM 看</td><td><span class="tag wait">等 PM 決定</span></td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5673" target="_blank" rel="noopener">OKB-5673</a></td><td>P2</td><td>三方报表 查无资料：三方注单已有已结算注单但报表 0 笔</td><td>RD 查到 JILI、FC、PP、PG、JDB 五家，查詢起始日早於 9/17 且結束日在 9/17 之後時，起始日會自動改成 9/17，所以查不到更早的資料；設計原因待查</td><td><span class="tag wait">等 RD 查原因</span></td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5757" target="_blank" rel="noopener">OKB-5757</a></td><td>P3</td><td>三方游戏＞游戏设置 修改游戏弹窗「不可使用国家」未设置时出现空白标签，再勾选国家会产生前导逗号</td><td>RD 回覆是原本就有的行為，要不要改請 PM 看</td><td><span class="tag wait">等 PM 決定</span></td></tr>
+</table></div>
+<h2>問題類型</h2><p class="note">77 張逐張讀過標題與內文後歸成五類，每張只歸一類。</p><div class="wrap"><table><tr><th>類型</th><th>包含什麼</th><th class="n">期 1</th><th class="n">期 3</th><th class="n">期 4</th><th class="n">合計</th><th>佔比</th></tr>
+<tr><td><b>畫面欄位與規格不符</b></td><td>欄位缺漏、多出、位置或順序不對、既有欄位被拿掉</td><td class="n">14</td><td class="n">2</td><td class="n">4</td><td class="n"><b>20</b></td><td><div class="bar"><i style="width:26%"></i></div><span class="sm">26%</span></td></tr>
+<tr><td><b>文案與顯示格式</b></td><td>詞條、繁簡體、國家／幣種顯示名稱或代碼、i18n 鍵值、標點空格</td><td class="n">9</td><td class="n">5</td><td class="n">4</td><td class="n"><b>18</b></td><td><div class="bar"><i style="width:23%"></i></div><span class="sm">23%</span></td></tr>
+<tr><td><b>資料與邏輯</b></td><td>既有資料未回填、帳號自動生成與歸屬、報表統計數值</td><td class="n">10</td><td class="n">1</td><td class="n">4</td><td class="n"><b>15</b></td><td><div class="bar"><i style="width:19%"></i></div><span class="sm">19%</span></td></tr>
+<tr><td><b>功能報錯或操作無效</b></td><td>API 回 500／404、保存失敗或成功但沒生效、提示重複彈出</td><td class="n">7</td><td class="n">3</td><td class="n">4</td><td class="n"><b>14</b></td><td><div class="bar"><i style="width:18%"></i></div><span class="sm">18%</span></td></tr>
+<tr><td><b>下拉連動與查詢條件</b></td><td>候選清單、雙向連動、選項順序、預設值</td><td class="n">8</td><td class="n">2</td><td class="n">0</td><td class="n"><b>10</b></td><td><div class="bar"><i style="width:13%"></i></div><span class="sm">13%</span></td></tr>
+</table></div>
+<p class="note">優先級分布：P0 2 張、P1 12 張、P2 40 張、P3 23 張。</p>
+<details open><summary>確認非 Bug 的 9 張</summary><div class="wrap"><table><tr><th>單號</th><th>期別</th><th>類型</th><th>問題</th><th>誰判的</th><th style="width:42%">JIRA 留言寫的原因</th></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5016" target="_blank" rel="noopener">OKB-5016</a></td><td class="k">期 1</td><td class="k">畫面欄位與規格不符</td><td>投注站 押金調整彈窗 不展示幣種</td><td class="k">Evan　9/15</td><td>留言只列出對應關係：「押金調整缺幣種 → 規格卡 005」，沒有另外寫原因。<br>卡 005 在分期表屬期 3（同一批的 OKB-5054 留言寫了期 3 的投注站卡是 001–002、005–008、010），不是期 1 的範圍。</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5017" target="_blank" rel="noopener">OKB-5017</a></td><td class="k">期 1</td><td class="k">畫面欄位與規格不符</td><td>投注站 增加/減少額度彈窗 不展示幣種</td><td class="k">Evan　9/15</td><td>「已查證：卡 006、007 屬第三期」。不是期 1 的範圍。</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5019" target="_blank" rel="noopener">OKB-5019</a></td><td class="k">期 1</td><td class="k">畫面欄位與規格不符</td><td>大代理查詢條件缺少 幣種下拉框</td><td class="k">Evan　9/11</td><td>「這是 phase3 的範圍，我這裡先不改」。</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5032" target="_blank" rel="noopener">OKB-5032</a></td><td class="k">期 1</td><td class="k">畫面欄位與規格不符</td><td>會員代理標籤配置 列表欄位名稱應改為「變更時間」（現為「創建時間」但值會隨每次編輯更新）</td><td class="k">Din　9/11（記錄 PM 決議）</td><td>1. 時間值隨每次編輯更新是預期行為，不是缺陷<br>2. 原本提報的「創建時間被覆寫、既有資料毀損」風險不成立<br>3. 欄位名稱改為「變更時間」，優先級由 P2 調為 P3<br>12/24 看後台，這一欄已經是「变更时间」。</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5035" target="_blank" rel="noopener">OKB-5035</a></td><td class="k">期 1</td><td class="k">文案與顯示格式</td><td>投注站 新增投注站 幣種下拉顯示代碼 USD，未依幣種名稱顯示 USDT</td><td class="k">—</td><td>JIRA 上沒有任何留言，沒有寫原因。</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5054" target="_blank" rel="noopener">OKB-5054</a></td><td class="k">期 1</td><td class="k">畫面欄位與規格不符</td><td>管理後台 用户管理/投注站 缺少国家/币种筛选项</td><td class="k">Evan　9/15</td><td>依 V4.2 規格書「分期上線範圍」：期 3 明列投注站卡 001–002、005–008、010，期 1 的投注站項目是 004、009。本項屬期 3 範圍，不列入期 1 缺漏。</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5055" target="_blank" rel="noopener">OKB-5055</a></td><td class="k">期 1</td><td class="k">畫面欄位與規格不符</td><td>管理後台 用户管理/投注站 列表缺少国家/币种栏位</td><td class="k">Evan　9/15</td><td>依 V4.2 規格書「分期上線範圍」：期 3 明列投注站卡 001–002、005–008、010，期 1 的投注站項目是 004、009。本項屬期 3 範圍，不列入期 1 缺漏。</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5240" target="_blank" rel="noopener">OKB-5240</a></td><td class="k">期 3</td><td class="k">資料與邏輯</td><td>大代理「直屬會員帳單」查不到其直屬會員的資金明細（queryuserbill 以 dlId 過濾回 0 筆、該會員實有紀錄）</td><td class="k">Evan　10/5</td><td>非程式錯誤，是系統原有設計，多幣種沒有改這段邏輯，本期不調整。<br>1. 帳單寫入時記錄的是交易當下的上級代理，之後不會再變<br>2. 會員轉移只更新會員目前的上級，不改寫既有帳單<br>3. 「直屬會員帳單」是用帳單上記錄的代理查，所以轉入前的帳單留在原代理底下<br>4. 如果要新代理也看得到轉入前的帳單，屬於需求變更，要另外評估</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5516" target="_blank" rel="noopener">OKB-5516</a></td><td class="k">期 4</td><td class="k">畫面欄位與規格不符</td><td>赛事管理 列表「操作」栏未隐藏</td><td class="k">Evan　10/20</td><td>操作欄裡的內容是另一張需求單 OKF-2391（體育頁面改版）的功能，不是多幣種的範圍。</td></tr>
+</table></div><p class="note" style="padding:8px 14px">9 張裡有 5 張（5016、5017、5019、5054、5055）是測期 1 時測到期 3 才做的卡；1 張是系統原有設計；1 張是別張需求單的功能；1 張經 PM 澄清後原本的風險不成立；1 張 JIRA 沒有留言。</p></details>
+<details><summary>全部 77 張明細</summary><div class="wrap"><table><tr><th>單號</th><th>期別</th><th>狀態</th><th>類型</th><th>優先級</th><th>開單</th><th>結案</th><th>問題</th></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5012" target="_blank" rel="noopener">OKB-5012</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P2</td><td class="k">09-10</td><td class="k">09-16</td><td>投注站 新增總公司時提示錯誤訊息</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5014" target="_blank" rel="noopener">OKB-5014</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P2</td><td class="k">09-10</td><td class="k">09-21</td><td>投注站 國家/幣種下拉框 與平台支持的不一致</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5015" target="_blank" rel="noopener">OKB-5015</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-10</td><td class="k">09-16</td><td>投注站 新增投注站時 國家/幣種 必填UI展示與文檔不一致</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5016" target="_blank" rel="noopener">OKB-5016</a></td><td class="k">期 1</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-10</td><td class="k">09-16</td><td>投注站 押金調整彈窗 不展示幣種</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5017" target="_blank" rel="noopener">OKB-5017</a></td><td class="k">期 1</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-10</td><td class="k">09-16</td><td>投注站 增加/減少額度彈窗 不展示幣種</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5018" target="_blank" rel="noopener">OKB-5018</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P2</td><td class="k">09-10</td><td class="k">09-15</td><td>投注站 總公司相關字串未改為總代</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5019" target="_blank" rel="noopener">OKB-5019</a></td><td class="k">期 1</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-10</td><td class="k">09-15</td><td>大代理查詢條件缺少 幣種下拉框</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5020" target="_blank" rel="noopener">OKB-5020</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P2</td><td class="k">09-10</td><td class="k">09-21</td><td>大代理查詢條件 國家下拉框 缺少 全部選擇或清空選項</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5021" target="_blank" rel="noopener">OKB-5021</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P1</td><td class="k">09-10</td><td class="k">09-11</td><td>大代理 新增大代理彈窗 切換上級代理時提示404</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5022" target="_blank" rel="noopener">OKB-5022</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-10</td><td class="k">09-11</td><td>總代 資料列表仍展示投注站數據及 操作欄展示投注站操作</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5024" target="_blank" rel="noopener">OKB-5024</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P2</td><td class="k">09-11</td><td class="k">09-11</td><td>控制中心 幣種管理/每月匯率紀錄 月份查詢框錯誤</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5025" target="_blank" rel="noopener">OKB-5025</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-11</td><td class="k">09-14</td><td>控制中心 平台列表/新增平台 投注站系統啟用狀態為「停用」時仍顯示「投注站適用國家」欄位標籤</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5026" target="_blank" rel="noopener">OKB-5026</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P2</td><td class="k">09-11</td><td class="k">09-14</td><td>控制中心 平台列表/新增平台 「可使用國家」取消勾選後 收合標籤的剩餘數量未更新</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5029" target="_blank" rel="noopener">OKB-5029</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">09-11</td><td class="k">09-16</td><td>總公司 列表 改造前既有總公司的國家/幣種顯示為「-」未回填</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5032" target="_blank" rel="noopener">OKB-5032</a></td><td class="k">期 1</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">畫面欄位與規格不符</td><td>P3</td><td class="k">09-11</td><td class="k">09-15</td><td>會員代理標籤配置 列表欄位名稱應改為「變更時間」（現為「創建時間」但值會隨每次編輯更新）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5033" target="_blank" rel="noopener">OKB-5033</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P1</td><td class="k">09-11</td><td class="k">09-16</td><td>總公司 新增總公司彈窗 缺少「備註」欄位</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5035" target="_blank" rel="noopener">OKB-5035</a></td><td class="k">期 1</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">09-11</td><td class="k">09-15</td><td>投注站 新增投注站 幣種下拉顯示代碼 USD，未依幣種名稱顯示 USDT</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5039" target="_blank" rel="noopener">OKB-5039</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P2</td><td class="k">09-11</td><td class="k">09-16</td><td>大代理 新增大代理彈窗 變更上級／國家後「標籤」欄未清空，殘留前一國家的標籤</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5040" target="_blank" rel="noopener">OKB-5040</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P3</td><td class="k">09-11</td><td class="k">09-18</td><td>大代理 新增大代理彈窗 標籤候選需先選完幣種才出現，僅選國家時顯示 No data</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5041" target="_blank" rel="noopener">OKB-5041</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P0</td><td class="k">09-11</td><td class="k">09-14</td><td>會員 新增 VN/VND 會員一律失敗，savevip 回 400「账号已停用」(上下級鏈狀態皆正常)</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5049" target="_blank" rel="noopener">OKB-5049</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">09-14</td><td class="k">09-16</td><td>會員代理標籤配置 標籤改國家後「關聯數量」未排除失效關聯，仍計入不同國家的帳號</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5054" target="_blank" rel="noopener">OKB-5054</a></td><td class="k">期 1</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-15</td><td class="k">09-15</td><td>管理後台 用户管理/投注站 缺少国家/币种筛选项</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5055" target="_blank" rel="noopener">OKB-5055</a></td><td class="k">期 1</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-15</td><td class="k">09-15</td><td>管理後台 用户管理/投注站 列表缺少国家/币种栏位</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5057" target="_blank" rel="noopener">OKB-5057</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P1</td><td class="k">09-15</td><td class="k">09-16</td><td>會員 新增會員彈窗 未選上級代理前「投注站名稱」為 disabled，無法由投注站反向收斂上級代理（雙向連動只做到單向）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5060" target="_blank" rel="noopener">OKB-5060</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P2</td><td class="k">09-15</td><td class="k">09-16</td><td>投注站／大代理／代理／會員 轉移與變更代理彈窗 新代理下拉選項顯示「帳號(null)」或「帳號()」，括號內未帶出名稱</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5061" target="_blank" rel="noopener">OKB-5061</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">09-15</td><td class="k">09-16</td><td>大代理／代理 新增彈窗「國家」下拉顯示代碼 TH／VN，未依全站慣例顯示國家名稱</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5062" target="_blank" rel="noopener">OKB-5062</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P2</td><td class="k">09-15</td><td class="k">09-16</td><td>会员 变更代理时 API响应500错误</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5064" target="_blank" rel="noopener">OKB-5064</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">09-15</td><td class="k">09-16</td><td>總代 列表「名」欄全部顯示「-」，未帶出新增時已填寫的總代名稱</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5065" target="_blank" rel="noopener">OKB-5065</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P2</td><td class="k">09-15</td><td class="k">09-16</td><td>大代理 直屬會員轉移 新代理下拉列出「自己的下線代理」，選取後送出必被後端以 47014 擋下</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5066" target="_blank" rel="noopener">OKB-5066</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">09-15</td><td class="k">09-24</td><td>大代理／代理 變更代理線與直屬會員轉移彈窗 幣種欄顯示中文名稱「越南盾」，未統一為半形大寫代碼</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5067" target="_blank" rel="noopener">OKB-5067</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P1</td><td class="k">09-15</td><td class="k">09-16</td><td>代理 新增代理彈窗 未選上級代理前「國家」下拉為 No data，無法由國家反向收斂上級代理；幣種與標籤未選國家時應可點擊並於選單內顯示 No data</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5072" target="_blank" rel="noopener">OKB-5072</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">09-15</td><td class="k">09-24</td><td>控制後台 幣種管理 同一幣種第二次以後的匯率調整未寫入操作日誌</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5074" target="_blank" rel="noopener">OKB-5074</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P1</td><td class="k">09-15</td><td class="k">09-18</td><td>控制後台 平台列表/新增平台 保存時 saveorupdate 回 500，平台完全無法建立</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5075" target="_blank" rel="noopener">OKB-5075</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P0</td><td class="k">09-15</td><td class="k">09-17</td><td>系統參數管理 新版頁版面與規格書不一致</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5129" target="_blank" rel="noopener">OKB-5129</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P1</td><td class="k">09-17</td><td class="k">09-18</td><td>前台 注册会员接口 提交非php币别时 会员仍归属php</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5134" target="_blank" rel="noopener">OKB-5134</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P2</td><td class="k">09-17</td><td class="k">09-18</td><td>控制中心 幣種管理/币种信息 操作开关时 API提示500错误</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5148" target="_blank" rel="noopener">OKB-5148</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P1</td><td class="k">09-18</td><td class="k">09-22</td><td>平台新增國家／修改支援幣種後 未自動生成對應的國家幣種根總代（D-12），僅 PH 有、TH／VN／香港皆缺</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5150" target="_blank" rel="noopener">OKB-5150</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">09-21</td><td class="k">09-24</td><td>大代理／代理 變更代理線彈窗 總代線的溫馨提示文案與規格不符</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5152" target="_blank" rel="noopener">OKB-5152</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P1</td><td class="k">09-21</td><td class="k">09-23</td><td>管理后台 各国家币种预设代理 {国}_{币}_dl 上级全部为 PH/PHP 总代 zdl，同一代理线下出现多种国家币种</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5153" target="_blank" rel="noopener">OKB-5153</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">09-21</td><td class="k">09-23</td><td>管理后台 大代理／代理列表查不到各国家币种预设代理 {国}_{币}_dl（账号搜索 total=0），仅会员「上级」栏可见名称</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5154" target="_blank" rel="noopener">OKB-5154</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P1</td><td class="k">09-21</td><td class="k">09-22</td><td>管理后台 会员「变更代理」：上级为预设代理 {国}_{币}_dl 的会员，弹窗打开即报「转线目标不是合法营运上级」，候选为空、国家币种显示「-」，无法变更代理</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5188" target="_blank" rel="noopener">OKB-5188</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">09-29</td><td class="k">10-08</td><td>總代 Google验证码 點「作廢」提示彈窗顯示 i18n 鍵值（user.hint）而非提示文案</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5189" target="_blank" rel="noopener">OKB-5189</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">09-29</td><td class="k">10-01</td><td>總代 編輯彈窗 原有「狀態」「備註」「電話」修改欄位消失</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5226" target="_blank" rel="noopener">OKB-5226</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-01</td><td class="k">10-08</td><td>總代 Google验证码彈窗 帳號欄標籤顯示「投注站账号」且值為空</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5227" target="_blank" rel="noopener">OKB-5227</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-01</td><td class="k">10-08</td><td>會員列表 會員信息欄 幣種標籤顯示「用户币别」且順序在國家之前，與卡文格式「國家：XX／幣種：XX」不符</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5235" target="_blank" rel="noopener">OKB-5235</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-02</td><td class="k">10-08</td><td>控制中心「幣種管理-國家信息」國家名稱為繁體字（菲律賓/中國/泰國/韓國），應統一為簡體，連帶 plat5 投注站列表國家欄位與篩選下拉顯示繁體</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5236" target="_blank" rel="noopener">OKB-5236</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P2</td><td class="k">10-02</td><td class="k">10-14</td><td>會員列表 會員信息欄 國家名稱對 TH/KR/HK 顯示空白（nationCode 有值、前端名稱映射缺該國），VN/JPN/PH 正常</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5237" target="_blank" rel="noopener">OKB-5237</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P1</td><td class="k">10-02</td><td class="k">10-08</td><td>投注站「押金調整」功能無實際作用：changeDeposit 回 success 但當前押金未變更（仍 0.00、資料未持久化）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5238" target="_blank" rel="noopener">OKB-5238</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P1</td><td class="k">10-02</td><td class="k">10-08</td><td>投注站「增加額度」功能無實際作用：addMoney 回 success 但可用額度未增加（仍 0.00、資料未持久化）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5239" target="_blank" rel="noopener">OKB-5239</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-02</td><td class="k">10-14</td><td>大代理／代理列表 國家欄對 TH/KR/HK/CHINA 顯示英文代碼（非中文名），其餘顯中文名、同欄不一致</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5240" target="_blank" rel="noopener">OKB-5240</a></td><td class="k">期 3</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">10-02</td><td class="k">10-13</td><td>大代理「直屬會員帳單」查不到其直屬會員的資金明細（queryuserbill 以 dlId 過濾回 0 筆、該會員實有紀錄）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5290" target="_blank" rel="noopener">OKB-5290</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">10-07</td><td class="k">10-08</td><td>總代 搜尋欄 缺少「Google驗證碼」「系統類型」兩個既有篩選條件</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5319" target="_blank" rel="noopener">OKB-5319</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">10-08</td><td class="k">10-19</td><td>管理後台 新增總代 saveZdl 不帶國家／幣種仍建立成功，總代國家幣種為空</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5326" target="_blank" rel="noopener">OKB-5326</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-09</td><td class="k">10-19</td><td>會員列表 層級&amp;團隊欄「会员层级」以舊版支付層級清單對照名稱，VN 專屬層級顯示空白</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5355" target="_blank" rel="noopener">OKB-5355</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P3</td><td class="k">10-12</td><td class="k">10-14</td><td>大代理／代理列表进页自动套用上次搜索条件（关键字／币种），未回默认「全部国家／全部币种」</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5369" target="_blank" rel="noopener">OKB-5369</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">10-13</td><td class="k">10-14</td><td>投注站／大代理／代理／会员列表搜索栏国家、币种下拉未置于最前方（项次75）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5379" target="_blank" rel="noopener">OKB-5379</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P3</td><td class="k">10-13</td><td class="k">10-14</td><td>国家／币种下拉选项未依「全部（如有）→ 预设 → 其他」排序（项次75）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5438" target="_blank" rel="noopener">OKB-5438</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">10-14</td><td class="k">10-14</td><td>会员代理标签配置 搜索栏国家下拉未置于最前方（项次75）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5448" target="_blank" rel="noopener">OKB-5448</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P2</td><td class="k">10-14</td><td class="k">10-15</td><td>会员列表搜索后连续弹出「国家与币种组合不合法」错误提示</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5516" target="_blank" rel="noopener">OKB-5516</a></td><td class="k">期 4</td><td><span class="tag nb">確認非 Bug</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">10-19</td><td class="k">10-28</td><td>赛事管理 列表「操作」栏未隐藏</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5517" target="_blank" rel="noopener">OKB-5517</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P3</td><td class="k">10-19</td><td class="k">10-28</td><td>赛事管理 列表「游戏类型」栏重复显示</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5518" target="_blank" rel="noopener">OKB-5518</a></td><td class="k">期 4</td><td><span class="tag hold">暫不解決</span></td><td class="k">畫面欄位與規格不符</td><td>P2</td><td class="k">10-19</td><td class="k">—</td><td>游戏管理 菜单不显示「赛事管理」「联赛管理」</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5519" target="_blank" rel="noopener">OKB-5519</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-19</td><td class="k">10-28</td><td>投注记录 列表标题「畫面輸入金額」为繁体</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5521" target="_blank" rel="noopener">OKB-5521</a></td><td class="k">期 4</td><td><span class="tag hold">暫不解決</span></td><td class="k">畫面欄位與規格不符</td><td>P3</td><td class="k">10-19</td><td class="k">—</td><td>球类报表等体育页面 搜索栏缺少栏位标题文字</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5522" target="_blank" rel="noopener">OKB-5522</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">10-19</td><td class="k">10-21</td><td>球类报表 历史资料国家／币种显示「－」，按国家筛选时被排除</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5525" target="_blank" rel="noopener">OKB-5525</a></td><td class="k">期 1</td><td><span class="tag done">完成</span></td><td class="k">下拉連動與查詢條件</td><td>P2</td><td class="k">10-19</td><td class="k">10-21</td><td>會員 新增會員彈窗「總代/投注站名稱」下拉未列出 ykzdl 總代</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5666" target="_blank" rel="noopener">OKB-5666</a></td><td class="k">期 4</td><td><span class="tag hold">暫不解決</span></td><td class="k">功能報錯或操作無效</td><td>P1</td><td class="k">10-27</td><td class="k">—</td><td>前台 大代理直属会员进入三方游戏 thirdapi/login/new 回「Agent is not exist」</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5667" target="_blank" rel="noopener">OKB-5667</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-27</td><td class="k">10-29</td><td>三方注单、第三方对局查询 列表标题「派彩金額」「稅收分類」为繁体</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5668" target="_blank" rel="noopener">OKB-5668</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-27</td><td class="k">10-29</td><td>三方报表、三方游戏报表(税收分类) 统计数据「交易总额：：」多一个冒号</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5670" target="_blank" rel="noopener">OKB-5670</a></td><td class="k">期 4</td><td><span class="tag hold">暫不解決</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">10-27</td><td class="k">—</td><td>JILI 同一注单在三方注单、第三方对局查询、第三方对局查询(首页分类) 金额不一致（5／10／20）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5673" target="_blank" rel="noopener">OKB-5673</a></td><td class="k">期 4</td><td><span class="tag hold">暫不解決</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">10-27</td><td class="k">—</td><td>三方报表 查无资料：三方注单已有已结算注单但报表 0 笔</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5674" target="_blank" rel="noopener">OKB-5674</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">資料與邏輯</td><td>P2</td><td class="k">10-27</td><td class="k">11-04</td><td>三方游戏报表(税收分类) 查无资料：三方注单已有已结算注单但报表 0 笔</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5680" target="_blank" rel="noopener">OKB-5680</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P2</td><td class="k">10-27</td><td class="k">10-28</td><td>厂商设置 国际化图片设置 部分厂商保存组合图片失败（System error）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5683" target="_blank" rel="noopener">OKB-5683</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">文案與顯示格式</td><td>P3</td><td class="k">10-28</td><td class="k">10-28</td><td>游戏管理配置「国家/币种」与投注记录「画面输入金额/下注金额」分隔符多空格，与卡文范例不一致</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5716" target="_blank" rel="noopener">OKB-5716</a></td><td class="k">期 3</td><td><span class="tag done">完成</span></td><td class="k">畫面欄位與規格不符</td><td>P3</td><td class="k">10-28</td><td class="k">10-29</td><td>会员、总代 搜索栏存在两个「国家」下拉（最前方「全部国家」与行尾「请选择国家」绑定同一查询条件）</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5730" target="_blank" rel="noopener">OKB-5730</a></td><td class="k">期 4</td><td><span class="tag done">完成</span></td><td class="k">功能報錯或操作無效</td><td>P3</td><td class="k">10-28</td><td class="k">10-29</td><td>三方报表、三方注单 切换国家/币种时同一错误提示「游戏供应商不能为空」重复弹出两次</td></tr>
+<tr><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKB-5757" target="_blank" rel="noopener">OKB-5757</a></td><td class="k">期 4</td><td><span class="tag hold">暫不解決</span></td><td class="k">功能報錯或操作無效</td><td>P3</td><td class="k">10-29</td><td class="k">—</td><td>三方游戏＞游戏设置 修改游戏弹窗「不可使用国家」未设置时出现空白标签，再勾选国家会产生前导逗号</td></tr>
+</table></div></details></div>
+<div class="pg" id="pg-b">
+<h2>總覽</h2><p class="note">範圍：OKF 專案標題帶 [BE] 的子任務，修復版本 20261008～20261223（共 12 個版本），共 145 張。</p>
+<div class="wrap"><table><tr><th style="width:150px">為什麼從 1008 版起算</th><td>1. 規格書上次全掃後台、把後台畫面對齊，是 10/13（二）的 V5.06。<br>2. 之後的 V5.07（11/4）、V5.08（11/6）只做導出報表規則，沒有再掃後台，11/6 後專案停工。<br>3. JIRA 沒有「哪天上測試站」的欄位，只能用每週四的修復版本切。10/13 夾在 1008 版（10/8）與 1015 版（10/15）中間。<br>4. 1008 版的 11 張後台單，JIRA 解決日期都是 10/13，跟上次掃後台同一天，無法確定當時規格書已經跟到，所以往前多抓一週，從 1008 版起算。</td></tr><tr><th>抓到哪裡</th><td>到 1223 版為止。PM 指定以 12/23 的 JIRA 單當作目前後台畫面對應的最後版本。</td></tr></table></div>
+<div class="kpis"><div class="kpi"><b>145</b><span>後台單總數</span></div><div class="kpi"><b>40</b><span>第一區　動到後台畫面（非活動）</span></div><div class="kpi"><b>55</b><span>第二區　活動類（期 8）</span></div><div class="kpi"><b>50</b><span>第三區　沒有後台畫面或無關</span></div></div>
+<p class="note">位置、期別、要確認的事都是依單子內文初判，要等實際掃後台才能定。單內只寫「見原型」的 20 張，已用瀏覽器打開原型讀完並補進表格。</p>
+<h2>會動到規格書結構的幾件事</h2><ol class="hl">
+<li><b>舊「充值配置」選單整個隱藏</b>，「支付層級配置」搬到「充值配置(新)」底下（<a href="https://okbetokbet.atlassian.net/browse/OKF-2815" target="_blank" rel="noopener">OKF-2815</a>，1203 版）。規格書卡 274、276～278 的路徑還在舊選單。</li>
+<li><b>「在線支付商戶配置（新）」「在線提款商戶配置（新）」合併成「在線商戶配置（新）」</b>兩個 TAB，並新增「預約維護」欄（<a href="https://okbetokbet.atlassian.net/browse/OKF-2270" target="_blank" rel="noopener">OKF-2270</a>、<a href="https://okbetokbet.atlassian.net/browse/OKF-2456" target="_blank" rel="noopener">OKF-2456</a>，1029 版）。規格書目前是兩頁共 10 張卡。</li>
+<li><b>「在線支付展示配置（新）」新增「充值展示配置（新）」頁籤</b>，銀行字典表新增「充值银行分类」TAB（<a href="https://okbetokbet.atlassian.net/browse/OKF-2634" target="_blank" rel="noopener">OKF-2634</a>，1203 版）。規格書沒有這個頁籤。</li>
+<li><b>「用戶管理 > VIP特權」整頁搬到「活動配置(新) > VIP配置」</b>，活動列表、派獎審核舊入口下架，任務中心管理也搬家（<a href="https://okbetokbet.atlassian.net/browse/OKF-2964" target="_blank" rel="noopener">OKF-2964</a>，1223 版，產品驗收中）。期 7 全部 19 張卡與期 8 三頁的路徑都受影響。</li>
+<li><b>規格書沒有的新頁與新彈窗</b>：用戶管理 > NDRP审核（<a href="https://okbetokbet.atlassian.net/browse/OKF-2873" target="_blank" rel="noopener">OKF-2873</a>）、邀請碼統計報表（<a href="https://okbetokbet.atlassian.net/browse/OKF-2889" target="_blank" rel="noopener">OKF-2889</a>）、數據報表 > maya余额统计报表（<a href="https://okbetokbet.atlassian.net/browse/OKF-2687" target="_blank" rel="noopener">OKF-2687</a>）、會員列表操作欄的「资金明细（新）」彈窗（<a href="https://okbetokbet.atlassian.net/browse/OKF-2410" target="_blank" rel="noopener">OKF-2410</a>）。</li>
+<li><b>賽事管理操作欄多了「添加tips」</b>（<a href="https://okbetokbet.atlassian.net/browse/OKF-2391" target="_blank" rel="noopener">OKF-2391</a>，1015 版），卡 217 寫的是不顯示「操作」欄。</li>
+<li><b>選單隱藏與搬家</b>（<a href="https://okbetokbet.atlassian.net/browse/OKF-2929" target="_blank" rel="noopener">OKF-2929</a>，1223 版，產品驗收中）：「复活节砸蛋管理」「五一挖金」「抽奖活动管理」隱藏，「兑换码」搬到「活动配置(新)」。規格書卡 464～467 所在選單被隱藏，卡 468～477 路徑要換。</li></ol>
+<h2>第一區　動到後台畫面（非活動），掃後台時重點看</h2><div class="wrap"><table><tr><th>初判期別</th><th>版本</th><th>單號</th><th>後台位置</th><th>改了什麼</th><th>掃後台時要確認</th></tr>
+<tr><td class="k"><span class="tag ph">期 1</span></td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2398" target="_blank" rel="noopener">OKF-2398</a></td><td>系統管理 &gt; 系統參數管理 &gt; KYC配置</td><td>新增「Ekyc证件识别功能访问次数限制」</td><td>系統參數新項目落在通用設定還是國家設定</td></tr>
+<tr><td class="k"><span class="tag ph">期 1</span></td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2481" target="_blank" rel="noopener">OKF-2481</a></td><td>系統管理 &gt; 系統參數管理 &gt; 系統相關配置</td><td>新增「主題設置」</td><td>系統參數新項目落在通用設定還是國家設定</td></tr>
+<tr><td class="k"><span class="tag ph">期 1</span></td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2494" target="_blank" rel="noopener">OKF-2494</a></td><td>系統參數管理（管理後台、控制後台）</td><td>敏感參數脫敏顯示</td><td>只是顯示方式，預計不用動</td></tr>
+<tr><td class="k"><span class="tag ph">期 1</span></td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2543" target="_blank" rel="noopener">OKF-2543</a></td><td>系統管理 &gt; 系統參數管理 &gt; 系統相關配置</td><td>興趣開關下方新增排序設置（slot、casino、perya、sports，數字越大越前面）</td><td>系統參數新項目落在通用設定還是國家設定（前台排序要不要分國家）</td></tr>
+<tr><td class="k"><span class="tag ph">期 1</span></td><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2614" target="_blank" rel="noopener">OKF-2614</a></td><td>系統管理 &gt; 系統參數管理 &gt; 注册登陆</td><td>過期時間參數配置新增「会员OTP缓存过期时间」</td><td>系統參數新項目落在通用設定還是國家設定</td></tr>
+<tr><td class="k"><span class="tag ph">期 1</span></td><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2668" target="_blank" rel="noopener">OKF-2668</a></td><td>系統管理 &gt; 系統參數管理 &gt; 注册登陆</td><td>新增「登入時是否查詢 NDRP」開關</td><td>系統參數新項目落在通用設定還是國家設定</td></tr>
+<tr><td class="k"><span class="tag ph">期 1</span></td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2758" target="_blank" rel="noopener">OKF-2758</a></td><td>系統管理 &gt; 系統參數管理 &gt; 系統相關配置</td><td>主題設置新增聖誕節主題</td><td>只是多一個選項</td></tr>
+<tr><td class="k"><span class="tag ph">期 1／期 3</span></td><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2882" target="_blank" rel="noopener">OKF-2882</a></td><td>用戶管理 &gt; 投注站</td><td>新增投注站、投注站詳情（查看／編輯）最後新增「前台显示」</td><td>卡 004（新增頁）、010（詳情）的後台畫面要補這一項；本身不分國家幣種</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2408" target="_blank" rel="noopener">OKF-2408</a></td><td>財務管理 &gt; 資金明細(新)</td><td>搜尋欄「交易明細」改為可多選</td><td>卡 092～094 的搜尋欄排列句與後台畫面</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2327" target="_blank" rel="noopener">OKF-2327</a></td><td>充值配置(新) 各頁</td><td>充值提款匹配邏輯優化（OKF-2074）提款側</td><td>10/12 已依項次 73 寫進規格書（卡 593～624），這次只核對後台有沒有再變</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2328" target="_blank" rel="noopener">OKF-2328</a></td><td>充值配置(新) 各頁</td><td>充值提款匹配邏輯優化（OKF-2074）充值側</td><td>10/12 已依項次 73 寫進規格書（卡 593～624），這次只核對後台有沒有再變</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2270" target="_blank" rel="noopener">OKF-2270</a><br><a href="https://okbetokbet.atlassian.net/browse/OKF-2456" target="_blank" rel="noopener">OKF-2456</a></td><td>充值配置(新) &gt; 在線商戶配置（新）</td><td>「在線支付商戶配置」與「在線提款商戶配置」合併成一頁，分「充值商戶」「提款商戶」兩個 TAB；列表狀態欄後新增「預約維護」欄</td><td>規格書目前是兩頁（卡 597～602、617～620），頁名、路徑、後台畫面都要對；預約維護欄是否影響國家／幣種欄的位置句</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2413" target="_blank" rel="noopener">OKF-2413</a></td><td>充值配置(新) &gt; 在線支付展示配置（新）</td><td>充值入口可設置「兌換碼」入口</td><td>入口設定是否跟著國家＋幣種走</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2730" target="_blank" rel="noopener">OKF-2730</a></td><td>充值配置(新) &gt; 在線商戶配置（新）</td><td>停用的商戶整列背景反紅</td><td>只是樣式，預計不用動規格書</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2824" target="_blank" rel="noopener">OKF-2824</a></td><td>財務管理 &gt; 資金明細</td><td>交易項目新增「三方賽事報名／取消報名／獎勵」</td><td>只是下拉多選項，預計不用動規格書</td></tr>
+<tr><td class="k"><span class="tag ph">期 2</span></td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2634" target="_blank" rel="noopener">OKF-2634</a></td><td>充值配置(新) &gt; 在線支付展示配置（新）、在線商戶配置（新）、銀行字典表</td><td>新增「充值展示配置（新）」頁籤（入口＋子渠道由營運自建）；充值商戶 TAB 新增「充值方式」欄；銀行字典表新增「充值银行分类」TAB</td><td>新頁籤是否要國家＋幣種（搜尋欄、列表、新增入口／子渠道彈窗）；卡 603～612 的鄰欄；銀行字典先前定為不綁國家幣種，新 TAB 是否沿用</td></tr>
+<tr><td class="k"><span class="tag ph">期 2／期 3</span></td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2815" target="_blank" rel="noopener">OKF-2815</a></td><td>一級選單「充值配置」「充值配置(新)」</td><td>舊「充值配置」選單整個隱藏，只留「充值配置(新)」；「支付層級配置」移到「充值配置(新)」的銀行字典下方</td><td>規格書卡 274、276～278 的位置還寫「充值配置 &gt; 支付層級配置」，路徑與後台畫面要跟著換</td></tr>
+<tr><td class="k"><span class="tag ph">期 3</span></td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2410" target="_blank" rel="noopener">OKF-2410</a></td><td>用戶管理 &gt; 會員 列表操作欄</td><td>操作欄「资金明细」後面新增「资金明细（新）」，點擊開彈窗並把帳號帶入資金明細（新）的表單</td><td>規格書沒有這個彈窗。資金明細(新) 頁本身有卡 092～094，彈窗版的搜尋欄與列表要不要比照寫；會員列表後台畫面操作欄要補</td></tr>
+<tr><td class="k"><span class="tag ph">期 3</span></td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2501" target="_blank" rel="noopener">OKF-2501</a></td><td>系統管理 &gt; 權限管理；用戶管理 &gt; 會員 列表</td><td>「查看會員列表」底下新增 8 個欄位子權限，沒勾的欄位不顯示</td><td>國家／幣種那一行歸在哪個子權限；掃的時候帳號權限要全開</td></tr>
+<tr><td class="k"><span class="tag ph">期 3</span></td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2551" target="_blank" rel="noopener">OKF-2551</a></td><td>系統管理 &gt; 權限管理；用戶管理 &gt; 會員 搜尋欄</td><td>會員搜尋條件改為 27 個獨立權限</td><td>國家、幣種、所有總代/投注站 這幾個下拉各自對應哪個權限（卡 037、639）</td></tr>
+<tr><td class="k"><span class="tag ph">期 3</span></td><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2666" target="_blank" rel="noopener">OKF-2666</a></td><td>用戶管理 &gt; 會員</td><td>保留「最後登入時間」，另加「最後活躍時間」</td><td>會員列表是否多一欄，影響卡 039～043 的後台畫面</td></tr>
+<tr><td class="k"><span class="tag ph">期 3</span></td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2873" target="_blank" rel="noopener">OKF-2873</a></td><td>用戶管理 &gt; NDRP审核（新頁，4 個頁籤）</td><td>新頁：NDRP审核、NDRP审核历史、NDRP类别配置、NDRP审核统计；列表有「會員信息」「余额／存提款」欄</td><td>規格書沒有這頁。列表的會員信息與金額欄要不要帶國家＋幣種、搜尋欄要不要國家／幣種下拉</td></tr>
+<tr><td class="k"><span class="tag ph">期 3</span></td><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2891" target="_blank" rel="noopener">OKF-2891</a></td><td>用戶管理 &gt; 會員</td><td>會員狀態新增「NDRP提款」</td><td>只是狀態多一個選項，預計不用動規格書</td></tr>
+<tr><td class="k"><span class="tag ph">期 3</span></td><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2915" target="_blank" rel="noopener">OKF-2915</a></td><td>用戶管理 &gt; 會員 列表操作欄</td><td>操作欄新增「NDRP校驗」</td><td>卡 039～043 的後台畫面操作欄</td></tr>
+<tr><td class="k"><span class="tag ph">期 3／期 1</span></td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2430" target="_blank" rel="noopener">OKF-2430</a></td><td>用戶管理 &gt; 會員 &gt; 編輯用戶彈窗；系統參數管理 &gt; 注册登陆</td><td>編輯用戶彈窗新增「Telegram授权登陆」；系統參數新增開關</td><td>卡 645 的鄰欄與後台畫面；系統參數新項目落在通用設定還是國家設定</td></tr>
+<tr><td class="k"><span class="tag ph">期 4 三方</span></td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2772" target="_blank" rel="noopener">OKF-2772</a></td><td>遊戲管理 &gt; 新遊戲入口設置 &gt; 遊戲字典、遊戲管理配置</td><td>列表與添加／編輯彈窗新增「杀率」</td><td>卡 236～243 的鄰欄與後台畫面；杀率依遊戲設定、不分國家幣種</td></tr>
+<tr><td class="k"><span class="tag ph">期 4 體育</span></td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2391" target="_blank" rel="noopener">OKF-2391</a></td><td>遊戲管理 &gt; 賽事管理</td><td>賽事管理加上 Tips（操作欄「添加tips」）</td><td>卡 217 寫列表不顯示「操作」欄，但後台操作欄現在有「添加tips」，卡文與後台畫面要修（QA 的 OKB-5516 已因此判非 Bug）</td></tr>
+<tr><td class="k"><span class="tag ph">期 4 體育</span></td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-3040" target="_blank" rel="noopener">OKF-3040</a> <span class="tag hold">待上线</span></td><td>遊戲管理 &gt; 投注紀錄</td><td>列表「订单号」右側新增「三方订单号」（單子狀態：待上線）</td><td>卡 208～214 的後台畫面要補欄位</td></tr>
+<tr><td class="k"><span class="tag ph">期 5</span></td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2412" target="_blank" rel="noopener">OKF-2412</a></td><td>數據報表 &gt; 存取款统计（存款統計、取款統計）</td><td>搜尋欄新增「設備」篩選</td><td>卡 185～188 的搜尋欄排列句與後台畫面</td></tr>
+<tr><td class="k"><span class="tag ph">期 5</span></td><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2539" target="_blank" rel="noopener">OKF-2539</a></td><td>數據報表 &gt; 投注站统计</td><td>搜尋欄新增「投注站」下拉（全部／內部／外部）；新增「總計」</td><td>卡 178～179 的搜尋欄與後台畫面；總計列在導出報表規則已有處理</td></tr>
+<tr><td class="k"><span class="tag ph">期 5</span></td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2687" target="_blank" rel="noopener">OKF-2687</a></td><td>數據報表 &gt; maya余额统计报表（新頁）</td><td>每小時查一次 Maya 餘額；列表為日期 × 每小時的「金额」「回调时间」，搜尋條件只有日期</td><td>規格書沒有這頁。Maya 餘額是單一法幣、沒有國家幣種維度，要不要標示幣種</td></tr>
+<tr><td class="k"><span class="tag ph">期 5</span></td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2889" target="_blank" rel="noopener">OKF-2889</a></td><td>代理邀請碼列表；數據報表 &gt; 邀請碼統計報表</td><td>邀請碼列表改為每個邀請碼每天一列，新增「點擊次數」「統計時間」；數據報表新增邀請碼統計報表</td><td>規格書沒有這頁。沒有金額欄，要不要國家／幣種篩選</td></tr>
+<tr><td class="k"><span class="tag ph">期 5／期 8</span></td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2929" target="_blank" rel="noopener">OKF-2929</a> <span class="tag hold">产品验收</span></td><td>全後台選單</td><td>代理報表、投注站報表等的「宾果游戏报告」分頁移除；選單移除「宾果彩票结果」「宾果投注」；隱藏「okfun游戏设置」「Lazada短信记录」「短信供应商日报表」；隱藏「抽奖活动管理」「复活节砸蛋管理」「五一挖金」；「兑换码」搬到「活动配置(新)」（單子狀態：產品驗收）</td><td>規格書的復活節砸蛋管理（卡 464、465）、五一挖金（卡 466、467）兩個選單被隱藏；兌換碼（卡 468～477）路徑要換到活動配置(新)；賓果本來就不做</td></tr>
+<tr><td class="k"><span class="tag ph">期 7／期 8</span></td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2725" target="_blank" rel="noopener">OKF-2725</a></td><td>用戶管理 &gt; VIP特權 &gt; 成長值紀錄；積分商城 &gt; 用戶積分紀錄</td><td>成長值紀錄新增「成长值增加」「成长值减少」統計；用戶積分紀錄新增「积分收入」「积分支出」統計，查單一帳號時才顯示數字</td><td>成長值紀錄分頁（期 7）的後台畫面要補；成長值與積分不是金額，預計不用加幣種</td></tr>
+<tr><td class="k"><span class="tag ph">期 7／期 8</span></td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2964" target="_blank" rel="noopener">OKF-2964</a> <span class="tag hold">产品验收</span></td><td>活動配置(新) &gt; VIP配置（新選單，6 個頁籤）</td><td>「用戶管理 &gt; VIP特權」整頁搬到「活動配置(新) &gt; VIP配置」；活動列表的 VIP 活動改成「VIP奖励配置」、派獎審核改成「VIP奖励审核」；舊入口（用戶管理 &gt; VIP特權、活動配置 &gt; 活動列表、活動配置 &gt; 派獎審核）下架；任務中心管理搬到活動配置(新)（單子狀態：產品驗收）</td><td>期 7 全部卡（047～064、576）的位置路徑；期 8 活動列表（307～310）、派獎審核（315～317）、任務中心管理（389～400）的路徑與是否還存在</td></tr>
+<tr><td class="k"><span class="tag nb">預計不動</span></td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2463" target="_blank" rel="noopener">OKF-2463</a></td><td>第三方對局查詢、會員報表（第三方遊戲報表、遊戲維度）、三方游戏报表(新)、遊戲字典、遊戲管理配置</td><td>「遊戲平台」下拉的選項加註單一錢包或轉帳錢包</td><td>只是選項文字，不用動規格書</td></tr>
+<tr><td class="k"><span class="tag nb">預計不動</span></td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2927" target="_blank" rel="noopener">OKF-2927</a> <span class="tag hold">产品验收</span></td><td>用戶管理 &gt; 會員 &gt; 批量更新用戶資訊</td><td>狀態欄選項由「正常」「冻结」補齊為全部會員狀態</td><td>只是多選項，不用動規格書</td></tr>
+<tr><td class="k"><span class="tag nb">預計不動</span></td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2956" target="_blank" rel="noopener">OKF-2956</a> <span class="tag hold">待上线</span></td><td>日誌管理 &gt; 操作日志（新）</td><td>新頁，只記會員狀態與會員信息的變更；欄位為操作人ID、操作人账号、会员账号、操作类型、操作时间、操作IP、详情（單子狀態：待上線）</td><td>沒有金額也沒有國家幣種相關內容，不用動規格書</td></tr>
+<tr><td class="k"><span class="tag nb">不做</span></td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2822" target="_blank" rel="noopener">OKF-2822</a></td><td>遊戲管理 &gt; 聯賽管理</td><td>新增「收藏人數」欄與收藏名單彈窗</td><td>項次 71 已定聯賽管理不做國家＋幣種，不用動</td></tr>
+</table></div>
+<h2>第二區　活動類（期 8），只列位置，做期 8 時再看</h2><div class="wrap"><table><tr><th>後台位置</th><th>版本</th><th>單號</th><th>新頁或改既有</th><th>單子標題</th></tr>
+<tr><td>專項活動 &gt; 每日存款活动</td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2350" target="_blank" rel="noopener">OKF-2350</a></td><td>新頁</td><td class="sm">OKBet_每日存款活动</td></tr>
+<tr><td>專項活動 &gt; 每日存款活动</td><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2550" target="_blank" rel="noopener">OKF-2550</a></td><td>改既有（新增代理線選擇）</td><td class="sm">OKBet_每日存款活动2.0</td></tr>
+<tr><td>專項活動 &gt; 每日存款活动</td><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2943" target="_blank" rel="noopener">OKF-2943</a></td><td>改既有（信息通知）</td><td class="sm">OKBet_每日存款4.0</td></tr>
+<tr><td>專項活動 &gt; 每日存款活动</td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2948" target="_blank" rel="noopener">OKF-2948</a></td><td>改既有（參與條件 4 項）</td><td class="sm">OKBet_每日存款4.0（P1)</td></tr>
+<tr><td>專項活動 &gt; 新客每日存款活动</td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2874" target="_blank" rel="noopener">OKF-2874</a></td><td>新頁</td><td class="sm">okbet_新客每日存款活動</td></tr>
+<tr><td>專項活動 &gt; okbet排行榜、遊戲挑戰賽</td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2747" target="_blank" rel="noopener">OKF-2747</a></td><td>改既有（金額輸入框加千分位）</td><td class="sm">专项活动输入优化</td></tr>
+<tr><td>專項活動 &gt; okbet排行榜、遊戲挑戰賽、每日存款活动</td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2749" target="_blank" rel="noopener">OKF-2749</a></td><td>改既有（操作欄新增「复制」）</td><td class="sm">专项活动复制功能</td></tr>
+<tr><td>專項活動 &gt; 指定召回活动</td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2721" target="_blank" rel="noopener">OKF-2721</a></td><td>改既有（獎勵配置改表格、新增指定會員表查詢）</td><td class="sm">指定召回活动列表优化</td></tr>
+<tr><td>專項活動 &gt; 指定召回活动</td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2896" target="_blank" rel="noopener">OKF-2896</a></td><td>改既有（改成固定五檔活動列表）</td><td class="sm">okbet_指定召回活動優化</td></tr>
+<tr><td>新消費活動</td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2987" target="_blank" rel="noopener">OKF-2987</a></td><td>改既有（新增參與條件）</td><td class="sm">新消费活动 VIP额外游戏返水首页浮窗(活动参与条件配置)</td></tr>
+<tr><td>盈利活動</td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2988" target="_blank" rel="noopener">OKF-2988</a></td><td>改既有（編輯頁與列表新增參與條件）</td><td class="sm">盈利活动 + 活动列表(活动参与条件配置)</td></tr>
+<tr><td>老用戶回歸活動</td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2992" target="_blank" rel="noopener">OKF-2992</a></td><td>改既有（新增參與條件）</td><td class="sm">老用户回归活动(新增参与条件)</td></tr>
+<tr><td>登录有礼活动</td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2752" target="_blank" rel="noopener">OKF-2752</a></td><td>新活動</td><td class="sm">OKBet登录有礼活动</td></tr>
+<tr><td>註冊送禮活動</td><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2605" target="_blank" rel="noopener">OKF-2605</a></td><td>改既有（獎勵類型增加）</td><td class="sm">注册送礼活动调整</td></tr>
+<tr><td>KYC 活動</td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2779" target="_blank" rel="noopener">OKF-2779</a></td><td>改既有（改為活動列表、可同時多個活動；新增活動可設活動名稱、六種獎勵類型、代理線）</td><td class="sm">KYC活动优化</td></tr>
+<tr><td>活動配置(新) &gt; 節慶特別活動</td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2647" target="_blank" rel="noopener">OKF-2647</a></td><td>新模板</td><td class="sm">新增圣诞节特别活动</td></tr>
+<tr><td>活動配置(新) &gt; 節慶特別活動</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2858" target="_blank" rel="noopener">OKF-2858</a> <span class="tag hold">产品验收</span></td><td>改既有（功能復原）</td><td class="sm">节庆活动功能复原</td></tr>
+<tr><td>活動配置(新) &gt; 每日挑戰活動</td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2838" target="_blank" rel="noopener">OKF-2838</a></td><td>新模板</td><td class="sm">新增每日挑战活动</td></tr>
+<tr><td>活動配置(新) &gt; 每日挑戰活動</td><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2933" target="_blank" rel="noopener">OKF-2933</a></td><td>改既有（站內信）</td><td class="sm">每日挑战赛活动加入奖励发放站内信</td></tr>
+<tr><td>活動配置(新) &gt; 体育活动</td><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2833" target="_blank" rel="noopener">OKF-2833</a></td><td>新模板</td><td class="sm">okbet_體育活動</td></tr>
+<tr><td>活動配置(新) &gt; 体育活动；專項活動 &gt; 新客每日存款活动</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-3009" target="_blank" rel="noopener">OKF-3009</a> <span class="tag hold">产品验收</span></td><td>改既有（加入新版獎勵頁）</td><td class="sm">okbet_體育活動、新客活動加入獎勵中心改版</td></tr>
+<tr><td>活動配置(新) &gt; 活動報表</td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2500" target="_blank" rel="noopener">OKF-2500</a></td><td>改既有（時間篩選預設當天、新增「申请领取时间」篩選）</td><td class="sm">OKBet_活動配置（新）優化</td></tr>
+<tr><td>活動配置(新) &gt; 智能推播</td><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2556" target="_blank" rel="noopener">OKF-2556</a></td><td>改既有（觸發條件新增「充值」）</td><td class="sm">智能推播新增「充值」触发条件</td></tr>
+<tr><td>公告管理 &gt; 消息推送 &gt; 自定義消息</td><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2555" target="_blank" rel="noopener">OKF-2555</a></td><td>改既有（APP 推送新增「跳转配置」：原生頁面／H5 頁面）</td><td class="sm">APP推送跳转配置</td></tr>
+<tr><td>任務中心管理</td><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2477" target="_blank" rel="noopener">OKF-2477</a></td><td>改既有（任務組、券類獎勵、名額上限、參與對象）</td><td class="sm">OKBet_任務中心改版</td></tr>
+<tr><td>任務中心管理 &gt; 任務設置 &gt; 新增任務</td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2745" target="_blank" rel="noopener">OKF-2745</a></td><td>改既有（打碼量限定遊戲標示錢包類型）</td><td class="sm">任务中心优化</td></tr>
+<tr><td>任務中心管理 &gt; 新增任務</td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2828" target="_blank" rel="noopener">OKF-2828</a></td><td>改既有（Passcode 引導文案）</td><td class="sm">OKBet_Passcode 弹窗新增引导文案</td></tr>
+<tr><td>活動圖素材管理（獎勵頁）</td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2716" target="_blank" rel="noopener">OKF-2716</a></td><td>改既有（獎勵頁配置欄位）</td><td class="sm">OKBet_獎勵中心改版</td></tr>
+<tr><td>活動圖素材管理 &gt; 大精选</td><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2849" target="_blank" rel="noopener">OKF-2849</a></td><td>新頁籤</td><td class="sm">OKBet_獎勵中心改版(大精選）</td></tr>
+<tr><td>活動圖素材管理 &gt; 獎勵頁列表、大精选</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2996" target="_blank" rel="noopener">OKF-2996</a> <span class="tag hold">产品验收</span></td><td>改既有（新增參與條件）</td><td class="sm">活动图素材管理-奖励页列表（新增参与条件）</td></tr>
+<tr><td>活動圖素材管理 &gt; 彈窗活動</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2998" target="_blank" rel="noopener">OKF-2998</a> <span class="tag hold">产品验收</span></td><td>改既有（新增參與條件，併入原彈窗條件）</td><td class="sm">活动图素材管理-弹窗活动-首页弹窗(新增参与条件)</td></tr>
+<tr><td>活動圖素材管理 &gt; 廣告位</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-3000" target="_blank" rel="noopener">OKF-3000</a> <span class="tag hold">产品验收</span></td><td>改既有（新增參與條件）</td><td class="sm">广告位(新增参与条件)</td></tr>
+<tr><td>輪播圖素材管理 &gt; 新版首页轮播图（新）V2</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2994" target="_blank" rel="noopener">OKF-2994</a> <span class="tag hold">产品验收</span></td><td>改既有（新增參與條件）</td><td class="sm">新版首页轮播图（新）V2(新增参与条件)</td></tr>
+<tr><td>活動配置 &gt; 輪播圖素材管理（各分頁）</td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2381" target="_blank" rel="noopener">OKF-2381</a></td><td>改既有（操作欄新增「显示／隐藏」；Jackpot轮播、Jackpot轮播V2 新增「开启／关闭」）</td><td class="sm">“轮播图管理”优化</td></tr>
+<tr><td>Okbet 排行榜</td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2425" target="_blank" rel="noopener">OKF-2425</a></td><td>改既有（前端顯示遊戲選擇）</td><td class="sm">OKBet排行榜活动“前端显示游戏”选择调整</td></tr>
+<tr><td>Okbet 排行榜</td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2739" target="_blank" rel="noopener">OKF-2739</a></td><td>改既有（獎勵領取方式）</td><td class="sm">Okbet排行榜奖励领取方式优化</td></tr>
+<tr><td>Okbet 排行榜</td><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2741" target="_blank" rel="noopener">OKF-2741</a></td><td>改既有（已選數量展示）</td><td class="sm">Okbet排行榜推荐/参与游戏已选数量展示</td></tr>
+<tr><td>Okbet 排行榜 &gt; 入口设置</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-3007" target="_blank" rel="noopener">OKF-3007</a> <span class="tag hold">产品验收</span></td><td>新頁籤</td><td class="sm">OKBet_排行榜新增「入口设置」页签</td></tr>
+<tr><td>Bet Station 活動模組</td><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2524" target="_blank" rel="noopener">OKF-2524</a></td><td>新模組（複製百家樂聯賽模組）</td><td class="sm">Betting Station落地页</td></tr>
+<tr><td>X-BOMB 聯名活動</td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2451" target="_blank" rel="noopener">OKF-2451</a></td><td>改既有</td><td class="sm">X-BOMB联名活动优化</td></tr>
+<tr><td>X-BOMB 聯名活動</td><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2496" target="_blank" rel="noopener">OKF-2496</a></td><td>改既有</td><td class="sm">X-BOMB联名活动优化2.0</td></tr>
+<tr><td>XBomb Fiesta 活動</td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2435" target="_blank" rel="noopener">OKF-2435</a></td><td>改既有（獎勵新增 golden draw ticket 與優惠券，活動報表獎勵類型同步）</td><td class="sm">“XBomb Fiesta”活动优化</td></tr>
+<tr><td>聯名活動</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2962" target="_blank" rel="noopener">OKF-2962</a> <span class="tag hold">产品验收</span></td><td>改既有（移除「適用遊戲範圍」）</td><td class="sm">联名活动「适用游戏范围」调整</td></tr>
+<tr><td>聖誕節線下活動</td><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2680" target="_blank" rel="noopener">OKF-2680</a></td><td>新活動</td><td class="sm">圣诞节线下活动</td></tr>
+<tr><td>存款獎勵和挑戰賽活動</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2957" target="_blank" rel="noopener">OKF-2957</a> <span class="tag hold">产品验收</span></td><td>改既有</td><td class="sm">存款奖励和挑战赛活动内容调整</td></tr>
+<tr><td>大獎池活動</td><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2902" target="_blank" rel="noopener">OKF-2902</a> <span class="tag hold">测试中</span></td><td>改既有（暫停開獎，單子狀態：測試中）</td><td class="sm">大奖池活动2027暂停开奖</td></tr>
+<tr><td>兌換碼 &gt; 兌換碼</td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2396" target="_blank" rel="noopener">OKF-2396</a></td><td>改規則，畫面不變</td><td class="sm">兑换码活动——取消免费投注兑换限制</td></tr>
+<tr><td>積分商城 &gt; 優惠券管理、發券審核、報表</td><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2531" target="_blank" rel="noopener">OKF-2531</a></td><td>改既有（新增體育投注券）</td><td class="sm">新增体育免费投注券</td></tr>
+<tr><td>積分商城 &gt; 發券審核</td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2379" target="_blank" rel="noopener">OKF-2379</a></td><td>改既有（每列新增複選框，搜尋欄新增批量「通过」「拒绝」）</td><td class="sm">“积分商城-发券审核”优化</td></tr>
+<tr><td>積分商城 &gt; 免費旋轉管理 &gt; 贈送免費轉彈窗</td><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2404" target="_blank" rel="noopener">OKF-2404</a></td><td>改既有（選擇免費轉支援搜尋）</td><td class="sm">赠送免费转优化</td></tr>
+<tr><td>積分商城 &gt; 用戶積分紀錄</td><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2406" target="_blank" rel="noopener">OKF-2406</a></td><td>改既有（每頁筆數控件）</td><td class="sm">“用户积分记录”优化</td></tr>
+<tr><td>積分商城 &gt; 商品（選擇免費旋轉、免費投注、優惠券、道具卡）</td><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2651" target="_blank" rel="noopener">OKF-2651</a></td><td>改既有（選擇時支援搜尋）</td><td class="sm">“积分商城”搜索优化</td></tr>
+<tr><td>積分商城 &gt; 商品管理</td><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2743" target="_blank" rel="noopener">OKF-2743</a></td><td>改既有（列表新增 ID 欄、可用 ID 搜尋）</td><td class="sm">商品管理优化</td></tr>
+<tr><td>積分商城 &gt; 盲盒</td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2692" target="_blank" rel="noopener">OKF-2692</a></td><td>改既有（獎品數、10 連抽折扣）</td><td class="sm">盲盒2.0优化</td></tr>
+<tr><td>積分商城 &gt; 商品類別管理等</td><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2788" target="_blank" rel="noopener">OKF-2788</a></td><td>改既有（改版）</td><td class="sm">OKBet_積分商城改版</td></tr>
+</table></div>
+<details><summary>第三區　沒有後台畫面，或與多幣種無關（50 張）</summary><div class="wrap"><table><tr><th>版本</th><th>單號</th><th>歸類原因</th><th>單子標題</th></tr>
+<tr><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2121" target="_blank" rel="noopener">OKF-2121</a></td><td>後端架構（機敏資料拆服務）</td><td class="sm">用戶機敏資料拆成獨立服務, 主服務與用戶機敏資料服務透過api傳輸資料</td></tr>
+<tr><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2421" target="_blank" rel="noopener">OKF-2421</a></td><td>登入 token 續約邏輯</td><td class="sm">会员/管理员在线token续约逻辑调整</td></tr>
+<tr><td class="k">1008</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2441" target="_blank" rel="noopener">OKF-2441</a></td><td>後台密碼規則（登入）</td><td class="sm">后台密码规则调整</td></tr>
+<tr><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1621" target="_blank" rel="noopener">OKF-1621</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（BNG）</td></tr>
+<tr><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2389" target="_blank" rel="noopener">OKF-2389</a></td><td>ACEWIN 分享接口</td><td class="sm">ACEWIN 一键分享调整</td></tr>
+<tr><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2423" target="_blank" rel="noopener">OKF-2423</a></td><td>Google 驗證碼保存方式</td><td class="sm">控制中心/平台後台/代理後台帳號的google驗證碼資安優化</td></tr>
+<tr><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2439" target="_blank" rel="noopener">OKF-2439</a></td><td>登錄日誌 IP 地理位置格式</td><td class="sm">後台登入日誌的ip地理位置格式優化</td></tr>
+<tr><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2458" target="_blank" rel="noopener">OKF-2458</a></td><td>API 電話隱碼</td><td class="sm">後端api 回傳電話號碼做隱碼</td></tr>
+<tr><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2486" target="_blank" rel="noopener">OKF-2486</a></td><td>埋點</td><td class="sm">三方埋点工具Quick tracking串接(第二期)</td></tr>
+<tr><td class="k">1015</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2489" target="_blank" rel="noopener">OKF-2489</a></td><td>Facebook 登入 ID</td><td class="sm">Facebook授权登陆更换ID</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1620" target="_blank" rel="noopener">OKF-1620</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（AdventPlay）</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1622" target="_blank" rel="noopener">OKF-1622</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（CQ9）</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1631" target="_blank" rel="noopener">OKF-1631</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（Playstar）</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1632" target="_blank" rel="noopener">OKF-1632</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（Playtech）</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1634" target="_blank" rel="noopener">OKF-1634</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（Rich88）</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1636" target="_blank" rel="noopener">OKF-1636</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（TPG）</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1640" target="_blank" rel="noopener">OKF-1640</a></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（YGR）</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2301" target="_blank" rel="noopener">OKF-2301</a></td><td>沙巴數據源</td><td class="sm">接入沙巴體育官方數據源-二期</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2443" target="_blank" rel="noopener">OKF-2443</a></td><td>三方支付接入</td><td class="sm">接入三方支付Pisopay</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2529" target="_blank" rel="noopener">OKF-2529</a></td><td>三方支付接入</td><td class="sm">Peppermint Bizmoto CICO 接入</td></tr>
+<tr><td class="k">1022</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2537" target="_blank" rel="noopener">OKF-2537</a></td><td>WOWGames 出款參數</td><td class="sm">V5Pay提款参数需加入用户的真实姓名</td></tr>
+<tr><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2511" target="_blank" rel="noopener">OKF-2511</a></td><td>圖片上傳接口</td><td class="sm">前後台圖片上傳接口優化</td></tr>
+<tr><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2525" target="_blank" rel="noopener">OKF-2525</a></td><td>eKYC 資料</td><td class="sm">ekyc资料拉取资料调整</td></tr>
+<tr><td class="k">1029</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2579" target="_blank" rel="noopener">OKF-2579</a></td><td>聯賽排序規則</td><td class="sm">联赛排序规则调整</td></tr>
+<tr><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2563" target="_blank" rel="noopener">OKF-2563</a></td><td>eKYC 欄位映射</td><td class="sm">【实名认证】ZOLOZ 多证件 OCR 字段与后台既有字段映射适配</td></tr>
+<tr><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2574" target="_blank" rel="noopener">OKF-2574</a></td><td>三方登入 OTP</td><td class="sm">授权三方登录需先进行手机OTP验证</td></tr>
+<tr><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2583" target="_blank" rel="noopener">OKF-2583</a></td><td>KYC 流程</td><td class="sm">KYC流程调整</td></tr>
+<tr><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2623" target="_blank" rel="noopener">OKF-2623</a></td><td>沙巴數據源驗收</td><td class="sm">沙巴数据源验收-足球</td></tr>
+<tr><td class="k">1105</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2625" target="_blank" rel="noopener">OKF-2625</a></td><td>沙巴數據源驗收</td><td class="sm">沙巴数据源验收-排球</td></tr>
+<tr><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2516" target="_blank" rel="noopener">OKF-2516</a></td><td>新三方廠商接入</td><td class="sm">三方游戏接入Real Time Gaming （接入单钱包）</td></tr>
+<tr><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2627" target="_blank" rel="noopener">OKF-2627</a></td><td>沙巴數據源驗收</td><td class="sm">沙巴数据源验收-网球</td></tr>
+<tr><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2629" target="_blank" rel="noopener">OKF-2629</a></td><td>沙巴數據源驗收</td><td class="sm">沙巴数据源验收-拳击/格斗</td></tr>
+<tr><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2633" target="_blank" rel="noopener">OKF-2633</a></td><td>新類型遊戲接入</td><td class="sm">接入Omniplay的新类型博彩游戏</td></tr>
+<tr><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2663" target="_blank" rel="noopener">OKF-2663</a></td><td>前台體育首頁</td><td class="sm">体育首页重要赛事卡变更</td></tr>
+<tr><td class="k">1112</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2709" target="_blank" rel="noopener">OKF-2709</a></td><td>前台自我限制頁</td><td class="sm">自我限制移除分页tab</td></tr>
+<tr><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2631" target="_blank" rel="noopener">OKF-2631</a></td><td>沙巴數據源驗收</td><td class="sm">沙巴数据源验收-棒球</td></tr>
+<tr><td class="k">1119</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2701" target="_blank" rel="noopener">OKF-2701</a></td><td>前台體育頁面</td><td class="sm">体育页面优化</td></tr>
+<tr><td class="k">1126</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2527" target="_blank" rel="noopener">OKF-2527</a></td><td>線下充值機對接</td><td class="sm">BTI (Pay&amp;Go) Collection 对接Kiosk Cash in</td></tr>
+<tr><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2799" target="_blank" rel="noopener">OKF-2799</a></td><td>eKYC 新廠商</td><td class="sm">eKYC新厂商阿里云接入</td></tr>
+<tr><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2862" target="_blank" rel="noopener">OKF-2862</a></td><td>埋點</td><td class="sm">OKBet_積分商城新增埋點</td></tr>
+<tr><td class="k">1203</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2907" target="_blank" rel="noopener">OKF-2907</a></td><td>充提斷流告警</td><td class="sm">新增告警群組,當充提數據斷流時發送群組通知</td></tr>
+<tr><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2766" target="_blank" rel="noopener">OKF-2766</a></td><td>三方支付接入</td><td class="sm">第三方Payloro CICO 对接</td></tr>
+<tr><td class="k">1210</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2905" target="_blank" rel="noopener">OKF-2905</a></td><td>WOWGames API</td><td class="sm">WOWGAMES MX Player Wallet API 内容调整</td></tr>
+<tr><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2854" target="_blank" rel="noopener">OKF-2854</a></td><td>前台彈窗整合</td><td class="sm">okbet_彈窗整合-期1</td></tr>
+<tr><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2903" target="_blank" rel="noopener">OKF-2903</a></td><td>新三方廠商接入</td><td class="sm">添加新三方厂商【DST】</td></tr>
+<tr><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2917" target="_blank" rel="noopener">OKF-2917</a></td><td>APP 安全</td><td class="sm">APP 代码安全优化</td></tr>
+<tr><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2966" target="_blank" rel="noopener">OKF-2966</a></td><td>體育直播參數</td><td class="sm">体育直播新增refreshSeconds参数</td></tr>
+<tr><td class="k">1217</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-2975" target="_blank" rel="noopener">OKF-2975</a></td><td>前台提款頁提示</td><td class="sm">提款页面增加未完成流水提示</td></tr>
+<tr><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-1638" target="_blank" rel="noopener">OKF-1638</a> <span class="tag hold">产品验收</span></td><td>三方單一錢包</td><td class="sm">三方游戏更换为单一钱包（VP）</td></tr>
+<tr><td class="k">1223</td><td class="k"><a href="https://okbetokbet.atlassian.net/browse/OKF-3036" target="_blank" rel="noopener">OKF-3036</a> <span class="tag hold">产品验收</span></td><td>前台存款頁優惠券顯示</td><td class="sm">存款页面充值优惠券显示逻辑调整</td></tr>
+</table></div></details></div>
+<div class="pg" id="pg-c">
+<h2>進度</h2><p class="note">一個一級選單掃一輪，只看不改。每頁看搜尋欄、列表欄位、分頁、新增與編輯彈窗，再對照規格書小卡與後台畫面。第 1 輪先掃了充值配置（新），第 2 輪起照側欄順序走，輪到充值配置（新）時跳過。</p>
+<div class="wrap"><table><tr><th>輪次</th><th>範圍</th><th>規格書要跟著後台改</th><th>後台有、規格書沒有</th><th>相符不用動</th></tr>
+<tr><td class="k"><b>第 1 輪　充值配置（新）</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>8 頁、14 個列表（含分頁）、22 個新增／編輯彈窗或頁</td><td class="n">4 項</td><td class="n">2 項</td><td class="n">5 項</td></tr>
+<tr><td class="k"><b>第 2 輪　用戶管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>13 頁、19 個列表（含分頁）、35 個彈窗或跳轉頁</td><td class="n">3 項</td><td class="n">2 項</td><td class="n">7 項</td></tr>
+<tr><td class="k"><b>第 3 輪　財務管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>8 頁、10 個列表（含分頁）</td><td class="n">2 項</td><td class="n">0 項</td><td class="n">7 項</td></tr>
+<tr><td class="k"><b>第 4 輪　提現管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>6 頁、9 個列表（含分頁）、4 個彈窗</td><td class="n">1 項</td><td class="n">0 項</td><td class="n">3 項</td></tr>
+<tr><td class="k"><b>第 5 輪　子平台數據、數據</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>5 頁、5 個列表</td><td class="n">1 項</td><td class="n">0 項</td><td class="n">5 項</td></tr>
+<tr><td class="k"><b>第 6 輪　數據報表</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>18 頁、27 個列表（含分頁）、4 個跳轉頁、1 個彈窗</td><td class="n">10 項</td><td class="n">4 項</td><td class="n">11 項</td></tr>
+<tr><td class="k"><b>第 7 輪　平台概況</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>4 頁</td><td class="n">0 項</td><td class="n">0 項</td><td class="n">2 項</td></tr>
+<tr><td class="k"><b>第 8 輪　遊戲管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>12 頁、29 個列表（含分頁）、33 個彈窗</td><td class="n">6 項</td><td class="n">3 項</td><td class="n">9 項</td></tr>
+<tr><td class="k"><b>第 9 輪　公告管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>8 頁、16 個列表（含分頁）、16 個彈窗</td><td class="n">1 項</td><td class="n">2 項</td><td class="n">4 項</td></tr>
+<tr><td class="k"><b>第 10 輪　日誌管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>4 頁、4 個列表、3 個彈窗</td><td class="n">0 項</td><td class="n">0 項</td><td class="n">1 項</td></tr>
+<tr><td class="k"><b>第 11 輪　活動配置</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>6 頁、35 個列表（含分頁與區塊）、35 個彈窗</td><td class="n">4 項</td><td class="n">3 項</td><td class="n">4 項</td></tr>
+<tr><td class="k"><b>第 12 輪　活動配置（新）</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>8 頁、26 個列表（含分頁與區塊）、11 個彈窗與編輯頁</td><td class="n">5 項</td><td class="n">4 項</td><td class="n">7 項</td></tr>
+<tr><td class="k"><b>第 13 輪　代理結算</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>4 頁、6 個列表（含分頁）、2 個彈窗</td><td class="n">0 項</td><td class="n">1 項</td><td class="n">3 項</td></tr>
+<tr><td class="k"><b>第 14 輪　平台費用</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>2 頁、2 個列表</td><td class="n">0 項</td><td class="n">0 項</td><td class="n">2 項</td></tr>
+<tr><td class="k"><b>第 15 輪　紅包雨管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>4 頁、3 個列表、1 個彈窗</td><td class="n">0 項</td><td class="n">0 項</td><td class="n">4 項</td></tr>
+<tr><td class="k"><b>第 16 輪　系統管理</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>17 頁（其中 1 頁打不開）、系統參數管理 11 個分頁、其餘 17 個列表、21 個彈窗</td><td class="n">4 項</td><td class="n">0 項</td><td class="n">6 項</td></tr>
+<tr><td class="k"><b>第 17 輪　專項活動</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>選單 63 項（含大獎池活動 7 項），只核對選單，沒有逐頁點開</td><td class="n">1 項</td><td class="n">0 項</td><td class="n">1 項</td></tr>
+<tr><td class="k"><b>第 18 輪　積分商城</b><br><span class="sm">12/24　測試站管理後台，1223 版</span></td><td>10 頁、19 個列表（含分頁）、19 個彈窗</td><td class="n">0 項</td><td class="n">1 項</td><td class="n">9 項</td></tr>
+<tr><td class="k"><b>第 19 輪　控制後台</b><br><span class="sm">12/24　測試站控制後台</span></td><td>33 頁、52 個列表（含分頁）、2 個彈窗</td><td class="n">0 項</td><td class="n">1 項</td><td class="n">5 項</td></tr>
+<tr style="background:#f3f4f6"><td class="k"><b>總計</b><br><span class="sm">19 輪</span></td><td><b>170 頁</b><br><span class="sm">另核對專項活動選單 63 項</span></td><td class="n"><b>42 項</b></td><td class="n"><b>23 項</b></td><td class="n"><b>95 項</b></td></tr>
+</table></div>
+<h2>第 1 輪　充值配置（新）</h2><p class="note">這個一級選單屬期 2（支付層級配置屬期 3）。期 2 還沒開發，所以只核對卡文描述的現況、位置、鄰欄對不對，以及有沒有規格書沒寫到的地方；「還沒做出來」不算問題。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>支付層級配置</b></td><td>一級選單只剩「充值配置（新）」，底下同時有「支付层级配置」和「支付层级配置（新）」兩頁。<br>「支付层级配置（新）」已有國家、幣種：搜尋欄「国家｜币种｜新增」（預設菲律宾＋PHP、無全部），列表「国家｜币种｜分层值」，新增彈窗「分层值」下方有国家、币种，編輯彈窗分层值、国家、币种反灰。<br>舊的「支付层级配置」沒有國家幣種。</td><td>卡 274、276～278 的位置寫「充值配置 > 支付层级配置」，側欄放在「充值配置」群組。<br>卡文欄名寫「分值層」，後台欄名是「分层值」。</td><td>1. 側欄「充值配置」群組拿掉，這頁移到「充值配置(新)」<br>2. 卡 274、276～278 的位置路徑改成後台現在的頁名<br>3. 「分值層」改成後台欄名「分层值」<br>4. 後台畫面跟著更新</td></tr>
+<tr><td><b>在線支付商戶配置（新）<br>在線提款商戶配置（新）</b></td><td>兩頁已合併成「在线商户配置（新）」，分頁為「充值商户」「提款商户」「线下银行字典」。<br>彈窗標題改為「新增充值商户」「编辑充值商户」「新增提款商户」「编辑提款商户」。<br>充值商户列表多了「充值方式」「预约维护」欄，提款商户列表多了「预约维护」欄。</td><td>規格書是兩個獨立頁（卡 597～602、卡 617～620），彈窗名稱寫「新增在線支付商戶彈窗」「添加在線支付配置彈窗」等。</td><td>1. 兩頁併成一頁兩個分頁，卡 597～602、617～620 的位置路徑與彈窗名稱跟著改<br>2. 後台畫面補「充值方式」「预约维护」欄<br>3. 國家、幣種欄的位置句（商户号｜国家｜币种｜支付层级、商户号｜国家｜币种｜状态）仍然成立，不用改</td></tr>
+<tr><td><b>充值渠道管理（新）</b></td><td>頁面上方沒有「新增」按鈕，只有列表；列表最後一欄表頭是「操作人」，欄內是「编辑」。</td><td>卡 593 寫在「新增」按鈕左側新增國家、幣種，排列為「國家｜幣種｜新增」。<br>卡 595 整張在寫「新增充值類型彈窗」。</td><td>1. 卡 593 的位置句與排列句要改（已無「新增」按鈕）<br>2. 卡 595 的彈窗後台已無入口，要不要整張刪待 PM 定</td></tr>
+<tr><td><b>在線支付展示配置（新）<br>充值展示配置 分頁</b></td><td>新增與編輯不再是彈窗，改成獨立頁「在线支付展示配置（新）新增／编辑」。<br>新增頁多了「配置类型（充值／活动）」「前台是否显示」。<br>列表多了「配置类型」「子渠道数」「前台是否显示」欄。</td><td>卡 605～608 的位置寫「新增在線支付充值展示配置彈窗」「編輯在線支付充值展示配置彈窗」。</td><td>1. 卡 605～608 位置的「彈窗」改成「頁」<br>2. 後台畫面補新欄位<br>3. 國家、幣種欄的位置句（显示名｜国家｜币种｜渠道图示）仍然成立，不用改</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>在线商户配置（新）<br>线下银行字典 分頁</b></td><td>搜尋欄「币种｜状态｜搜索｜新增」。<br>列表與充值商户分頁同一套欄位，有「国家」「币种」。<br>新增／編輯彈窗（充值类型固定為银行汇款）有「国家」「币种」「层设置」「VIP 等级设置」。</td><td>沒有卡</td><td class="k"><span class="tag ph">期 2</span></td><td>比照充值商户分頁（卡 597～602）補卡：搜尋欄加國家、列表顯示綁定值、彈窗國家幣種連動、層設置與 VIP 等級依國家＋幣種列出</td></tr>
+<tr><td><b>在线支付展示配置（新）<br>充值展示配置（新） 分頁</b></td><td>上方只有「新增」。<br>列表「充值方式｜显示名｜国家｜币种｜入口图示（日间）｜入口图示（夜间）｜分页归属｜排序｜子渠道数／商户数｜前台是否显示｜子渠道前台展示｜操作」。<br>新增與編輯是獨立頁，有「国家」「币种」（編輯時反灰），下方「子渠道」每列要選「商户」「分页归属」。</td><td>沒有卡</td><td class="k"><span class="tag ph">期 2</span></td><td>比照充值展示配置分頁（卡 603～608）補卡：搜尋欄加國家、幣種，列表顯示綁定值，新增頁國家幣種連動，編輯頁反灰，子渠道的「商户」與「分页归属」只列同國家＋幣種的</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>支付层级配置（新）</b></td><td>卡 274、276～278 寫的內容後台都已做出來（搜尋欄、列表、新增彈窗、編輯彈窗）。</td></tr>
+<tr><td><b>在线支付展示配置（新） > 分页类型设定</b></td><td>列表「分页Key｜显示名｜排序｜状态｜操作人」、彈窗第一欄「分页Key」，與卡 609～612 的位置句相符。</td></tr>
+<tr><td><b>提款渠道管理（新）</b></td><td>列表「显示图片｜国家｜币种｜状态」、編輯彈窗國家幣種反灰、層狀態設置彈窗，與卡 613～616 相符。</td></tr>
+<tr><td><b>提款展示配置（新）</b></td><td>列表「自动出款支付类型｜国家｜币种｜操作」、新增彈窗國家幣種反灰由出款方式帶入，與卡 621～624 相符。</td></tr>
+<tr><td><b>银行字典表</b></td><td>三個分頁（充值、充值银行分类、提款）都沒有國家、幣種欄位，沿用先前「銀行字典表不綁國家幣種、不寫卡」的決定。</td></tr>
+</table></div>
+<h2>第 2 輪　用戶管理</h2><p class="note">這個一級選單屬期 1 與期 3，兩期都已上測試站，所以除了核對卡文，也看卡片寫的東西有沒有做出來。從這一輪起照側欄順序掃。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>VIP特權</b></td><td>用戶管理底下已經沒有「VIP特權」，改在「活动配置（新）> VIP配置」。</td><td>側欄放在「用戶管理 > VIP特權」，期 7 的卡 047～064、576 位置都以「用戶管理 > VIP特權」開頭。</td><td>1. 這頁在側欄的位置與所有卡的位置路徑要換<br>2. 細節等掃到「活动配置（新）」那一輪再列</td></tr>
+<tr><td><b>投注站</b></td><td>「新增投注站」頁最後一項多了「前台显示」（是／否）。<br>「投注站详情」彈窗最後一項多了「前台显示」。</td><td>卡 004（新增頁）、卡 008（詳情彈窗）的後台畫面沒有這一項。</td><td>1. 後台畫面補「前台显示」<br>2. 卡文的位置句（系統類型後方、國家｜幣種｜地域）仍然成立，不用改</td></tr>
+<tr><td><b>會員</b></td><td>列表操作欄多了「资金明细(新)」「NDRP校验」。<br>「日期信息」欄多一行「最后活跃时间」。<br>「编辑用户」彈窗狀態多了「NDRP提款」，授權登入多了「Telegram授权登录」。<br>「批量更新用户资讯」彈窗狀態補齊為 8 種。</td><td>後台畫面是 10/13 的樣子。</td><td>1. 後台畫面跟著更新<br>2. 卡 640（設備類型與國家之間）、卡 645（會員層級下方）的位置句仍然成立，不用改</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>會員<br>列表操作欄「资金明细(新)」彈窗</b></td><td>搜尋欄「所有交易类型｜所有子类型｜今日明细｜日期｜账号｜订单号｜搜索」。<br>列表「交易时间｜所属代理｜会员名｜交易类型｜交易金额｜余额｜订单号｜备注」，交易金額只有一行、沒有幣種。<br>右上「总投注额」沒有幣種。</td><td>沒有卡。<br>原本的「资金明细」彈窗有卡 040～042、589。</td><td class="k"><span class="tag ph">期 2</span></td><td>跟「財務管理 > 資金明細(新)」頁（卡 092～094）同一套寫法補卡，等掃到財務管理那一輪一起定</td></tr>
+<tr><td><b>NDRP审核（新頁）<br>NDRP审核、NDRP审核历史 兩個分頁</b></td><td>列表「会员信息」欄內是「会员ID／真实姓名／生日／上级代理／投注站代码」，沒有國家、幣種。<br>「余额/存提款」欄是「余额／入款总额／提款总额」，沒有幣種。<br>搜尋欄只有會員名與審核狀態。</td><td>沒有卡</td><td class="k"><span class="tag ph">期 3</span></td><td>1. 「会员信息」比照會員列表補國家、幣種兩行（卡 039 的寫法）<br>2. 「投注站代码」比照卡 640 依代理線顯示總代代碼或投注站代碼<br>3. 「余额/存提款」比照卡 045、046 以該會員法幣顯示<br>4. NDRP类别配置、NDRP审核统计 兩個分頁沒有金額，不用加</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>總代</b></td><td>搜尋欄、列表「账号｜国家 / 币种｜用户数量」、新增總代彈窗、編輯彈窗，與卡 564～568 相符且已做出來。</td></tr>
+<tr><td><b>投注站</b></td><td>搜尋欄、列表「名｜国家 / 币种｜用户数量」、新增頁國家幣種、押金調整、增加額度、減少額度、投注站詳情、用戶轉移、設置基準額度六個彈窗，與卡 001、002、004～010 相符且已做出來。10/13 沒驗到的投注站詳情彈窗這次補看了。</td></tr>
+<tr><td><b>大代理</b></td><td>搜尋欄、列表、新增與編輯彈窗、詳情、變更代理線、直屬會員轉移、額度修改、直屬會員配置、資金明細頁、會員資金明細頁，與卡 011～023、560、587、590、646 相符且已做出來。</td></tr>
+<tr><td><b>代理</b></td><td>搜尋欄、列表、新增與編輯彈窗與卡 024～026、561、591 相符。其餘操作彈窗和大代理是同一套，這次只在大代理頁逐一點開。</td></tr>
+<tr><td><b>會員</b></td><td>搜尋欄、列表會員信息、新增會員、編輯用戶、詳情、資金明細彈窗、額度修改、變更代理、批量更新用戶資訊、批量額度修改，與卡 037～046、562、577、580、592、639、640、645 相符且已做出來。10/13 沒驗到的額度修改彈窗這次補看了。</td></tr>
+<tr><td><b>會員代理標籤配置</b></td><td>搜尋欄「国家｜类型」、列表「关联数量｜国家｜变更时间」、新增與編輯彈窗，與卡 556～559、586 相符且已做出來。</td></tr>
+<tr><td><b>會員狀態變更記錄、子账号、KYC审核、會員資料修改審核、一級／二級標籤數據變更記錄</b></td><td>規格書原本就沒有卡，這次看過沒有新增跟國家幣種有關的欄位。</td></tr>
+</table></div>
+<h2>第 3 輪　財務管理</h2><p class="note">這個一級選單屬期 2（投注站兌換記錄屬期 3、修改餘額審批屬期 6）。期 2、期 6 還沒開發，只核對卡文寫的現況與位置。列表操作欄是通過、駁回、出款這類會改資料的按鈕，沒有點；提款記錄待處理訂單今天沒有資料，卡 074 的三方出款彈窗這次沒看到。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>充值紀錄</b></td><td>搜尋欄中段已經有「币种」下拉（預設 All）。<br>搜尋欄第一個元件仍是「充值类型」。</td><td>卡 065 的現況寫「搜尋欄目前無國家與幣種篩選」，調整後第 1 點寫「新增國家與幣種單選下拉」。</td><td>1. 卡 065 的現況與調整後第 1 點改成「在既有幣種下拉左側新增國家，並一併移到最前方」的寫法（同提款紀錄卡 069）<br>2. 排列句「國家｜幣種｜充值類型」仍然成立，不用改<br>3. 後台畫面補「币种」下拉</td></tr>
+<tr><td><b>提款紀錄<br>出款歷史紀錄 分頁</b></td><td>列表欄名是「提款金额/ 手续费」。</td><td>卡 077 的位置寫「交易金額/手續費欄位」。</td><td>卡 077 位置的欄名改成後台欄名</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>提款記錄 > 待處理訂單、出款歷史記錄</b></td><td>搜尋欄中段有「币种」下拉（預設所有币种），第一個元件分別是訂單日期區間、訂單時間；列表有「提款金额/ 手续费」「实际出款金额」「用户信息」，與卡 069～073、075、076、078、079 的現況與位置句相符。</td></tr>
+<tr><td><b>資金明細 > 資金明細、代理佣金明細</b></td><td>搜尋欄第一個元件是「所有交易类型」，有「所有投注站」下拉；列表「交易时间｜所属投注站｜所属代理」「交易金额｜交易后金额」，金額兩行都是法幣，與卡 080～084、641、642 相符。</td></tr>
+<tr><td><b>兌換記錄</b></td><td>列表「交易金额」兩行都是法幣，與卡 085、086 相符。</td></tr>
+<tr><td><b>投注站兌換記錄</b></td><td>列表表頭已是「交易金额(法币)／交易金额(系统币)」，卡 087 已做出來。</td></tr>
+<tr><td><b>修改餘額審批</b></td><td>搜尋欄第一個元件是訂單日期區間，有「最小金额」「最大金额」；列表有「调整金額」「稽核金额」「用户信息」，與卡 089～091 相符。</td></tr>
+<tr><td><b>資金明細(新)</b></td><td>搜尋欄第一個元件是「所有交易类型」；列表「交易金额」兩行都是法幣，與卡 092～094 相符。會員列表的「资金明细(新)」彈窗（第 2 輪列的那一項）可以比照卡 093、094 寫。</td></tr>
+<tr><td><b>單錢包任務明細</b></td><td>規格書沒有卡，列表沒有金額欄。</td></tr>
+</table></div>
+<h2>第 4 輪　提現管理</h2><p class="note">提現出款設置屬期 2、提現風控審核屬期 6，都還沒開發，只核對卡文寫的現況與位置。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>提現風控審核<br>待處理訂單、出款歷史紀錄 兩個分頁</b></td><td>列表欄名是「提款金额/ 手续费(PHP)」。</td><td>卡 099、108 的位置寫「交易金額/手續費欄位」。</td><td>卡 099、108 位置的欄名改成後台欄名</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>提現出款設置</b></td><td>提現拆單設置是單一一組六個金額、整頁編輯，與卡 095、548 的現況相符。</td></tr>
+<tr><td><b>提現風控審核 > 待處理訂單、出款歷史記錄</b></td><td>搜尋欄有「币种」下拉（預設 All），第一個元件是訂單時間；列表金額兩行都是法幣，用戶信息有余额、有效投注金额、币种，稽核明細彈窗是「稽核实际扣除金额(PHP)」「实际出款金额 100(PHP) / 100(PHP)」，與卡 097～114 的現況與位置句相符。</td></tr>
+<tr><td><b>即時流水稽核查詢、稽核變更記錄、風控預警（三方遊戲風險注單、體育遊戲風險注單）、在線風控用戶</b></td><td>規格書沒有卡。即時流水稽核查詢與風控預警的列表有金額欄（金额、要求打码量、下注金额、派彩金额、输赢金额等），先前沒有列入規格書，這次後台也沒有變動，先維持不列。</td></tr>
+</table></div>
+<h2>第 5 輪　子平台數據、數據</h2><p class="note">三方注單、三方報表、三方遊戲報表(稅收分類) 屬期 4，已上測試站；每日用戶報表屬期 5，還沒開發。子平台數據的 Okplay 已定停用不做，沒有掃。三方注單、三方報表今天沒有資料。三方遊戲報表(稅收分類) 改查本月有資料，金額欄是兩行，測試站兩行都帶 (PHP)。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>三方報表</b></td><td>列表最後有「Seed」「Seed Over」兩欄。</td><td>卡 122 的適用欄位只列「下注總額、總派彩、總獎池、總獎池獎勵、總毛利、Rake」。</td><td>這兩欄如果是金額欄，卡 122 的適用欄位要補上，待 PM 確認</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>三方注單</b></td><td>搜尋欄「国家｜币种｜游戏类型选择」與「所有总代/投注站」，列表「三方游戏用户名｜国家｜币种｜下注金额」「渠道类型｜总代/投注站ID｜税收分类」，卡 115、116、626、627 已做出來。</td></tr>
+<tr><td><b>三方報表</b></td><td>搜尋欄「国家｜币种｜游戏类型选择」，列表「产商游戏｜国家｜币种｜下注总额」，卡 119、120 已做出來。</td></tr>
+<tr><td><b>三方遊戲報表(稅收分類)</b></td><td>搜尋欄「国家｜币种｜日期」與「所有总代/投注站」，列表「厂商游戏｜国家｜币种｜渠道类型｜总代/投注站ID｜会员数」，卡 124、125、632、633 已做出來。</td></tr>
+<tr><td><b>每日用戶報表</b></td><td>搜尋欄只有日期區間，與卡 123 的現況相符。</td></tr>
+<tr><td><b>Betting Data</b></td><td>規格書沒有卡。英文報表（Stakes、Payout、Gross Gaming Revenue），先前沒有列入規格書，這次後台也沒有變動，先維持不列。</td></tr>
+</table></div>
+<h2>第 6 輪　數據報表</h2><p class="note">球類報表屬期 4，已上測試站。其餘屬期 5，還沒開發，只核對卡文寫的現況與位置。總代報表（卡 569）是期 5 的新頁，選單還沒有，不算問題。賓果相關不看。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>平台報表</b></td><td>列表最後有「体育免费投注数量」「体育免费投注输赢」兩欄。</td><td>卡 128 的金額欄位清單列到「免费旋转输赢」為止。</td><td>1. 卡 128 的金額欄位清單補「体育免费投注输赢」<br>2. 後台畫面補這兩欄</td></tr>
+<tr><td><b>投注站報表<br>體育報表 分頁</b></td><td>1. 兩個輸贏欄的欄名是「会员输赢（不含退水及免费投注）」「实际输赢（含退水、免费投注）」<br>2. 列表最後有「免费投注笔数」「免费投注金额」「免费投注输赢」三欄</td><td>卡 131 的金額欄位清單寫「会员输赢（不含退水）」「实际输赢（含退水）」，沒有免費投注的欄。</td><td>1. 卡 131 的兩個輸贏欄名改成後台欄名<br>2. 清單補「免费投注金额」「免费投注输赢」<br>3. 後台畫面補這三欄</td></tr>
+<tr><td><b>代理報表<br>體育報表 分頁</b></td><td>1. 兩個輸贏欄的欄名是「会员输赢（不含退水及免费投注）」「实际输赢（含退水、免费投注）」<br>2. 「注单数」與「投注额」之間有「免费投注金额」<br>3. 列表最後有「免费投注笔数」「免费投注输赢」</td><td>卡 140 的金額欄位清單寫「会员输赢（不含退水）」「实际输赢（含退水）」，沒有免費投注的欄。</td><td>1. 卡 140 的兩個輸贏欄名改成後台欄名<br>2. 清單補「免费投注金额」「免费投注输赢」<br>3. 後台畫面補這三欄</td></tr>
+<tr><td><b>會員報表<br>體育報表 分頁</b></td><td>1. 兩個輸贏欄的欄名是「会员输赢（不含退水及免费投注）」「实际输赢（含退水、免费投注）」<br>2. 「注单数」與「投注额」之間有「免费投注金额」<br>3. 列表最後有「免费投注笔数」「免费投注输赢」</td><td>卡 149 的金額欄位清單寫「会员输赢（不含退水）」「实际输赢（含退水）」，沒有免費投注的欄。</td><td>1. 卡 149 的兩個輸贏欄名改成後台欄名<br>2. 清單補「免费投注金额」「免费投注输赢」<br>3. 後台畫面補這三欄</td></tr>
+<tr><td><b>球類報表（期 4）</b></td><td>1. 輸贏欄的欄名是「会员输赢（不含退水及免费投注）」<br>2. 「有效投注数」與「有效投注人数」之間有「免费投注金额」<br>3. 列表最後有「免费投注笔数」「免费投注输赢」<br>4. 「投注金额」「有效投注金额」「今日结算注单总投注额（不含撤单）」三欄的值帶 (PHP)，「会员输赢」「输赢金额」「免费投注金额」「免费投注输赢」四欄只有數字</td><td>卡 161 的金額欄位清單寫「会员输赢（不含退水）」，沒有免費投注的欄。</td><td>1. 卡 161 的輸贏欄名改成後台欄名<br>2. 清單補「免费投注金额」「免费投注输赢」<br>3. 後台畫面補這三欄<br>4. 第 4 點是已上測試站的做法，四欄沒帶幣別要不要請 RD 補，待 PM 定</td></tr>
+<tr><td><b>代理報表<br>第三方遊戲報表 分頁</b></td><td>列表前四欄是「账号｜名｜上级代理｜用户数量」。</td><td>卡 142 寫在「上級代理」與「名」之間新增，排列為「上級代理｜國家｜幣種｜名」。<br>導出報表規則 1B-05 的範例檔是「账号,名,上级代理,国家,币种,用户数量」。</td><td>卡 142 的位置句與排列句改成「上級代理｜國家｜幣種｜用戶數量」，示意後面那顆元件一併改</td></tr>
+<tr><td><b>投注站統計</b></td><td>1. 搜尋欄第一個元件是「全部投注站」下拉，選項是全部投注站、內部投注站、外部投注站<br>2. 第二個元件才是「投注站账号」輸入框</td><td>卡 178 的排列句寫「國家｜幣種｜投注站帳號」（投注站帳號為輸入框）。</td><td>1. 卡 178 的排列句改成「國家｜幣種｜全部投注站」<br>2. 示意後面那顆元件改成下拉<br>3. 後台畫面補這個下拉</td></tr>
+<tr><td><b>存取款統計<br>存款統計、取款統計 兩個分頁</b></td><td>搜尋欄在渠道下拉後面多了「全部设备」下拉。</td><td>卡 185、187 的排列句寫「國家｜幣種｜時間」，第一個元件沒變。</td><td>卡文不用改，只有後台畫面要補「全部设备」下拉</td></tr>
+<tr><td><b>三方遊戲報表(新)<br>獎池中獎報告 跳轉頁</b></td><td>點「奖池中奖报告」跳到的頁，列表與上方統計和「详情」跳轉頁完全一樣（列表有下注金额、有效投注额、总盈亏、派彩金额、总派彩(含JP)、总持量、总毛利、奖池派彩、奖池贡献，上方統計是「下注金额：0.00 累计有效投注金额：0.00 …」）。</td><td>1. 卡 172 的適用欄位只列「下注金额、獎池派彩」<br>2. 卡 173 的現況寫格式如「投注总金额：0.00(PHP)」</td><td>後台現在的樣子跟卡 172、173 寫的對不上。要不要把這兩張改成和詳情跳轉頁的卡 167、168 一樣的寫法，待 PM 確認</td></tr>
+<tr><td><b>三方遊戲報表(新)<br>筆數 跳轉頁</b></td><td>點筆數數字跳到「第三方对局明细查询」頁，注單詳細信息彈窗裡是「下注金额、有效投注额、输赢金额」三個金額。</td><td>卡 171 的位置與現況寫的是注單詳細信息彈窗，調整後寫的卻是列表九個金額欄改兩行（和卡 167 相同的內容）。</td><td>卡 171 的位置和調整後對不起來，待 PM 確認這張原本是要寫列表欄位還是彈窗</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>投注站統計<br>列表底部「总计」列</b></td><td>列表最後一列是「总计」，把各投注站的金額直接相加。</td><td>沒有卡。這頁金額維持法幣（項次 23），不同幣種不能直接相加。導出報表規則 1B-14 已寫「查詢條件為全部幣種時，不輸出总计列」。</td><td class="k"><span class="tag ph">期 5</span></td><td>比照三方遊戲報表(新) 的卡 166 補一張：只在篩選單一幣種時顯示總計</td></tr>
+<tr><td><b>三方遊戲報表(新)<br>詳情、筆數、獎池中獎報告 三個跳轉頁</b></td><td>1. 搜尋欄有「所有投注站」下拉<br>2. 列表有「投注站代码」「所属投注站」兩欄</td><td>卡 167～173 只寫金額欄、統計數據與彈窗，沒有寫到這個下拉和這兩欄。主頁的下拉有卡 638。</td><td class="k"><span class="tag ph">期 5</span></td><td>依總代／投注站通則（項次 76），比照第三方對局查詢的卡 634、635 補卡</td></tr>
+<tr><td><b>maya余额统计报表（新頁）</b></td><td>搜尋只有日期區間。列表是日期 × 0:00～23:00 每小時的「金额」「回调时间」，金額沒有標幣別。</td><td>沒有這頁。</td><td class="k"><span class="tag ph">期 5（如果要寫）</span></td><td>Maya 是菲律賓的錢包，沒有國家幣種維度。建議不綁、不寫卡，待 PM 定</td></tr>
+<tr><td><b>邀请码统计报表（新頁）</b></td><td>搜尋「代理账号｜邀请码｜统计时间」。列表「邀请码｜所属代理｜统计时间｜会员类型｜点击次数｜每日注册人数｜创建时间」，沒有金額欄。</td><td>沒有這頁。</td><td class="k"><span class="tag ph">期 5（如果要寫）</span></td><td>沒有金額。建議不寫卡，要不要加國家、幣種篩選待 PM 定</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>投注站報表 > 體育報表、第三方遊戲報表、資金報表</b></td><td>搜尋欄第一個元件分別是「总公司账号」「分类选择」「总公司账号」，列表「账号｜下注会员数」「账号｜用户数量」「账号｜充值金额」，與卡 129、130、132、133、135、136 的排列句相符。卡 134、137 的金額欄位清單與後台欄名一致。</td></tr>
+<tr><td><b>代理報表 > 體育報表、資金報表</b></td><td>搜尋欄第一個元件是「总公司账号」，列表「上级代理｜投注区」「账号｜充值金额」，與卡 138、139、144、145 相符。卡 143、146 的金額欄位清單與後台欄名一致（第三方遊戲報表的搜尋欄第一個元件是遊戲類別下拉，與卡 141 相符）。</td></tr>
+<tr><td><b>會員報表 > 體育報表、第三方遊戲報表、資金報表、第三方遊戲報表(遊戲維度)</b></td><td>搜尋欄第一個元件都是「会员类型」，列表都是「账号｜全名」，與卡 147、148、150、151、153、154、156、157 相符。卡 152、155、158 的金額欄位清單與後台欄名一致。</td></tr>
+<tr><td><b>球類報表（期 4）</b></td><td>搜尋欄球種選項後面是「国家｜币种｜日期」，列表「游戏类型｜国家｜币种｜投注区」，卡 159、160 已做出來，列表顯示菲律宾／PHP。</td></tr>
+<tr><td><b>三方遊戲報表(新) 主頁</b></td><td>搜尋欄第一個元件是「所有渠道」，第二個是「所有投注站」，列表「一级分类｜游戏供应商」，上方統計「交易总额：1,331,398.00(PHP)」，最後一列是「总计」，與卡 162～166、638 的現況相符。</td></tr>
+<tr><td><b>三方遊戲報表(新) > 詳情、筆數 跳轉頁</b></td><td>列表九個金額欄與上方七項統計，與卡 167、168、170 相符。注單詳細信息彈窗是「下注金额、有效投注额、输赢金额」，與卡 169 相符。</td></tr>
+<tr><td><b>三方遊戲報表(匯總)</b></td><td>上方統計「交易总额：2,800,699.00(PHP)」，列表金額欄與卡 174、175 相符。詳情跳轉頁列表與卡 176 相符。列表最後一列也有「总计」，規格書沒有卡。這頁金額會改成系統幣、可以直接相加，建議不用補卡。</td></tr>
+<tr><td><b>投注站統計</b></td><td>列表「账号｜站点押金」，與卡 179 相符。</td></tr>
+<tr><td><b>大額存取款報表 > 存款統計、取款統計</b></td><td>搜尋欄「时间｜用户名」，列表「用户名｜金额」，與卡 181～184 相符。大額門檻設置分頁（卡 544、545）還沒有，屬期 5 未開發。</td></tr>
+<tr><td><b>存取款統計 > 存款統計、取款統計</b></td><td>搜尋欄第一個元件是時間，列表「存款渠道｜成功笔数」「取款渠道｜成功笔数」，與卡 185～188 相符。</td></tr>
+<tr><td><b>ekyc 統計報表、會員數量報表、短信用量統計、報表下載、財務報表下載、在線人數統計</b></td><td>規格書沒有卡，列表沒有金額欄。</td></tr>
+</table></div>
+<h2>第 7 輪　平台概況</h2><p class="note">財務數據屬期 5，還沒開發，只核對卡文寫的現況與位置。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>財務數據</b></td><td>主要指標十二項（总存款、总取款、总投注额、总有效投注、总派彩、总毛利、活动总额、总盈亏、体育投注、三方游戏投注、体育盈亏、三方游戏盈亏），充值提款、投注派彩（全部／OK体育／第三方）、GGR、體育數據分布、三方數據分布，以及四個 Top10 的金額欄（充值金额、有效投注、亏损金额、盈利投注），與卡 189～198 的位置與欄名相符。</td></tr>
+<tr><td><b>用戶數據、登入裝置統計、投注裝置統計</b></td><td>規格書沒有卡，沒有金額欄。</td></tr>
+</table></div>
+<h2>第 8 輪　遊戲管理</h2><p class="note">這個一級選單屬期 4，已上測試站，這一輪核對的是「有沒有照卡做出來」。測試站只有菲律賓／PHP，系統幣也是 PHP，所以兩行金額的值都一樣、跨國連動看不到。投注記錄只看了全部幣種時沒有底部總計列，選單一幣種時的總計沒有驗。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>賽事管理</b></td><td>列表有「操作」欄，裡面是「添加tips」（OKF-2391 加的）。「游戏最大投注额」欄已隱藏。</td><td>卡 217 第 3 點寫列表隱藏「操作」欄位。</td><td>1. 卡 217 第 3 點與後台對不上，要改<br>2. 後台畫面補「操作」欄的「添加tips」<br>3. QA 的 OKB-5516 已因此判非 Bug</td></tr>
+<tr><td><b>第三方其他費用</b></td><td>搜尋欄由左到右是「全部币种｜用户名称｜订单号｜分类选择｜游戏平台选择｜游戏类型选择｜日期」。</td><td>卡 226 的排列句寫「幣種｜遊戲類型選擇」。</td><td>卡 226 的排列句改成「幣種｜用戶名稱」，示意後面那顆元件改成輸入框</td></tr>
+<tr><td><b>投注記錄<br>歷史注單、历史注单(New) 兩個分頁</b></td><td>1. 「返水金额」欄的值也是兩行（例：0.04(PHP)、0.04(PHP)），表頭只有一行<br>2. 兩個分頁的「订单号」右側都有「三方订单号」<br>3. 歷史注單最後有「优惠券ID」欄</td><td>卡 209、213 的適用欄位沒有列「返水金额」。</td><td>1. 卡 209、213 的適用欄位補「返水金额」（12/24 已定）<br>2. 後台畫面補「三方订单号」「优惠券ID」</td></tr>
+<tr><td><b>新遊戲入口設置<br>遊戲字典 分頁</b></td><td>1. 分頁名稱是「游戏字典配置」<br>2. 列表「游戏类别」右側有「杀率」<br>3. 添加／編輯彈窗最後有「杀率」</td><td>卡 236～239 的位置與分頁標題寫「遊戲字典」。憲法 2.8.2 寫的是「遊戲字典配置 tab」。</td><td>1. 卡 236～239 的分頁名稱改成後台名稱<br>2. 後台畫面補「杀率」<br>3. 卡文的鄰欄（遊戲ID、遊戲名稱）沒有受影響</td></tr>
+<tr><td><b>新遊戲入口設置<br>遊戲管理配置 分頁</b></td><td>列表最後多了「是否Win页面显示」「是否Perya侧边显示」「杀率」，添加／編輯彈窗多了對應欄位。</td><td>卡 240～243、246 的鄰欄（ID、首頁分類、遊戲ID、遊戲名稱）沒有受影響。</td><td>卡文不用改，只有後台畫面要補</td></tr>
+<tr><td><b>第三方對局查詢<br>第三方對局查詢(首頁分類)</b></td><td>列表最後多了「优惠券ID」，第三方對局查詢還多了「是否免费旋转」。</td><td>卡 219、220、223、224 的鄰欄沒有受影響。</td><td>卡文不用改，只有後台畫面要補</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>廠商設置<br>編輯彈窗「依国家设置」區塊</b></td><td>「游戏排序」下方有一個「依国家设置」表格，欄位是「国家｜厂商全称｜排序」，一個國家一列，廠商全稱可以設翻譯。</td><td>憲法 2.8.5 有寫「第三方廠商排序、名稱依國家區分」，但沒有卡寫在哪裡設。卡 643 只寫到「國家/幣種」欄位。</td><td class="k"><span class="tag ph">期 4（已做出）</span></td><td>補一張新卡，不併進卡 643（12/24 已定。卡 643 的位置是「國家/幣種」欄位，併進去會變成一張卡講兩個位置）</td></tr>
+<tr><td><b>新遊戲入口設置 > 遊戲管理配置<br>国际化设置彈窗「依国家」區塊</b></td><td>彈窗分兩塊。上面「依国家」是「国家｜游戏名称｜排序｜厂商游戏排序｜操作（保存）」，一個國家一列。下面「依国家＋币种」才是首頁分類、遊戲類別與九張圖。</td><td>憲法 2.8.5 有寫「廠商內各遊戲排序、展示名稱依國家區分」，但沒有卡寫在哪裡設。卡 585 只寫到國家＋幣種那一塊。</td><td class="k"><span class="tag ph">期 4（已做出）</span></td><td>補一張新卡，不併進卡 585（12/24 已定。卡 585 的位置是國家＋幣種那一塊，併進去會變成一張卡講兩個位置）</td></tr>
+<tr><td><b>新遊戲入口設置<br>熱門推薦體育分類 分頁（新分頁）</b></td><td>搜尋「球种」，列表「球种｜名｜排序｜操作」，有新增、編輯、刪除。</td><td>沒有這個分頁。</td><td class="k"><span class="tag ph">期 4（如果要寫）</span></td><td>不寫卡（12/24 已定。沒有金額也沒有國家欄位，體育類的賽事管理、聯賽管理已定不做國家維度，這個分頁比照）</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>廠商設置</b></td><td>搜尋欄「国家｜币种｜查看游戏费率」，列表「所属公司类型｜国家/币种｜试玩支持状态」（值如 菲律宾-PHP），查看遊戲費率彈窗最前面有「币种」下拉，国际化图片设置彈窗「国家｜币种｜八個圖片欄位｜操作」，編輯彈窗「厂商全称｜国家/币种｜游戏排序」，卡 199、200、201、581、643 已做出來。</td></tr>
+<tr><td><b>交易設置</b></td><td>球類分頁上方有提示文字「本页数值为系统币，各币种限制值依汇率换算」，卡 202、203 已做出來。</td></tr>
+<tr><td><b>投注記錄 > 歷史注單、历史注单(New)</b></td><td>搜尋欄「国家｜币种｜時間」與「所有总代/投注站」，四個金額輸入框右側帶 (PHP)；列表金額欄是法幣、系統幣兩行，表頭也是兩行；上方統計「累计有效投注金额251.76(PHP)…」；列表有「总代/投注站代码」（New 分頁另有「所属总代/投注站」）。卡 208～210、212、213、628～631 已做出來。全部幣種時列表沒有底部總計列，與卡 211、214 相符。</td></tr>
+<tr><td><b>第三方對局查詢、第三方對局查詢(首頁分類)</b></td><td>搜尋欄「全部国家｜全部币种｜会员名」與「所有总代/投注站」，列表「三方游戏用户名｜国家｜币种｜下注金额」，九個金額欄表頭兩行，「总代/投注站代码｜所属总代/投注站」，總計按鈕左邊固定顯示「统计金额单位：PHP」。卡 218～225、634～637 已做出來。</td></tr>
+<tr><td><b>第三方其他費用</b></td><td>列表「杂费类型｜币种｜费用(法币)／费用(系统币)」，上方統計「总额：0.00(PHP)」，卡 227～229 已做出來。</td></tr>
+<tr><td><b>新遊戲入口設置 > 首頁分類管理、遊戲類別管理</b></td><td>搜尋欄第一個元件是「全部国家」，列表第一欄是「国家」，首頁分類編輯彈窗「国家」在「类型code」上方且反灰，遊戲類別添加／編輯彈窗有「国家」下拉。卡 230～235、644 已做出來。</td></tr>
+<tr><td><b>新遊戲入口設置 > 遊戲字典、遊戲管理配置</b></td><td>搜尋欄「全部国家｜全部币种」，列表「游戏ID｜国家/币种｜游戏名称」，遊戲管理配置列表「ID｜国家｜首页分类」；添加／編輯彈窗「游戏ID」下方有「国家/币种」，遊戲管理配置彈窗已沒有首頁分類與遊戲類別；国际化设置彈窗下半「国家｜币种｜首页分类｜游戏类别｜九張圖｜操作」；投注站顯示配置彈窗標題下有「国家」「币种」下拉（預設菲律宾、PHP）。卡 236～243、246、582～585、625 已做出來。</td></tr>
+<tr><td><b>返水設定</b></td><td>選單還在。卡 204～207 已在項次 31 整頁作廢，不用動。</td></tr>
+<tr><td><b>聯賽管理、賽果記錄、遊戲入口設置（舊）、廠商設置的遊戲黑名單列表、投注記錄的注單黑名單、新遊戲入口設置的遊戲標籤管理</b></td><td>規格書沒有卡，沒有金額欄，也沒有國家幣種欄位。聯賽管理多了「收藏人数」欄（OKF-2822），項次 71 已定這頁不做國家＋幣種。</td></tr>
+</table></div>
+<h2>第 9 輪　公告管理</h2><p class="note">公告配置、消息推送屬期 8（UAT 範圍外），還沒開發，只核對卡文寫的現況與位置，並列出規格書沒寫到的分頁。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>消息推送<br>App推送 分頁</b></td><td>分頁名稱是「app系统推送」。</td><td>卡 255、256 的位置與分頁標題寫「App推送」。</td><td>分頁名稱改成後台名稱。期 8 的卡，落地時一起處理</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>公告配置<br>系統公告 分頁</b></td><td>第三個分頁。沒有搜尋欄也沒有新增按鈕，列表「ID｜标题｜内容｜展现类型｜新增时间｜更新时间｜排序｜操作」，展現類型都是「未登录弹窗」，只能編輯與刪除。</td><td>只有遊戲公告、平台公告兩個分頁的卡（247～254），沒有系統公告。</td><td class="k"><span class="tag ph">期 8</span></td><td>這個分頁是不是原本就有、當時為什麼沒寫，資訊不足。要做的話比照卡 248、250 補列表國家欄與編輯彈窗國家</td></tr>
+<tr><td><b>消息推送<br>活動消息 分頁</b></td><td>第五個分頁。搜尋「消息类型｜活动」，列表「消息类型｜活动｜消息标题｜消息内容｜按钮跳转链接｜审核状态｜已发送｜新增时间｜操作人名称｜操作」，新增設定彈窗先選消息類型再選活動。</td><td>沒有這個分頁。</td><td class="k"><span class="tag ph">期 8</span></td><td>訊息是掛在活動底下，活動本身已有國家。建議不另外加國家欄位、不寫卡</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>公告配置 > 遊戲公告、平台公告</b></td><td>搜尋欄只有顯示狀態下拉，列表「内容｜展现类型」，新增／編輯彈窗「消息类型」下面是「排序」，與卡 247～254 的現況與位置相符。</td></tr>
+<tr><td><b>消息推送 > App推送</b></td><td>沒有搜尋欄，列表「推送类型｜状态｜操作」，與卡 255、256 的現況與位置相符。</td></tr>
+<tr><td><b>消息推送 > 自定義消息、定時消息、短信群發</b></td><td>工具列第一個元件是「新增」，列表第一欄是「标题」「标题」「消息内容」；添加消息彈窗「消息内容」下面是「用户范围」，用戶範圍選項是部分用户、所有用户、支付层级、在线用户，選支付层级才出現會員層級下拉。與卡 257～265 的現況與位置相符。</td></tr>
+<tr><td><b>消息列表、短信列表、短信模板列表、備註模版列表、大獎時刻配置、短信鏈接追蹤（三個分頁）</b></td><td>規格書沒有卡，沒有金額欄，也沒有國家幣種欄位。</td></tr>
+</table></div>
+<h2>第 10 輪　日誌管理</h2><p class="note">規格書的日誌卡（526、527）是控制後台的操作日誌，管理後台的日誌管理沒有卡。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>登錄日志、操作日志、操作日志（新）、會員操作日志</b></td><td>規格書沒有卡，沒有金額欄，也沒有國家幣種欄位。操作日志（新）是 OKF-2956 的新頁，欄位是「操作人ID｜操作人名称｜操作类型｜操作IP｜操作日期｜事件｜详情」，不用動規格書。</td></tr>
+</table></div>
+<h2>第 11 輪　活動配置</h2><p class="note">這個一級選單屬期 8（UAT 範圍外），還沒開發，只核對卡文寫的現況與位置，並列出規格書沒寫到的頁與分頁。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>活動配置 選單</b></td><td>選單底下現在是六頁：活动类别管理、活动图素材管理、轮播图素材管理、流水稽核配置管理、流水稽核配置统计、奖励中心活动管理。</td><td>側欄另有「活動列表」（卡 307～310）、「派獎審核」（卡 315～317）、「任務中心管理」（卡 389～400）。</td><td>這三頁已搬到「活动配置（新）」（OKF-2964），側欄與卡的位置路徑要換。搬去哪裡寫在第 12 輪</td></tr>
+<tr><td><b>活動圖素材管理<br>優惠活動 分頁</b></td><td>1. 分頁名稱是「奖励页列表」<br>2. PC版活动素材、H5版活动素材是分頁裡的兩個內層分頁，不是上下兩個區塊<br>3. 搜尋欄是「币种｜状态｜来源」<br>4. 列表前兩欄是「来源｜语系」<br>5. 按鈕與彈窗名稱是「新增PC素材」「修改PC素材」「新增H5素材」</td><td>卡 318～324 的分頁名稱寫「優惠活動」，位置寫「PC版活动素材區塊／H5版活动素材區塊」，彈窗寫「新增PC活动优惠素材图彈窗」「修改PC活动优惠素材图彈窗」，卡 319、320 的排列句是「國家｜幣種｜語系」。</td><td>1. 卡 318～324 的分頁、區塊、按鈕、彈窗名稱改成後台名稱<br>2. 卡 319、320 的排列句改成「來源｜國家｜幣種｜語系」<br>3. 卡 318 的排列句「國家｜幣種｜狀態」仍然成立</td></tr>
+<tr><td><b>輪播圖素材管理<br>Jackpot轮播、Jackpot轮播V2 兩個分頁</b></td><td>工具列只有「新增」按鈕，沒有幣種下拉。列表「名」右側多了「兴趣爱好归属」。</td><td>卡 377、648 的現況寫「搜尋欄有幣種單選下拉（預設全部幣種）」，調整後第 1 點寫「在既有幣種下拉左側新增國家」。</td><td>卡 377、648 的現況與調整後第 1 點改成「新增國家、幣種兩個下拉」的寫法</td></tr>
+<tr><td><b>活動類別管理</b></td><td>頁面有「活动类别」「标签」兩個分頁，卡寫的內容在「活动类别」分頁。</td><td>卡 311～314 的位置沒有寫分頁。</td><td>卡 311～314 的位置補上「活动类别 分頁」</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>活動圖素材管理<br>大精选 分頁（新分頁）</b></td><td>列表「排序｜活动类型｜活动名称｜H5 大精选图｜PC 大精选图｜起止时间｜状态｜操作」，新增彈窗要先選關聯活動。OKF-2849 加的。</td><td>沒有這個分頁。</td><td class="k"><span class="tag ph">期 8</span></td><td>大精選是掛在活動底下，活動本身已有國家與幣種。建議不寫卡</td></tr>
+<tr><td><b>活動類別管理<br>标签 分頁</b></td><td>列表「标签名称｜使用中｜创建时间｜操作」，標籤用在獎勵頁列表的「标签」欄。</td><td>沒有這個分頁。</td><td class="k"><span class="tag ph">期 8</span></td><td>標籤掛在獎勵頁素材上，素材本身已有國家與幣種。建議不寫卡</td></tr>
+<tr><td><b>流水稽核配置管理<br>流水稽核配置统计</b></td><td>管理頁列表「流水稽核编号｜流水稽核名称｜稽核倍数｜适用游戏｜生效起始时间｜状态」。統計頁列表「流水稽核编号｜流水稽核名称｜会员｜提款打码量｜适用游戏｜加款金额｜加款时间」，金額沒有標幣別。</td><td>沒有這兩頁。</td><td class="k"><span class="tag ph">期 8（如果要寫）</span></td><td>這兩頁是不是原本就有、當時為什麼沒寫，資訊不足。統計頁有金額欄，要不要加國家、幣種欄待 PM 定</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>活動類別管理 > 活动类别</b></td><td>工具列只有「新增活动类型」，列表第一欄是「活动类型名称」，新增／編輯彈窗第一列是「活动类型名称」，與卡 311～314 相符。</td></tr>
+<tr><td><b>活動圖素材管理 > 彈窗活動、啟動頁、啟動圖、註冊登錄頁、廣告位</b></td><td>彈窗活動有首页弹窗、体育弹窗、棋牌弹窗三個內層分頁，各有 PC、H5（首頁另有 Glife）區塊，搜尋欄只有語系下拉，列表第一欄是「排序」；啟動頁、註冊登錄頁搜尋欄是語系下拉；廣告位搜尋欄是幣種下拉，列表第一欄是「语系」，彈窗「币种」在「语系」上方。與卡 325～352 的現況與位置相符。</td></tr>
+<tr><td><b>輪播圖素材管理 > 其餘八個分頁</b></td><td>十個分頁的名稱與順序和規格書一致。搜尋欄都有幣種下拉，列表第一欄是「语系」，新增彈窗「币种」在「语系」上方，與卡 353～376、381～384、652～655 相符。列表多了「是否隐藏」「兴趣爱好归属」欄，卡文的鄰欄沒有受影響，落地時補後台畫面。</td></tr>
+<tr><td><b>獎勵中心活動管理</b></td><td>搜尋欄是幣種下拉與「新增活动」，列表第一欄是「预设币种」，新增／修改彈窗有「跳转链接」，與卡 385～388 相符。</td></tr>
+</table></div>
+<h2>第 12 輪　活動配置（新）</h2><p class="note">VIP配置的 VIP特權、成長值紀錄、會員福利紀錄三個分頁屬期 7，其餘屬期 8，都還沒開發，只核對卡文寫的現況與位置。活動新增／編輯頁只看了第一步，沒有往下一步點。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>活動配置（新）選單</b></td><td>選單底下現在是：活动列表、派奖审核、活动报表、智能推播、VIP配置、任务中心管理、兑换码活动（兑换码、活动统计）。</td><td>1. 側欄的活動配置(新) 只有「活動列表」「派獎審核&活動報表」兩頁<br>2. VIP特權在用戶管理底下<br>3. 任務中心管理在活動配置底下<br>4. 兌換碼是獨立一組</td><td>1. 卡 047～064、576（期 7）的位置路徑改成「活動配置(新) > VIP配置」<br>2. 卡 389～400（期 8）的位置路徑改成「活動配置(新) > 任務中心管理」<br>3. 卡 468～477（期 8）的位置路徑改成「活動配置(新) > 兌換碼活動」<br>4. 側欄把「派獎審核」「活動報表」分成兩頁，並把上面三組搬過來</td></tr>
+<tr><td><b>舊 活動配置 > 活動列表<br>現在是 VIP配置 > VIP奖励配置 分頁</b></td><td>原本的活動列表頁已經不在。現在是一個設定頁：最上面幣別下拉與「VIP奖励开关」，下面「福利金额」表（vip等级｜晋级礼金｜每周红包(需求流水)｜每周红包(金额)｜生日礼金｜专属红包｜专属客服｜极速出款｜VIP客服链接）與「细节设定」表，整頁一個「保存」。</td><td>卡 307～310 寫的是搜尋欄幣種下拉、活動列表、新增活動彈窗、編輯活動彈窗。</td><td>這四張卡寫的畫面都不在了，要重寫。新頁怎麼做國家＋幣種（例如比照 VIP特權分頁的幣種下拉加同步配置），待 PM 定義</td></tr>
+<tr><td><b>舊 活動配置 > 派獎審核<br>現在是 VIP配置 > VIP奖励审核 分頁</b></td><td>搜尋欄第一個元件是「所有状态」下拉，列表「会员｜奖品名称｜创建时间｜活动详情｜状态」，列表上方「已派奖金额：0.00」。</td><td>卡 315～317 的位置寫「活動配置 > 派獎審核」，內容與後台相符。</td><td>只改位置路徑，卡文內容不用動</td></tr>
+<tr><td><b>活動報表<br>活動數據統計 分頁</b></td><td>列表是「奖励类型｜奖励名称｜奖励内容｜券ID｜天数」。</td><td>卡 416 寫獎勵內容欄位在「獎勵類型與天數中間」。</td><td>卡 416 的鄰欄描述改成「獎勵名稱與券ID中間」</td></tr>
+<tr><td><b>活動報表<br>活動獎勵統計 分頁</b></td><td>列表「派发积分」右側多了「派发券数｜派发面额｜已使用张数｜已使用面额」。</td><td>卡 410～412 只寫到「派发金额」。</td><td>「派发面额」「已使用面额」是金額，要不要比照派發金額改兩行，落地到這一批時定</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>VIP配置<br>內部VIP層級配置 分頁（新分頁）</b></td><td>搜尋「新增｜币别｜层级代码｜状态」，列表「层级代码｜层级名称｜币种｜充值金额区间｜排序｜状态…」，新增／編輯彈窗第一列是「币种」，有充值金額下限、上限。已經有幣種，沒有國家。</td><td>沒有這個分頁。</td><td class="k"><span class="tag ph">期 7</span></td><td>比照支付層級配置（新）的卡 274、276～278 補卡：搜尋欄、列表、彈窗在幣種前面加國家</td></tr>
+<tr><td><b>活動報表<br>活動道具統計 分頁（新分頁）</b></td><td>搜尋第一個元件是輸入框，列表「时间｜活动类型｜活动 ID｜活动名称｜会员账号｜统计类型｜获得数量｜消耗数量｜剩余数量｜奖池类型｜奖励类型｜奖励数量｜备注」，沒有金額欄。</td><td>沒有這個分頁。</td><td class="k"><span class="tag ph">期 8</span></td><td>比照活動數據統計的卡 414、415 補搜尋欄與列表的國家、幣種</td></tr>
+<tr><td><b>智能推播<br>推播列表、推播記錄</b></td><td>推播列表「推播名称｜目标用户｜账户余额｜阶级1～阶级10｜新增/变更时间」，新增頁有四個目標值輸入框與獎品類型。推播記錄「会员账号｜推播名称｜时间｜推送奖励阶级｜奖励内容」。金額門檻沒有幣別。</td><td>沒有這頁。</td><td class="k"><span class="tag ph">期 8（如果要寫）</span></td><td>這頁是不是原本就有、當時為什麼沒寫，資訊不足。帳戶餘額與目標值是金額，要不要依幣種設定待 PM 定</td></tr>
+<tr><td><b>任務中心管理<br>黑名單設置 分頁（新分頁）</b></td><td>搜尋「账号」，列表「创建时间｜会员ID｜会员名｜操作」。</td><td>沒有這個分頁。</td><td class="k"><span class="tag ph">期 8</span></td><td>沒有金額也沒有幣種。建議不寫卡</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>活動列表</b></td><td>搜尋欄第一個元件是「模板」，列表「起止时间｜币种｜语系」，新增／編輯是另開頁面、第一步是活動模板設置，與卡 401～404 相符。</td></tr>
+<tr><td><b>派獎審核</b></td><td>搜尋欄第一個元件是活動 ID 輸入框，列表「活动ID｜会员帐号」，有「奖励金额/内容」欄，與卡 405～407 相符。</td></tr>
+<tr><td><b>活動報表 > 活動獎勵統計、活動數據統計</b></td><td>搜尋欄第一個元件是活動 ID 輸入框，列表「日期｜活动类型」「活动 ID｜会员账号」，活動獎勵統計有「派发金额(系统币)」，與卡 408～415 相符。</td></tr>
+<tr><td><b>VIP配置 > VIP特權（期 7）</b></td><td>五個區塊是「成长值及流水倍数」「成长值倍数设定」「返水/下注相關」「VIP回归成长值加成」「VIP充值金额稽核流水比例」，其中成長值及流水倍數、返水/下注相關有幣別下拉，其餘三塊沒有，與卡 047～056 的現況相符。</td></tr>
+<tr><td><b>VIP配置 > 成長值紀錄、會員福利紀錄（期 7）</b></td><td>搜尋欄第一個元件是「*会员名」；成長值紀錄列表「当前成长值｜币种」，上方有「成长值增加总计」「成长值扣减总计」與「修改会员成长值」；會員福利紀錄列表「会员名｜福利类别｜状态｜金额/积分｜币种」。與卡 057～064、576 相符。</td></tr>
+<tr><td><b>任務中心管理 > 任務設置、資料審核、任務完成紀錄、任務報表統計</b></td><td>任務設置搜尋欄「币别｜全部状态」，列表「任务ID｜任务类别」，新增／編輯彈窗第一列是「币种」；資料審核、任務完成紀錄的幣別下拉在搜尋欄中段，列表「会员名｜币种」；任務報表統計搜尋欄第一個是幣別下拉，列表「任务名称｜累计完成次数」，有「累计发放彩金」。與卡 389～400 相符。</td></tr>
+<tr><td><b>兌換碼活動 > 兌換碼、活動統計</b></td><td>兌換碼工具列只有「新增兑换码活动」，列表第一欄是「兑换码活动名称」，有「金额」欄，操作欄有「兑换码查询」；新增／編輯頁第一列是「兑换码活动名称」；活動統計搜尋欄第一個是「活动名称」。與卡 468～477 相符。</td></tr>
+</table></div>
+<h2>第 13 輪　代理結算</h2><p class="note">這個一級選單屬期 9（UAT 範圍外），還沒開發，只核對卡文寫的現況與位置。審核、取消、通過、駁回這類會改資料的按鈕沒有點，所以佣金報表的審核彈窗、查看彈窗（卡 430～434、438～441）這次沒看到。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>佣金報表(舊)</b></td><td>選單裡在「佣金报表」下面還有一頁「佣金报表(旧)」。搜尋「代理账号｜状态｜期数」，列表「代理账号｜期数｜充值｜提款｜体育总有效投注｜okgame总有效投注｜活动奖金｜佣金信息｜状态｜应结算｜实际结算｜实际结算信息｜备注｜操作」。</td><td>沒有這頁。</td><td class="k"><span class="tag ph">期 9（如果要寫）</span></td><td>頁名已標「旧」。這頁還有沒有在用，資訊不足。沒在用就不寫卡，待 PM 定</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>代理提款</b></td><td>列表「付款方式｜交易金额｜操作人」，金額是「300.00 (PHP)」單行，上方統計「出款总金额:0」，與卡 417、418 的現況相符。</td></tr>
+<tr><td><b>佣金方案管理 > 負盈利佣金方案、流水佣金方案</b></td><td>工具列只有「创建新佣金方案」，列表「序号｜佣金方案名称」，查看彈窗第一列是「佣金方案名称」，與卡 419～426 相符。</td></tr>
+<tr><td><b>佣金報表 > 負盈利返佣報表、流水返佣報表</b></td><td>搜尋欄第一個元件是「代理账号」，列表「代理账号｜总投注」，金額欄是「总投注、GGR（流水是累计有效投注金额）、应结算、其他费用、实际结算」，與卡 427～429、435～437 相符。</td></tr>
+</table></div>
+<h2>第 14 輪　平台費用</h2><p class="note">屬期 9（UAT 範圍外），還沒開發，只核對卡文寫的現況與位置。「付款」按鈕沒有點。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>平台費用結算</b></td><td>列表金額欄是「报表盈亏、平台费用、其他费用、第三方报表费用、总费用、已付费用、未付费用」七欄，操作欄有「查看详情信息」，與卡 442、443 相符。</td></tr>
+<tr><td><b>付款記錄</b></td><td>列表有「交易金额」，與卡 444 相符。</td></tr>
+</table></div>
+<h2>第 15 輪　紅包雨管理</h2><p class="note">屬期 8（UAT 範圍外），還沒開發，只核對卡文寫的現況與位置。搶包紀錄的排行榜彈窗（卡 453～455）這次沒有點開。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>紅包雨配置</b></td><td>頁面沒有搜尋欄，分「红包雨配置」「红包雨任务配置」兩個區塊，與卡 445 的現況相符。</td></tr>
+<tr><td><b>紅包雨列表</b></td><td>搜尋欄第一個元件是類型下拉，列表「红包ID｜红包类型」，有「投注金额」「红包金额」「抢包金额」，與卡 446～449 相符。</td></tr>
+<tr><td><b>搶包紀錄</b></td><td>搜尋欄第一個元件是類型下拉，列表「红包ID｜会员｜抢包金额｜汇率｜汇率抢包金额」，有「排行榜」按鈕，與卡 450～452 相符。</td></tr>
+<tr><td><b>紅包雨黑名單</b></td><td>規格書沒有卡，沒有金額也沒有幣種欄位。</td></tr>
+</table></div>
+<h2>第 16 輪　系統管理</h2><p class="note">系統參數管理屬期 1、綁定郵箱設置屬期 3，都已上測試站，這一輪核對的是「有沒有照規格做出來」，以及這段時間新加的參數落在哪一區。系統參數的比對方式是把規格書後台畫面裡的參數逐項對後台：分頁、通用設置／國家設置分區、區塊、參數名稱、「＋」按鈕。測試站只有菲律賓，國家下拉切換看不到差異。「维护管理」從選單點進去是 404 頁，這頁沒有看到。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>系統參數管理<br>注册登陆 分頁</b></td><td>國家設置區多了四個參數：<br>1. 過期時間參數配置的「会员OTP缓存过期时间（分钟，0为当次有效）」（OKF-2614）<br>2. 用戶其它參數的「是否开启Telegram授权登录」（OKF-2430）<br>3. 登入時驗證相關參數的「登录时是否查询NDRP」（OKF-2668）<br>4. 登入時驗證相關參數的「是否先检查系统NDRP数据」</td><td>後台畫面沒有這四個參數。</td><td>後台畫面補上，維度標記建議：<br>1. OTP 緩存過期時間標「平台」（比照会员在线过期时间）<br>2. Telegram 授權登入標「國家」（比照 Facebook、Apple 授權登入）<br>3. 兩個 NDRP 開關標「菲律賓」（比照 ndrp冻结开关）</td></tr>
+<tr><td><b>系統參數管理<br>注册登陆 分頁</b></td><td>「会员注册默认代理邀请码」（有「＋」）排在「用户其它参数」區塊最後。</td><td>後台畫面把它畫在「登入时验证相关参数」區塊最後。</td><td>後台畫面把這一列搬到「用户其它参数」區塊</td></tr>
+<tr><td><b>系統參數管理<br>系统相关配置 分頁</b></td><td>國家設置區的「系统相关参数」區塊多了：<br>1. 「备线客服Url」「备线客服Url2」<br>2. Web端、APP端兩個興趣選擇開關下面各一列「排序：slot／casino／perya／sports」（OKF-2543）<br>3. 區塊最後的「主题设置」，選項是默认主题、万圣节主题、圣诞节主题（OKF-2481、OKF-2758）</td><td>後台畫面沒有這幾個參數。</td><td>後台畫面補上，維度標記建議：<br>1. 備線客服 Url 標「平台」（比照平台在线客服url）<br>2. 興趣排序標「其他」（比照興趣選擇開關）<br>3. 主題設置標「平台」（比照系统默认皮肤）</td></tr>
+<tr><td><b>系統參數管理<br>KYC配置 分頁</b></td><td>1. 國家設置區的「EKYC相关参数」多了「KYC供应商选择V2（新版APP与H5）」與「Ekyc证件识别功能访问次数限制」（OKF-2398）<br>2. 通用設置區的「KYC短信配置」多了「KYC补充信息短信」開關與它的短信內容</td><td>後台畫面沒有這幾個參數。</td><td>後台畫面補上，維度標記建議：<br>1. 供應商選擇 V2 標「其他」（比照 KYC供应商选择）<br>2. 證件識別次數限制標「平台」<br>3. 補充信息短信開關標「平台」、內容標「語系」（比照 KYC不通过短信）</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>系統參數管理 > 分頁與分區</b></td><td>十一個分頁的名稱與順序和規格書一致。在線用戶數配置、短信相關配置、直播聊天室配置只有通用設置，發送郵箱配置是列表，與規格書「純平台分頁」的說明相符。其餘七個分頁都分「通用设置」「国家设置」兩區，國家設置區最上面是國家下拉（預設菲律宾）。</td></tr>
+<tr><td><b>系統參數管理 > 區塊歸區</b></td><td>每個區塊落在通用設置還是國家設置，都和規格書一致：注册登陆的三組註冊成功通知在通用、其餘在國家；充值提款只有「提款驳回提醒」在通用；推广相关的「更多联系参数」在國家；游戏配置的「游戏相关参数」在國家；系统相关配置的「系统相关参数」在國家；风控配置的自動審核與兩個預警條件在通用；KYC配置的「EKYC相关参数」「EKYC提交信息配置」在國家。</td></tr>
+<tr><td><b>系統參數管理 > 國家＋幣種參數的「＋」</b></td><td>有「＋」的參數是：会员注册默认代理邀请码、充值快捷选择金额设置、用户总余额小于设定金额则流水稽核清零、提现快捷选择金额设置，以及風控的單筆提款金額、7 天總輸贏、充提差、風控預警記錄、7 天體育總輸贏、取款金額、取款金額＋帳戶餘額、活動紅利、當日累計充值、當日累計提款、提款帳戶變動的提款金額。與規格書標「國家＋幣種」的參數一致。「＋」彈窗沒有點開。</td></tr>
+<tr><td><b>綁定郵箱設置（期 3）</b></td><td>三個分頁都做出來了：綁定郵箱設置分頁標題旁有國家下拉（預設菲律宾）；郵箱管理搜尋欄「国家｜邮箱名称」，列表「国家｜邮箱名称｜后缀」，新增彈窗「后缀」下面是「国家」；OTP郵件模版有國家下拉（預設菲律宾）。卡 570～573、575 已做出來。郵箱管理列表沒有資料，編輯彈窗（卡 574）沒看到。</td></tr>
+<tr><td><b>國家地區定製IP白名單</b></td><td>列表與彈窗有「国家」。卡 460～463 已在刪除紀錄（排除），不用動。</td></tr>
+<tr><td><b>導出每小時三方注單、權限管理、角色管理、域名配置、導航配置、IP白名單配置、NDRP名單配置、NDRP白名單、風控黑名單配置、短信免打擾名單配置、App黑名單配置、代理商加盟名單、反饋列表</b></td><td>規格書沒有卡，沒有金額欄，也沒有國家幣種欄位。</td></tr>
+</table></div>
+<h2>第 17 輪　專項活動</h2><p class="note">專項活動屬期 8（UAT 範圍外）。規格書只有卡 478 一張：整個選單不做畫面調整，舊有與後續新開的活動都由 RD 以程式帶入「菲律賓＋PHP」。所以這一輪只確認選單，不逐頁看。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<div class="wrap"><table><tr><th style="width:150px">規格書頁</th><th>後台現況</th><th>規格書現在寫的</th><th>要改什麼</th></tr>
+<tr><td><b>復活節砸蛋管理、五一挖金<br>（規格書側欄的兩組）</b></td><td>後台選單已經沒有「复活节砸蛋管理」「五一挖金」「抽奖活动管理」（OKF-2929 隱藏）。</td><td>側欄還有「復活節砸蛋管理」「五一挖金」兩組，卡 464～467 寫的是這兩組的活動配置與活動報表。</td><td>建議：卡 464～467 移到刪除紀錄、側欄拿掉這兩組，原因寫「選單已隱藏（OKF-2929）」。落地時再確認</td></tr>
+</table></div>
+<h3 class="h3">後台有、規格書沒有</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>專項活動 選單</b></td><td>選單現在有 63 項，包含這段時間新開的登录有礼活动、新客每日存款活动、Colorgame翻倍活动、每日返水加码活动等，以及「大奖池活动」底下的活动配置、VIP派券配置、券奖纪录、开奖记录、日统计报表、黑名单用户、手动派发奖券。依卡 478，新開的活動同樣由程式帶入菲律賓＋PHP，不用為個別活動補卡。</td></tr>
+</table></div>
+<h2>第 18 輪　積分商城</h2><p class="note">屬期 8（UAT 範圍外），還沒開發，只核對卡文寫的現況與位置。發券審核的通過、拒絕沒有點。優惠券記錄、免費項目記錄的贈送彈窗（卡 514、521）這次沒有點開。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>黑名單設置（新頁）</b></td><td>搜尋「*会员名」，列表「更新时间｜会员ID｜会员名｜操作」，新增黑名單彈窗只有會員名。</td><td>沒有這頁。</td><td class="k"><span class="tag ph">期 8</span></td><td>沒有金額也沒有幣種。建議不寫卡</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>積分商城設置</b></td><td>積分規則設定區塊有幣別下拉，與卡 479 相符。</td></tr>
+<tr><td><b>輪播圖管理 > PC輪播圖、H5輪播圖</b></td><td>搜尋欄是幣別下拉，列表第一欄是「语系」，新增／編輯彈窗「币种」在「语系」上方，與卡 480～487 相符。</td></tr>
+<tr><td><b>商品類別管理</b></td><td>搜尋欄第一個元件是「名」，列表「排序｜名」，新增／編輯彈窗第一列是「排序」，與卡 488～491 相符。</td></tr>
+<tr><td><b>用戶積分紀錄</b></td><td>搜尋欄第一個元件是「所有交易类型」，列表「会员名｜创建时间」，與卡 492、493 相符。</td></tr>
+<tr><td><b>商品管理</b></td><td>搜尋欄「币别｜全部类型」，列表「排序｜类型」，新增／編輯彈窗第一列是「币种」，與卡 494～497 相符。</td></tr>
+<tr><td><b>商品兌換紀錄 > 商品兌換紀錄、盲盒抽獎紀錄、Ichiban Kuji 抽獎紀錄</b></td><td>搜尋欄第一個元件都是幣別下拉，後面分別是狀態下拉、會員名、會員名；列表都是「创建时间｜币种」後接商品名稱或盲盒名稱。與卡 498～501、656、657 相符。</td></tr>
+<tr><td><b>發券審核 > 發券審核、審核紀錄</b></td><td>搜尋欄第一個元件是「活动名称」，列表資料欄第一欄是「活动名称」（發券審核分頁最前面多了一欄複選框），與卡 502～505 相符。</td></tr>
+<tr><td><b>優惠券管理 > 優惠券配置、優惠券記錄</b></td><td>優惠券配置搜尋欄「币别｜全部优惠券」，列表第一欄是「币种」，新增／編輯彈窗（標題是新增任务、编辑任务）第一列是「币种」；優惠券記錄上方統計區的搜尋是時間，下方搜尋欄第一個是「全部优惠券」，列表「会员账号｜获得时间」。與卡 506～513 相符。</td></tr>
+<tr><td><b>免費旋轉管理 > 四個分頁</b></td><td>免費項目配置搜尋欄「币别｜厂商」，列表第一欄是「币种」，新增／編輯彈窗第一列是「币种」；免費項目記錄搜尋欄第一個是「全部免费旋转」，列表「会员账号｜获得时间」；免費項目統計、免費項目發送記錄搜尋欄第一個是「所有状态」，列表「会员账号｜免费旋转名称」。與卡 515～520、522～525 相符。</td></tr>
+</table></div>
+<h2>第 19 輪　控制後台</h2><p class="note">規格書的控制後台只有四頁有卡：平台列表（卡 541、542，期 1）、遊戲設置（卡 658、659，期 4）、操作日誌（卡 526、527，期 1）、幣種管理（卡 528～530，期 1）。控制後台是跨平台的設定，這一輪各頁只看搜尋欄與列表，彈窗只開了新增平台與修改遊戲兩個，定時任務、緩存、結算這類會動到系統的按鈕都沒有點。</p>
+<h3 class="h3">規格書要跟著後台改</h3>
+<p class="note">這一輪沒有。</p>
+<h3 class="h3">後台有、規格書沒有</h3>
+<div class="wrap"><table><tr><th style="width:150px">後台頁</th><th>後台現況</th><th>規格書</th><th>初判期別</th><th>建議</th></tr>
+<tr><td><b>有金額欄但規格書沒有寫到的頁</b></td><td>1. 創信體育 > 注單管理：金額欄的值是兩行、帶 (PHP)<br>2. 統計報表 > 球類報表：列表最後有「币种」欄<br>3. 統計報表 > 每日盈利報表：投注金額、會員輸贏等沒有標幣別<br>4. 創信體育 > 玩法管理 > 玩法限額：最小投注額、最大賠付額依平台設定<br>5. 平台管理 > 平台支付配置：列表有「汇率」欄</td><td>控制後台只寫了四頁。</td><td class="k"><span class="tag ph">（如果要寫）</span></td><td>這些頁當時為什麼沒列進規格書，資訊不足。建議控制後台是內部跨平台工具，維持不列，待 PM 定</td></tr>
+</table></div>
+<h3 class="h3">相符，不用動</h3><div class="wrap"><table><tr><th style="width:260px">後台頁</th><th>核對結果</th></tr>
+<tr><td><b>平台管理 > 平台列表（期 1）</b></td><td>列表「报表顯示(Boss后台)｜投注站｜状态」，投注站欄顯示「停用」純文字；新增平台彈窗有「投注站系统启用状态：启用／停用」。卡 541、542 已做出來。</td></tr>
+<tr><td><b>日誌管理 > 操作日誌（期 1）</b></td><td>搜尋欄「消息类型」下拉最後一個選項是「汇率」，卡 526 已做出來。卡 527 的匯率調整明細要有匯率異動紀錄才看得到，這次沒有驗。</td></tr>
+<tr><td><b>系統管理 > 幣種管理（期 1）</b></td><td>三個分頁「币种信息｜国家信息｜每月汇率纪录」；每月匯率紀錄搜尋欄「币种（全部币种）｜月份（2026-11～2026-12）」，列表「日期｜币种｜当月汇率」，日期格式是 261201。卡 528～530 已做出來。</td></tr>
+<tr><td><b>三方遊戲 > 遊戲設置（期 4）</b></td><td>列表是「公司名称｜试玩支持状态」，中間沒有「國家/幣種」欄；修改遊戲彈窗「不可使用国家」下面直接是「试玩支持状态」，沒有「國家/幣種」欄位。卡 658、659 在測試站還沒做出來（這兩張是 11/4 才補的卡）。</td></tr>
+<tr><td><b>其餘 29 頁</b></td><td>抽成方案、初始角色、創信客服、一級分類、登錄日志、錯誤日志、權限管理三頁、帳號管理兩頁、系統管理其餘七頁、創信體育其餘六頁，規格書沒有卡，也沒有國家幣種欄位。</td></tr>
+</table></div>
+</div>
+<div class="pg" id="pg-d">
+<h2>怎麼落地</h2><p class="note">後台全掃完之後整理的清單，還沒有動規格書。一批一個一級選單，每批先列出確切的改法（卡文原句、新句），PM 確認後才改，改完驗證再出檔。新卡從 660 起依落地順序編號，版本從 V5.09 起。「待 PM 定」的項目落到那一批時再定。日誌管理掃完沒有要動的，不在清單裡。</p>
+<div class="kpis"><div class="kpi"><b>141</b><span>張小卡要動或要補</span></div><div class="kpi"><b>106</b><span>張既有卡要改</span></div><div class="kpi"><b>35</b><span>張新卡要補（估）</span></div><div class="kpi"><b>8</b><span>處側欄要調</span></div><div class="kpi"><b>10</b><span>頁既有後台畫面要更新</span></div><div class="kpi"><b>107</b><span>個頁／分頁要新畫後台畫面</span></div><div class="kpi"><b>13</b><span>項待 PM 定</span></div></div>
+<p class="note">算法：一張小卡算一個，同一張卡只算一次。既有卡 106 張分四種改法：只改位置路徑或名稱 72 張、改卡文內容 26 張、整張重寫 4 張、移到刪除紀錄 4 張。新卡 35 張是比照同類既有卡的張數估的，落地提案時可能合併或拆開。「待 PM 定」的 13 項裡另外牽涉 8 張既有卡（122、171～173、410～412、595），定了之後才知道要不要動，沒有算進上面的數字。後台畫面以「頁／分頁」為單位另外算，不算在 141 張裡。</p>
+<h2>各批數量</h2><div class="wrap"><table><tr><th>批次</th><th>期別</th><th class="n">只改路徑或名稱</th><th class="n">改卡文內容</th><th class="n">整張重寫</th><th class="n">移到刪除紀錄</th><th class="n">既有卡小計</th><th class="n">補新卡（估）</th><th class="n">小卡合計</th><th class="n">側欄</th><th class="n">後台畫面要更新</th><th class="n">後台畫面要新畫</th><th class="n">待 PM 定</th></tr>
+<tr><td class="k"><b>第 0 批　修改浮窗</b></td><td class="k">全份</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>—</b></td><td class="n"><b>—</b></td><td class="n"><b>—</b></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="k"><b>第 1 批　用戶管理</b></td><td class="k">期 1、期 3</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>—</b></td><td class="n"><b>8 張</b></td><td class="n"><b>8 張</b></td><td class="n">—</td><td class="n">1 頁</td><td class="n">3 個</td><td class="n">—</td></tr>
+<tr><td class="k"><b>第 2 批　財務管理、提現管理、數據</b></td><td class="k">期 2、期 4、期 6</td><td class="n">—</td><td class="n">4 張</td><td class="n">—</td><td class="n">—</td><td class="n"><b>4 張</b></td><td class="n"><b>—</b></td><td class="n"><b>4 張</b></td><td class="n">—</td><td class="n">—</td><td class="n">15 個</td><td class="n">1 項</td></tr>
+<tr><td class="k"><b>第 3 批　數據報表、平台概況</b></td><td class="k">期 4、期 5</td><td class="n">—</td><td class="n">7 張</td><td class="n">—</td><td class="n">—</td><td class="n"><b>7 張</b></td><td class="n"><b>7 張</b></td><td class="n"><b>14 張</b></td><td class="n">—</td><td class="n">1 頁</td><td class="n">17 個</td><td class="n">3 項</td></tr>
+<tr><td class="k"><b>第 4 批　遊戲管理</b></td><td class="k">期 4</td><td class="n">4 張</td><td class="n">4 張</td><td class="n">—</td><td class="n">—</td><td class="n"><b>8 張</b></td><td class="n"><b>2 張</b></td><td class="n"><b>10 張</b></td><td class="n">—</td><td class="n">3 頁</td><td class="n">5 個</td><td class="n">—</td></tr>
+<tr><td class="k"><b>第 5 批　公告管理</b></td><td class="k">期 8</td><td class="n">2 張</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>2 張</b></td><td class="n"><b>—</b></td><td class="n"><b>2 張</b></td><td class="n">—</td><td class="n">—</td><td class="n">6 個</td><td class="n">1 項</td></tr>
+<tr><td class="k"><b>第 6 批　充值配置（新）</b></td><td class="k">期 2</td><td class="n">18 張</td><td class="n">1 張</td><td class="n">—</td><td class="n">—</td><td class="n"><b>19 張</b></td><td class="n"><b>12 張</b></td><td class="n"><b>31 張</b></td><td class="n">2 處</td><td class="n">3 頁</td><td class="n">2 個</td><td class="n">2 項</td></tr>
+<tr><td class="k"><b>第 7 批　活動配置</b></td><td class="k">期 8</td><td class="n">4 張</td><td class="n">9 張</td><td class="n">—</td><td class="n">—</td><td class="n"><b>13 張</b></td><td class="n"><b>—</b></td><td class="n"><b>13 張</b></td><td class="n">—</td><td class="n">—</td><td class="n">24 個</td><td class="n">1 項</td></tr>
+<tr><td class="k"><b>第 8 批　活動配置（新）</b></td><td class="k">期 7、期 8</td><td class="n">44 張</td><td class="n">1 張</td><td class="n">4 張</td><td class="n">—</td><td class="n"><b>49 張</b></td><td class="n"><b>6 張</b></td><td class="n"><b>55 張</b></td><td class="n">5 處</td><td class="n">1 頁</td><td class="n">8 個</td><td class="n">3 項</td></tr>
+<tr><td class="k"><b>第 9 批　代理結算、平台費用、紅包雨管理、專項活動、積分商城</b></td><td class="k">期 8、期 9</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">4 張</td><td class="n"><b>4 張</b></td><td class="n"><b>—</b></td><td class="n"><b>4 張</b></td><td class="n">1 處</td><td class="n">—</td><td class="n">27 個</td><td class="n">1 項</td></tr>
+<tr><td class="k"><b>第 10 批　系統管理</b></td><td class="k">期 1</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>—</b></td><td class="n"><b>—</b></td><td class="n"><b>—</b></td><td class="n">—</td><td class="n">1 頁</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="k"><b>第 11 批　控制後台</b></td><td class="k">期 1、期 4</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n"><b>—</b></td><td class="n"><b>—</b></td><td class="n"><b>—</b></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">1 項</td></tr>
+<tr style="background:#f3f4f6"><td class="k"><b>總計</b></td><td></td><td class="n"><b>72 張</b></td><td class="n"><b>26 張</b></td><td class="n"><b>4 張</b></td><td class="n"><b>4 張</b></td><td class="n"><b>106 張</b></td><td class="n"><b>35 張</b></td><td class="n"><b>141 張</b></td><td class="n"><b>8 處</b></td><td class="n"><b>10 頁</b></td><td class="n"><b>107 個</b></td><td class="n"><b>13 項</b></td></tr></table></div>
+<h2>後台畫面盤點</h2><p class="note">規格書每個「有小卡的頁／分頁」有沒有畫後台畫面，逐一查過。增補規範第十節寫的是「每個受改動的頁面／分頁都要刻」，所以沒畫的都算要補。<b>12/24 已定：要新畫的全部都補（之前沒有附上），跟著各批落地一起畫，每一批的畫面先經 PM 確認才放進規格書。</b></p>
+<div class="wrap"><table><tr><th>期別</th><th class="n">有小卡的頁／分頁</th><th class="n">已經有後台畫面</th><th class="n">沒畫</th><th class="n">其中不用畫</th><th class="n">要新畫</th><th>沒畫的是哪些</th></tr>
+<tr><td class="k"><b>期 1、期 3（已上測試站）</b></td><td class="n">14</td><td class="n">12</td><td class="n">2</td><td class="n">—</td><td class="n"><b>2 個</b></td><td>用戶管理：投注站（1 個）<br>財務管理：投注站兌換記錄（1 個）</td></tr>
+<tr><td class="k"><b>期 4（已上測試站）</b></td><td class="n">17</td><td class="n">8</td><td class="n">9</td><td class="n">—</td><td class="n"><b>9 個</b></td><td>數據：三方注單、三方報表、三方遊戲報表(稅收分類)（3 個）<br>數據報表：球類報表（1 個）<br>遊戲管理：投注紀錄、第三方對局查詢、第三方對局查詢(首頁分類)、第三方其他費用（5 個）</td></tr>
+<tr><td class="k"><b>期 2（未開發）</b></td><td class="n">15</td><td class="n">8</td><td class="n">7</td><td class="n">—</td><td class="n"><b>7 個</b></td><td>財務管理：充值紀錄、提款紀錄、資金明細、兌換紀錄、資金明細(新)（7 個）</td></tr>
+<tr><td class="k"><b>期 5（未開發）</b></td><td class="n">22</td><td class="n">5</td><td class="n">17</td><td class="n">—</td><td class="n"><b>17 個</b></td><td>數據：每日用戶報表（1 個）<br>數據報表：平台報表、投注站報表、總代報表、代理報表、會員報表、三方游戏报表(新)、三方游戏报表(汇总)、投注站统计（15 個）<br>平台概況：財務數據（1 個）</td></tr>
+<tr><td class="k"><b>期 6（未開發）</b></td><td class="n">3</td><td class="n">0</td><td class="n">3</td><td class="n">—</td><td class="n"><b>3 個</b></td><td>財務管理：修改餘額審批（1 個）<br>提現管理：提現風控審核（2 個）</td></tr>
+<tr><td class="k"><b>期 7（未開發）</b></td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">—</td><td class="n"><b>—</b></td><td>—</td></tr>
+<tr><td class="k"><b>期 8（UAT 範圍外）</b></td><td class="n">61</td><td class="n">0</td><td class="n">61</td><td class="n">5 個</td><td class="n"><b>56 個</b></td><td>公告管理：公告配置、消息推送（6 個）<br>活動配置：活動列表、活动类别管理、派獎審核、活動圖素材管理、輪播圖素材管理、獎勵中心活動管理、任務中心管理（24 個）<br>活動配置(新)：活動列表、派獎審核&活動報表（4 個）<br>紅包雨管理：紅包雨配置、紅包雨列表、搶包紀錄（3 個）<br>復活節砸蛋管理：活動配置、活動報表（2 個）<br>五一挖金：活動配置、活動報表（2 個）<br>兌換碼：兌換碼、活動統計（2 個）<br>專項活動：所有活動（1 個）<br>積分商城：積分商城設置、輪播圖管理、商品類別管理、用戶積分紀錄、商品管理、商品兌換紀錄、發卷審核、優惠卷管理、免費旋轉管理（17 個）</td></tr>
+<tr><td class="k"><b>期 9（UAT 範圍外）</b></td><td class="n">7</td><td class="n">0</td><td class="n">7</td><td class="n">—</td><td class="n"><b>7 個</b></td><td>代理結算：代理提款、佣金方案管理、佣金報表（5 個）<br>平台費用：平台費用結算、付款紀錄（2 個）</td></tr>
+<tr style="background:#f3f4f6"><td class="k"><b>總計</b></td><td class="n"><b>142</b></td><td class="n"><b>36</b></td><td class="n"><b>106</b></td><td class="n"><b>5 個</b></td><td class="n"><b>101 個</b></td><td></td></tr></table></div>
+<p class="note">不用畫的 5 個：復活節砸蛋管理 2 個、五一挖金 2 個（卡要移到刪除紀錄），專項活動 1 個（卡 478 寫明不做畫面調整）。另外新卡會帶出 6 個新頁／新分頁也要畫：用戶管理 > NDRP审核｜NDRP审核、用戶管理 > NDRP审核｜NDRP审核历史、充值配置(新) > 在线商户配置（新）｜线下银行字典、充值配置(新) > 在线支付展示配置（新）｜充值展示配置（新）、活動配置(新) > VIP配置｜內部VIP層級配置、活動配置(新) > 活動報表｜活動道具統計。所以要新畫的總共是 101＋6＝107 個。系統參數管理沒有小卡但已經有整頁後台畫面，不在這張表裡。</p>
+<details><summary>沒畫後台畫面的 106 個頁／分頁明細</summary><div class="wrap"><table><tr><th>一級選單</th><th>頁</th><th>分頁</th><th>期別</th><th>卡號</th><th class="n">卡數</th><th>落在哪一批</th><th>備註</th></tr>
+<tr><td class="k">用戶管理</td><td>投注站</td><td>—</td><td class="k">期 1、期 3</td><td>001、002、004～010</td><td class="n">9</td><td class="k">第 1 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>充值紀錄</td><td>—</td><td class="k">期 2</td><td>065～068</td><td class="n">4</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>提款紀錄</td><td>待處理訂單</td><td class="k">期 2</td><td>069～074</td><td class="n">6</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>提款紀錄</td><td>出款歷史紀錄</td><td class="k">期 2</td><td>075～079</td><td class="n">5</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>資金明細</td><td>資金明細</td><td class="k">期 2</td><td>080～082、641、642</td><td class="n">5</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>資金明細</td><td>代理佣金明細</td><td class="k">期 2</td><td>083、084</td><td class="n">2</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>兌換紀錄</td><td>—</td><td class="k">期 2</td><td>085、086</td><td class="n">2</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>投注站兌換記錄</td><td>—</td><td class="k">期 3</td><td>087、088</td><td class="n">2</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>修改餘額審批</td><td>—</td><td class="k">期 6</td><td>089～091</td><td class="n">3</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">財務管理</td><td>資金明細(新)</td><td>—</td><td class="k">期 2</td><td>092～094</td><td class="n">3</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">提現管理</td><td>提現風控審核</td><td>待處理訂單</td><td class="k">期 6</td><td>097～105</td><td class="n">9</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">提現管理</td><td>提現風控審核</td><td>出款歷史紀錄</td><td class="k">期 6</td><td>106～114</td><td class="n">9</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">數據</td><td>三方注單</td><td>—</td><td class="k">期 4</td><td>115～118、626、627</td><td class="n">6</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">數據</td><td>三方報表</td><td>—</td><td class="k">期 4</td><td>119～122</td><td class="n">4</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">數據</td><td>每日用戶報表</td><td>—</td><td class="k">期 5</td><td>123</td><td class="n">1</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">數據</td><td>三方遊戲報表(稅收分類)</td><td>—</td><td class="k">期 4</td><td>124～127、632、633</td><td class="n">6</td><td class="k">第 2 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>平台報表</td><td>—</td><td class="k">期 5</td><td>128</td><td class="n">1</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>投注站報表</td><td>體育報表</td><td class="k">期 5</td><td>129～131</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>投注站報表</td><td>第三方遊戲報表</td><td class="k">期 5</td><td>132～134</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>投注站報表</td><td>資金報表</td><td class="k">期 5</td><td>135～137</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>總代報表</td><td>—</td><td class="k">期 5</td><td>569</td><td class="n">1</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>代理報表</td><td>體育報表</td><td class="k">期 5</td><td>138～140</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>代理報表</td><td>第三方遊戲報表</td><td class="k">期 5</td><td>141～143</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>代理報表</td><td>資金報表</td><td class="k">期 5</td><td>144～146</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>會員報表</td><td>體育報表</td><td class="k">期 5</td><td>147～149</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>會員報表</td><td>第三方遊戲報表</td><td class="k">期 5</td><td>150～152</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>會員報表</td><td>資金報表</td><td class="k">期 5</td><td>153～155</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>會員報表</td><td>第三方遊戲報表(遊戲維度)</td><td class="k">期 5</td><td>156～158</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>球類報表</td><td>—</td><td class="k">期 4</td><td>159～161</td><td class="n">3</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>三方游戏报表(新)</td><td>—</td><td class="k">期 5</td><td>162～173、638</td><td class="n">13</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>三方游戏报表(汇总)</td><td>—</td><td class="k">期 5</td><td>174～177</td><td class="n">4</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">數據報表</td><td>投注站统计</td><td>—</td><td class="k">期 5</td><td>178、179</td><td class="n">2</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">平台概況</td><td>財務數據</td><td>—</td><td class="k">期 5</td><td>189～198</td><td class="n">10</td><td class="k">第 3 批</td><td></td></tr>
+<tr><td class="k">遊戲管理</td><td>投注紀錄</td><td>歷史注單</td><td class="k">期 4</td><td>208～211、628、629</td><td class="n">6</td><td class="k">第 4 批</td><td></td></tr>
+<tr><td class="k">遊戲管理</td><td>投注紀錄</td><td>历史注单(New)</td><td class="k">期 4</td><td>212～214、630、631</td><td class="n">5</td><td class="k">第 4 批</td><td></td></tr>
+<tr><td class="k">遊戲管理</td><td>第三方對局查詢</td><td>—</td><td class="k">期 4</td><td>218～221、634、635</td><td class="n">6</td><td class="k">第 4 批</td><td></td></tr>
+<tr><td class="k">遊戲管理</td><td>第三方對局查詢(首頁分類)</td><td>—</td><td class="k">期 4</td><td>222～225、636、637</td><td class="n">6</td><td class="k">第 4 批</td><td></td></tr>
+<tr><td class="k">遊戲管理</td><td>第三方其他費用</td><td>—</td><td class="k">期 4</td><td>226～229</td><td class="n">4</td><td class="k">第 4 批</td><td></td></tr>
+<tr><td class="k">公告管理</td><td>公告配置</td><td>遊戲公告</td><td class="k">期 8</td><td>247～250</td><td class="n">4</td><td class="k">第 5 批</td><td></td></tr>
+<tr><td class="k">公告管理</td><td>公告配置</td><td>平台公告</td><td class="k">期 8</td><td>251～254</td><td class="n">4</td><td class="k">第 5 批</td><td></td></tr>
+<tr><td class="k">公告管理</td><td>消息推送</td><td>App推送</td><td class="k">期 8</td><td>255、256</td><td class="n">2</td><td class="k">第 5 批</td><td></td></tr>
+<tr><td class="k">公告管理</td><td>消息推送</td><td>自定義消息</td><td class="k">期 8</td><td>257～259</td><td class="n">3</td><td class="k">第 5 批</td><td></td></tr>
+<tr><td class="k">公告管理</td><td>消息推送</td><td>定時消息</td><td class="k">期 8</td><td>260～262</td><td class="n">3</td><td class="k">第 5 批</td><td></td></tr>
+<tr><td class="k">公告管理</td><td>消息推送</td><td>短信群發</td><td class="k">期 8</td><td>263～265</td><td class="n">3</td><td class="k">第 5 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活動列表</td><td>—</td><td class="k">期 8</td><td>307～310</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活动类别管理</td><td>—</td><td class="k">期 8</td><td>311～314</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>派獎審核</td><td>—</td><td class="k">期 8</td><td>315～317</td><td class="n">3</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活動圖素材管理</td><td>優惠活動</td><td class="k">期 8</td><td>318～324</td><td class="n">7</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活動圖素材管理</td><td>彈窗活動</td><td class="k">期 8</td><td>325～336</td><td class="n">12</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活動圖素材管理</td><td>啟動頁</td><td class="k">期 8</td><td>337～340</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活動圖素材管理</td><td>啟動圖</td><td class="k">期 8</td><td>341～344</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活動圖素材管理</td><td>註冊登錄頁</td><td class="k">期 8</td><td>345～348</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>活動圖素材管理</td><td>廣告位</td><td class="k">期 8</td><td>349～352</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>首頁輪播圖</td><td class="k">期 8</td><td>353～356</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>新聞輪播圖</td><td class="k">期 8</td><td>357～360</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>App下載</td><td class="k">期 8</td><td>361～364</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>新版分類輪播圖</td><td class="k">期 8</td><td>365～368</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>新版首頁輪播圖</td><td class="k">期 8</td><td>369～372</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>H5體育首頁輪播圖</td><td class="k">期 8</td><td>373～376</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>Jackpot轮播</td><td class="k">期 8</td><td>377～380</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>新版首页轮播图（新）</td><td class="k">期 8</td><td>381～384</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>Jackpot轮播V2</td><td class="k">期 8</td><td>648～651</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>輪播圖素材管理</td><td>新版首页轮播图（新）V2</td><td class="k">期 8</td><td>652～655</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>獎勵中心活動管理</td><td>—</td><td class="k">期 8</td><td>385～388</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>任務中心管理</td><td>任務設置</td><td class="k">期 8</td><td>389～392</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>任務中心管理</td><td>資料審核</td><td class="k">期 8</td><td>393、394</td><td class="n">2</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>任務中心管理</td><td>任務完成紀錄</td><td class="k">期 8</td><td>395、396</td><td class="n">2</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置</td><td>任務中心管理</td><td>任務報表統計</td><td class="k">期 8</td><td>397～400</td><td class="n">4</td><td class="k">第 7 批</td><td></td></tr>
+<tr><td class="k">活動配置(新)</td><td>活動列表</td><td>—</td><td class="k">期 8</td><td>401～404</td><td class="n">4</td><td class="k">第 8 批</td><td></td></tr>
+<tr><td class="k">活動配置(新)</td><td>派獎審核&活動報表</td><td>派獎審核</td><td class="k">期 8</td><td>405～407</td><td class="n">3</td><td class="k">第 8 批</td><td></td></tr>
+<tr><td class="k">活動配置(新)</td><td>派獎審核&活動報表</td><td>活動獎勵統計</td><td class="k">期 8</td><td>408～413</td><td class="n">6</td><td class="k">第 8 批</td><td></td></tr>
+<tr><td class="k">活動配置(新)</td><td>派獎審核&活動報表</td><td>活動數據統計</td><td class="k">期 8</td><td>414～416</td><td class="n">3</td><td class="k">第 8 批</td><td></td></tr>
+<tr><td class="k">代理結算</td><td>代理提款</td><td>—</td><td class="k">期 9</td><td>417、418</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">代理結算</td><td>佣金方案管理</td><td>負盈利佣金方案</td><td class="k">期 9</td><td>419～422</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">代理結算</td><td>佣金方案管理</td><td>流水佣金方案</td><td class="k">期 9</td><td>423～426</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">代理結算</td><td>佣金報表</td><td>負盈利返佣報表</td><td class="k">期 9</td><td>427～434</td><td class="n">8</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">代理結算</td><td>佣金報表</td><td>流水返佣報表</td><td class="k">期 9</td><td>435～441</td><td class="n">7</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">平台費用</td><td>平台費用結算</td><td>—</td><td class="k">期 9</td><td>442、443</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">平台費用</td><td>付款紀錄</td><td>—</td><td class="k">期 9</td><td>444</td><td class="n">1</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">紅包雨管理</td><td>紅包雨配置</td><td>—</td><td class="k">期 8</td><td>445</td><td class="n">1</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">紅包雨管理</td><td>紅包雨列表</td><td>—</td><td class="k">期 8</td><td>446～449</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">紅包雨管理</td><td>搶包紀錄</td><td>—</td><td class="k">期 8</td><td>450～455</td><td class="n">6</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">復活節砸蛋管理</td><td>活動配置</td><td>—</td><td class="k">期 8</td><td>464</td><td class="n">1</td><td class="k">第 9 批</td><td>卡要移到刪除紀錄</td></tr>
+<tr><td class="k">復活節砸蛋管理</td><td>活動報表</td><td>—</td><td class="k">期 8</td><td>465</td><td class="n">1</td><td class="k">第 9 批</td><td>卡要移到刪除紀錄</td></tr>
+<tr><td class="k">五一挖金</td><td>活動配置</td><td>—</td><td class="k">期 8</td><td>466</td><td class="n">1</td><td class="k">第 9 批</td><td>卡要移到刪除紀錄</td></tr>
+<tr><td class="k">五一挖金</td><td>活動報表</td><td>—</td><td class="k">期 8</td><td>467</td><td class="n">1</td><td class="k">第 9 批</td><td>卡要移到刪除紀錄</td></tr>
+<tr><td class="k">兌換碼</td><td>兌換碼</td><td>—</td><td class="k">期 8</td><td>468～474</td><td class="n">7</td><td class="k">第 8 批</td><td></td></tr>
+<tr><td class="k">兌換碼</td><td>活動統計</td><td>—</td><td class="k">期 8</td><td>475～477</td><td class="n">3</td><td class="k">第 8 批</td><td></td></tr>
+<tr><td class="k">專項活動</td><td>所有活動</td><td>—</td><td class="k">期 8</td><td>478</td><td class="n">1</td><td class="k">第 9 批</td><td>卡 478 寫明不做畫面調整</td></tr>
+<tr><td class="k">積分商城</td><td>積分商城設置</td><td>—</td><td class="k">期 8</td><td>479</td><td class="n">1</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>輪播圖管理</td><td>PC輪播圖</td><td class="k">期 8</td><td>480～483</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>輪播圖管理</td><td>H5輪播圖</td><td class="k">期 8</td><td>484～487</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>商品類別管理</td><td>—</td><td class="k">期 8</td><td>488～491</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>用戶積分紀錄</td><td>—</td><td class="k">期 8</td><td>492、493</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>商品管理</td><td>—</td><td class="k">期 8</td><td>494～497</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>商品兌換紀錄</td><td>商品兌換紀錄</td><td class="k">期 8</td><td>498、499</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>商品兌換紀錄</td><td>盲盒抽獎紀錄</td><td class="k">期 8</td><td>500、501</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>商品兌換紀錄</td><td>Ichiban Kuji 抽獎紀錄</td><td class="k">期 8</td><td>656、657</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>發卷審核</td><td>發卷審核</td><td class="k">期 8</td><td>502、503</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>發卷審核</td><td>審核紀錄</td><td class="k">期 8</td><td>504、505</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>優惠卷管理</td><td>優惠卷配置</td><td class="k">期 8</td><td>506～509</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>優惠卷管理</td><td>優惠卷紀錄</td><td class="k">期 8</td><td>510～514</td><td class="n">5</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>免費旋轉管理</td><td>免費項目配置</td><td class="k">期 8</td><td>515～518</td><td class="n">4</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>免費旋轉管理</td><td>免費項目紀錄</td><td class="k">期 8</td><td>519～521</td><td class="n">3</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>免費旋轉管理</td><td>免費項目統計</td><td class="k">期 8</td><td>522、523</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+<tr><td class="k">積分商城</td><td>免費旋轉管理</td><td>免費項目發送紀錄</td><td class="k">期 8</td><td>524、525</td><td class="n">2</td><td class="k">第 9 批</td><td></td></tr>
+</table></div></details>
+<h2>第 0 批　修改浮窗　<span class="tag ph">全份</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>—</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 規格書右側加修改浮窗，做法照「新客每日存款活动 V2.3」的浮窗：固定在右邊、可收合，依版本 → 主題 → 編號項目列出，點一下跳到那張卡並畫框。從 V5.09 開始記，不回補舊版本。</td></tr>
+<tr><th>補新卡</th><td>—</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>—</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>—</td></tr>
+<tr><th>待 PM 定</th><td>—</td></tr>
+</table></div>
+<h2>第 1 批　用戶管理　<span class="tag ph">期 1、期 3</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>補新卡（估）2 張：會員「资金明细(新)」彈窗的列表交易金額、總投注額統計（比照卡 093、094）<br>補新卡（估）6 張：NDRP审核、NDRP审核历史 兩個分頁的會員信息國家幣種、投注站代碼依代理線、餘額與存提款法幣，每分頁 3 張（比照卡 039、640、045）<br>既有後台畫面要更新 1 頁：會員<br>後台畫面要新畫 3 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>—</td></tr>
+<tr><th>補新卡</th><td>1. 會員列表操作欄「资金明细(新)」彈窗（期 2），比照卡 093、094<br>2. NDRP审核新頁的 NDRP审核、NDRP审核历史 兩個分頁（期 3），會員信息補國家幣種、投注站代碼依代理線顯示、餘額以法幣顯示</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. 投注站新增頁、詳情彈窗補「前台显示」<br>2. 會員列表操作欄補「资金明细(新)」「NDRP校验」、日期信息補「最后活跃时间」<br>3. 編輯用戶彈窗補「NDRP提款」「Telegram授权登录」，批量更新用戶資訊補齊 8 種狀態</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 用戶管理 > 投注站　期 1、期 3<br>2. 用戶管理 > NDRP审核｜NDRP审核　期 3（新卡帶出的新頁）<br>3. 用戶管理 > NDRP审核｜NDRP审核历史　期 3（新卡帶出的新頁）</td></tr>
+<tr><th>待 PM 定</th><td>—</td></tr>
+</table></div>
+<h2>第 2 批　財務管理、提現管理、數據　<span class="tag ph">期 2、期 4、期 6</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>改卡文內容 4 張：065、077、099、108<br>後台畫面要新畫 15 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 卡 065：現況與調整後第 1 點改成「在既有幣種下拉左側新增國家，並一併移到最前方」<br>2. 卡 077、099、108：位置的欄名改成後台欄名「提款金额/ 手续费」</td></tr>
+<tr><th>補新卡</th><td>—</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. 充值記錄搜尋欄補「币种」下拉</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 財務管理 > 充值紀錄　期 2<br>2. 財務管理 > 提款紀錄（待處理訂單、出款歷史紀錄）　期 2<br>3. 財務管理 > 資金明細（資金明細、代理佣金明細）　期 2<br>4. 財務管理 > 兌換紀錄　期 2<br>5. 財務管理 > 投注站兌換記錄　期 3<br>6. 財務管理 > 修改餘額審批　期 6<br>7. 財務管理 > 資金明細(新)　期 2<br>8. 提現管理 > 提現風控審核（待處理訂單、出款歷史紀錄）　期 6<br>9. 數據 > 三方注單　期 4<br>10. 數據 > 三方報表　期 4<br>11. 數據 > 每日用戶報表　期 5<br>12. 數據 > 三方遊戲報表(稅收分類)　期 4</td></tr>
+<tr><th>待 PM 定</th><td>1. 卡 122（三方報表）：列表的「Seed」「Seed Over」是不是金額欄？是的話補進適用欄位</td></tr>
+</table></div>
+<h2>第 3 批　數據報表、平台概況　<span class="tag ph">期 4、期 5</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>改卡文內容 7 張：128、131、140、142、149、161、178<br>補新卡（估）1 張：投注站統計 列表底部總計（比照卡 166）<br>補新卡（估）6 張：三方遊戲報表(新) 詳情、筆數、獎池中獎報告 三個跳轉頁的所有總代/投注站下拉與兩個代碼欄，每頁 2 張（比照卡 634、635）<br>既有後台畫面要更新 1 頁：存取款統計<br>後台畫面要新畫 17 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 卡 128：金額欄位清單補「体育免费投注输赢」<br>2. 卡 131、140、149、161：兩個輸贏欄名改成後台欄名，清單補「免费投注金额」「免费投注输赢」<br>3. 卡 142：排列句改成「上級代理｜國家｜幣種｜用戶數量」<br>4. 卡 178：排列句改成「國家｜幣種｜全部投注站」</td></tr>
+<tr><th>補新卡</th><td>1. 投注站統計列表底部「总计」列（期 5），比照卡 166<br>2. 三方遊戲報表(新) 三個跳轉頁的「所有投注站」下拉與「投注站代码」「所属投注站」欄（期 5），比照卡 634、635</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. 平台報表、三個體育報表、球類報表補免費投注的欄<br>2. 投注站統計補「全部投注站」下拉與總計列<br>3. 存取款統計補「全部设备」下拉</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 數據報表 > 平台報表　期 5<br>2. 數據報表 > 投注站報表（體育報表、第三方遊戲報表、資金報表）　期 5<br>3. 數據報表 > 總代報表　期 5<br>4. 數據報表 > 代理報表（體育報表、第三方遊戲報表、資金報表）　期 5<br>5. 數據報表 > 會員報表（體育報表、第三方遊戲報表、資金報表、第三方遊戲報表(遊戲維度)）　期 5<br>6. 數據報表 > 球類報表　期 4<br>7. 數據報表 > 三方游戏报表(新)　期 5<br>8. 數據報表 > 三方游戏报表(汇总)　期 5<br>9. 數據報表 > 投注站统计　期 5<br>10. 平台概況 > 財務數據　期 5</td></tr>
+<tr><th>待 PM 定</th><td>1. 卡 172、173（獎池中獎報告跳轉頁）：後台這頁現在和詳情跳轉頁一樣，要不要改成卡 167、168 的寫法<br>2. 卡 171：位置寫彈窗、調整後寫列表欄位，原本是要寫哪一個<br>3. 球類報表四個金額欄沒帶幣別，要不要請 RD 補</td></tr>
+</table></div>
+<h2>第 4 批　遊戲管理　<span class="tag ph">期 4</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>只改路徑或名稱 4 張：236～239<br>改卡文內容 4 張：209、213、217、226<br>補新卡（估）1 張：廠商設置 編輯彈窗「依国家设置」區塊（比照憲法 2.8.5）<br>補新卡（估）1 張：遊戲管理配置 国际化设置彈窗「依国家」區塊（比照憲法 2.8.5）<br>既有後台畫面要更新 3 頁：廠商設置、賽事管理、新遊戲入口設置<br>後台畫面要新畫 5 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 卡 217：第 3 點「列表隱藏操作欄位」與後台對不上，要改<br>2. 卡 226：排列句改成「幣種｜用戶名稱」<br>3. 卡 209、213：適用欄位補「返水金额」<br>4. 卡 236～239：分頁名稱改成「遊戲字典配置」</td></tr>
+<tr><th>補新卡</th><td>1. 廠商設置編輯彈窗「依国家设置」區塊（國家｜廠商全稱｜排序）<br>2. 遊戲管理配置国际化设置彈窗「依国家」區塊（國家｜遊戲名稱｜排序｜廠商遊戲排序）</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. 投注記錄補「三方订单号」「优惠券ID」<br>2. 遊戲字典、遊戲管理配置補「杀率」等新欄<br>3. 第三方對局查詢補「优惠券ID」「是否免费旋转」<br>4. 賽事管理補操作欄「添加tips」</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 遊戲管理 > 投注紀錄（歷史注單、历史注单(New)）　期 4<br>2. 遊戲管理 > 第三方對局查詢　期 4<br>3. 遊戲管理 > 第三方對局查詢(首頁分類)　期 4<br>4. 遊戲管理 > 第三方其他費用　期 4</td></tr>
+<tr><th>待 PM 定</th><td>—</td></tr>
+</table></div>
+<h2>第 5 批　公告管理　<span class="tag ph">期 8</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>只改路徑或名稱 2 張：255、256<br>後台畫面要新畫 6 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 卡 255、256：分頁名稱改成「app系統推送」</td></tr>
+<tr><th>補新卡</th><td>—</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>—</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 公告管理 > 公告配置（遊戲公告、平台公告）　期 8<br>2. 公告管理 > 消息推送（App推送、自定義消息、定時消息、短信群發）　期 8</td></tr>
+<tr><th>待 PM 定</th><td>1. 公告配置的「系统公告」分頁要不要比照卡 248、250 補卡</td></tr>
+</table></div>
+<h2>第 6 批　充值配置（新）　<span class="tag ph">期 2</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>只改路徑或名稱 18 張：274、276～278、597～602、605～608、617～620<br>改卡文內容 1 張：593<br>補新卡（估）6 張：在线商户配置（新）「线下银行字典」分頁（比照卡 597～602）<br>補新卡（估）6 張：在线支付展示配置（新）「充值展示配置（新）」分頁（比照卡 603～608）<br>側欄 2 處<br>既有後台畫面要更新 3 頁：支付層級配置、在線商戶配置（新）、在線支付展示配置（新）<br>後台畫面要新畫 2 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 側欄的「充值配置」群組拿掉，支付層級配置移到「充值配置(新)」<br>2. 卡 274、276～278：位置路徑改成後台頁名，「分值層」改成「分层值」<br>3. 卡 597～602、617～620：兩頁併成一頁兩個分頁，位置路徑與彈窗名稱跟著改<br>4. 卡 593：位置句與排列句改掉（後台已無「新增」按鈕）<br>5. 卡 605～608：位置的「彈窗」改成「頁」</td></tr>
+<tr><th>補新卡</th><td>1. 在线商户配置（新）的「线下银行字典」分頁，比照卡 597～602<br>2. 在线支付展示配置（新）的「充值展示配置（新）」分頁，比照卡 603～608</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. 商戶列表補「充值方式」「预约维护」欄<br>2. 充值展示配置新增頁補「配置类型」「前台是否显示」</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 充值配置(新) > 在线商户配置（新）｜线下银行字典　期 2（新卡帶出的新頁）<br>2. 充值配置(新) > 在线支付展示配置（新）｜充值展示配置（新）　期 2（新卡帶出的新頁）</td></tr>
+<tr><th>待 PM 定</th><td>1. 卡 595（充值渠道新增彈窗）後台已無入口，要不要整張刪<br>2. 支付層級配置的位置路徑用「支付层级配置」還是「支付层级配置（新）」</td></tr>
+</table></div>
+<h2>第 7 批　活動配置　<span class="tag ph">期 8</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>只改路徑或名稱 4 張：311～314<br>改卡文內容 9 張：318～324、377、648<br>後台畫面要新畫 24 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 卡 318～324：分頁「優惠活動」改成「獎勵頁列表」，區塊改成內層分頁，按鈕與彈窗名稱改成後台名稱，卡 319、320 排列句改成「來源｜國家｜幣種｜語系」<br>2. 卡 377、648：現況與調整後第 1 點改成「新增國家、幣種兩個下拉」<br>3. 卡 311～314：位置補上「活动类别 分頁」</td></tr>
+<tr><th>補新卡</th><td>—</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. 輪播圖各分頁補「是否隐藏」「兴趣爱好归属」欄</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 活動配置 > 活動列表　期 8<br>2. 活動配置 > 活动类别管理　期 8<br>3. 活動配置 > 派獎審核　期 8<br>4. 活動配置 > 活動圖素材管理（優惠活動、彈窗活動、啟動頁、啟動圖、註冊登錄頁、廣告位）　期 8<br>5. 活動配置 > 輪播圖素材管理（首頁輪播圖、新聞輪播圖、App下載、新版分類輪播圖、新版首頁輪播圖、H5體育首頁輪播圖、Jackpot轮播、新版首页轮播图（新）、Jackpot轮播V2、新版首页轮播图（新）V2）　期 8<br>6. 活動配置 > 獎勵中心活動管理　期 8<br>7. 活動配置 > 任務中心管理（任務設置、資料審核、任務完成紀錄、任務報表統計）　期 8</td></tr>
+<tr><th>待 PM 定</th><td>1. 流水稽核配置管理、流水稽核配置統計兩頁要不要寫卡</td></tr>
+</table></div>
+<h2>第 8 批　活動配置（新）　<span class="tag ph">期 7、期 8</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>只改路徑或名稱 44 張：047～064、315～317、389～400、468～477、576<br>改卡文內容 1 張：416<br>整張重寫 4 張：307～310<br>補新卡（估）4 張：VIP配置「內部VIP層級配置」分頁（比照卡 274、276～278）<br>補新卡（估）2 張：活動報表「活動道具統計」分頁（比照卡 414、415）<br>側欄 5 處<br>既有後台畫面要更新 1 頁：VIP配置<br>後台畫面要新畫 8 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 側欄重排：VIP特權、任務中心管理、兌換碼搬到活動配置(新)，派獎審核與活動報表拆成兩頁<br>2. 卡 047～064、576：位置路徑改成「活動配置(新) > VIP配置」<br>3. 卡 389～400：位置路徑改成「活動配置(新) > 任務中心管理」<br>4. 卡 468～477：位置路徑改成「活動配置(新) > 兌換碼活動」<br>5. 卡 315～317：位置路徑改成「VIP配置 > VIP獎勵審核 分頁」<br>6. 卡 416：鄰欄描述改成「獎勵名稱與券ID中間」</td></tr>
+<tr><th>補新卡</th><td>1. VIP配置的「內部VIP層級配置」分頁（期 7），比照卡 274、276～278<br>2. 活動報表的「活動道具統計」分頁（期 8），比照卡 414、415</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. VIP配置六個分頁、任務中心管理黑名單設置分頁</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 活動配置(新) > 活動列表　期 8<br>2. 活動配置(新) > 派獎審核&活動報表（派獎審核、活動獎勵統計、活動數據統計）　期 8<br>3. 兌換碼 > 兌換碼　期 8<br>4. 兌換碼 > 活動統計　期 8<br>5. 活動配置(新) > VIP配置｜內部VIP層級配置　期 7（新卡帶出的新頁）<br>6. 活動配置(新) > 活動報表｜活動道具統計　期 8（新卡帶出的新頁）</td></tr>
+<tr><th>待 PM 定</th><td>1. 卡 307～310（舊活動列表）畫面已不在，改成「VIP獎勵配置」設定頁，新頁怎麼做國家＋幣種<br>2. 活動獎勵統計的「派发面额」「已使用面额」要不要比照派發金額改兩行<br>3. 智能推播的帳戶餘額門檻、目標值要不要依幣種設定</td></tr>
+</table></div>
+<h2>第 9 批　代理結算、平台費用、紅包雨管理、專項活動、積分商城　<span class="tag ph">期 8、期 9</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>移到刪除紀錄 4 張：464～467<br>側欄 1 處<br>後台畫面要新畫 27 個頁／分頁</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>1. 卡 464～467（復活節砸蛋管理、五一挖金）移到刪除紀錄，側欄拿掉這兩組，原因寫「選單已隱藏（OKF-2929）」</td></tr>
+<tr><th>補新卡</th><td>—</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>—</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>1. 代理結算 > 代理提款　期 9<br>2. 代理結算 > 佣金方案管理（負盈利佣金方案、流水佣金方案）　期 9<br>3. 代理結算 > 佣金報表（負盈利返佣報表、流水返佣報表）　期 9<br>4. 平台費用 > 平台費用結算　期 9<br>5. 平台費用 > 付款紀錄　期 9<br>6. 紅包雨管理 > 紅包雨配置　期 8<br>7. 紅包雨管理 > 紅包雨列表　期 8<br>8. 紅包雨管理 > 搶包紀錄　期 8<br>9. 積分商城 > 積分商城設置　期 8<br>10. 積分商城 > 輪播圖管理（PC輪播圖、H5輪播圖）　期 8<br>11. 積分商城 > 商品類別管理　期 8<br>12. 積分商城 > 用戶積分紀錄　期 8<br>13. 積分商城 > 商品管理　期 8<br>14. 積分商城 > 商品兌換紀錄（商品兌換紀錄、盲盒抽獎紀錄、Ichiban Kuji 抽獎紀錄）　期 8<br>15. 積分商城 > 發卷審核（發卷審核、審核紀錄）　期 8<br>16. 積分商城 > 優惠卷管理（優惠卷配置、優惠卷紀錄）　期 8<br>17. 積分商城 > 免費旋轉管理（免費項目配置、免費項目紀錄、免費項目統計、免費項目發送紀錄）　期 8</td></tr>
+<tr><th>待 PM 定</th><td>1. 代理結算的「佣金报表(旧)」還有沒有在用，沒在用就不寫卡</td></tr>
+</table></div>
+<h2>第 10 批　系統管理　<span class="tag ph">期 1</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>既有後台畫面要更新 1 頁：系統參數管理</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>—</td></tr>
+<tr><th>補新卡</th><td>—</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>1. 系統參數管理 注册登陆：補「会员OTP缓存过期时间」（平台）、「是否开启Telegram授权登录」（國家）、「登录时是否查询NDRP」「是否先检查系统NDRP数据」（菲律賓）<br>2. 系統參數管理 注册登陆：「会员注册默认代理邀请码」搬到「用户其它参数」區塊<br>3. 系統參數管理 系统相关配置：補「备线客服Url」「备线客服Url2」（平台）、興趣排序（其他）、「主题设置」（平台）<br>4. 系統參數管理 KYC配置：補「KYC供应商选择V2」（其他）、「Ekyc证件识别功能访问次数限制」（平台）、「KYC补充信息短信」與內容（平台、語系）</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>—</td></tr>
+<tr><th>待 PM 定</th><td>—</td></tr>
+</table></div>
+<h2>第 11 批　控制後台　<span class="tag ph">期 1、期 4</span></h2><div class="wrap"><table>
+<tr><th style="width:150px">數量</th><td>—</td></tr>
+<tr><th style="width:150px">改既有卡、側欄</th><td>—</td></tr>
+<tr><th>補新卡</th><td>—</td></tr>
+<tr><th>後台有、畫面要帶到的新東西</th><td>—</td></tr>
+<tr><th>沒畫後台畫面、要新畫</th><td>—</td></tr>
+<tr><th>待 PM 定</th><td>1. 控制後台其他有金額欄的頁（注單管理、球類報表、每日盈利報表等）要不要列進規格書</td></tr>
+</table></div>
+</div>
+<script>document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id==='pg-'+b.dataset.p)});window.scrollTo(0,0)}});</script></body></html>
